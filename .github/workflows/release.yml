@@ -24,11 +24,17 @@ jobs:
           distribution: temurin
           java-version: '21'
       - name: Verify release inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           test -n "$CURSEFORGE_PROJECT_ID"
           version=$(sed -n 's/^version=//p' gradle.properties)
           test "$GITHUB_REF_NAME" = "v$version"
           git merge-base --is-ancestor HEAD origin/main
+          tag_object=$(git rev-parse "refs/tags/$GITHUB_REF_NAME")
+          test "$(git cat-file -t "$tag_object")" = tag
+          verified=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_object" --jq '.verification.verified')
+          test "$verified" = true
           awk -v version="$version" '
             /^## / { if (found) exit; found = ($2 == "["version"]"); next }
             found { print }

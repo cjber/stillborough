@@ -32,6 +32,12 @@ jobs:
             gradle/wrapper/gradle-wrapper.properties
       - run: ./gradlew build runGametest --console=plain
 
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stillborough-minecraft-1.21.1
+          path: build/libs/stillborough-*.jar
+          if-no-files-found: error
+
   workflows:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
