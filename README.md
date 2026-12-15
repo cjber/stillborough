@@ -4,6 +4,8 @@ Explore deserted city streets and abandoned farms in Minecraft Java Edition 1.21
 
 [![CI](https://github.com/cjber/stillborough/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/stillborough/actions/workflows/ci.yml)
 
+![Empty streets and multistory buildings in a naturally generated city](docs/screenshots/city.png)
+
 ## Play
 
 1. Install Fabric Loader 0.20.1 or later for Minecraft 1.21.1 and Fabric API 0.116.19+1.21.1.
@@ -11,5 +13,7 @@ Explore deserted city streets and abandoned farms in Minecraft Java Edition 1.21
 3. Explore new plains, sunflower plains or savanna chunks in a world with structures enabled. Look for a tool barrel inside a city building or farm barn.
 
 With commands enabled, use `/locate structure stillborough:city` or `/locate structure stillborough:farm` to get coordinates.
+
+![An abandoned barn, dry fields and well](docs/screenshots/farm.png)
 
 [Contributing](CONTRIBUTING.md) · [Report a security issue](https://github.com/cjber/stillborough/security/policy)
