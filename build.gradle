@@ -1,4 +1,5 @@
 plugins {
+    id 'checkstyle'
     id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 }
 
@@ -7,6 +8,10 @@ dependencies {
     mappings "net.fabricmc:yarn:${minecraft_version}+build.3:v2"
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+loom.mods {
+    stillborough { sourceSet sourceSets.main }
 }
 
 fabricApi.configureTests {
@@ -33,4 +38,9 @@ processResources {
 
 jar {
     from('LICENSE') { rename { 'LICENSE_stillborough' } }
+}
+
+checkstyle {
+    toolVersion = '10.26.1'
+    maxWarnings = 0
 }
