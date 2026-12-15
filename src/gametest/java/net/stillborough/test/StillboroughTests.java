@@ -48,7 +48,8 @@ public final class StillboroughTests implements FabricGameTest {
         test.assertTrue(set.structures().stream().anyMatch(entry -> entry.structure().value() == structure),
                 place + " must be enabled for world generation");
 
-        var container = test.getBlockEntity(new BlockPos(4, 2, 4));
+        // GameTest places the first template layer one block above its structure block.
+        var container = test.getBlockEntity(new BlockPos(4, 3, 4));
         test.assertTrue(container instanceof BarrelBlockEntity, "Missing tool barrel in " + place);
         var barrel = (BarrelBlockEntity) container;
         var item = Registries.ITEM.getOrThrow(RegistryKey.of(RegistryKeys.ITEM, Identifier.of("stillborough", weapon)));
