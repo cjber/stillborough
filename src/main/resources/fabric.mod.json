@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "stillborough",
+  "version": "${version}",
+  "name": "Stillborough",
+  "description": "Explore empty cities and abandoned farms and recover a machete or hatchet.",
+  "authors": ["cjber"],
+  "license": "MIT",
+  "icon": "assets/stillborough/icon.png",
+  "contact": {
+    "sources": "https://github.com/cjber/stillborough",
+    "issues": "https://github.com/cjber/stillborough/issues"
+  },
+  "environment": "*",
+  "entrypoints": {"main": ["net.stillborough.Stillborough"]},
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": ">=0.116.19",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  }
+}
