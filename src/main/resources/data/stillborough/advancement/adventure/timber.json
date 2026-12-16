@@ -1,0 +1,23 @@
+{
+  "parent": "stillborough:adventure/gone_to_seed",
+  "display": {
+    "icon": {
+      "id": "stillborough:hatchet"
+    },
+    "title": {
+      "translate": "advancements.stillborough.timber.title"
+    },
+    "description": {
+      "translate": "advancements.stillborough.timber.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

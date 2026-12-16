@@ -1,0 +1,33 @@
+{
+  "parent": "stillborough:adventure/gone_to_seed",
+  "display": {
+    "icon": {
+      "id": "minecraft:barrel"
+    },
+    "title": {
+      "translate": "advancements.stillborough.salvage_rights.title"
+    },
+    "description": {
+      "translate": "advancements.stillborough.salvage_rights.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tools": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "stillborough:machete"
+          },
+          {
+            "items": "stillborough:hatchet"
+          }
+        ]
+      }
+    }
+  }
+}

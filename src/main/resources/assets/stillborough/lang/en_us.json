@@ -1,4 +1,19 @@
 {
   "item.stillborough.machete": "Machete",
-  "item.stillborough.hatchet": "Hatchet"
+  "item.stillborough.hatchet": "Hatchet",
+  "block.stillborough.rotten_planks": "Rotten Planks",
+  "item.stillborough.farm_map": "Map to an Abandoned Farm",
+  "item.stillborough.city_map": "Map to a Deserted Town",
+  "advancements.stillborough.empty_streets.title": "Empty Streets",
+  "advancements.stillborough.empty_streets.description": "Walk into a deserted town",
+  "advancements.stillborough.gone_to_seed.title": "Gone to Seed",
+  "advancements.stillborough.gone_to_seed.description": "Find an abandoned farm",
+  "advancements.stillborough.clearing_the_way.title": "Clearing the Way",
+  "advancements.stillborough.clearing_the_way.description": "Cut through undergrowth with a Machete",
+  "advancements.stillborough.timber.title": "Timber!",
+  "advancements.stillborough.timber.description": "Fell a whole tree with a Hatchet",
+  "advancements.stillborough.mind_your_step.title": "Mind Your Step",
+  "advancements.stillborough.mind_your_step.description": "Fall through Rotten Planks",
+  "advancements.stillborough.salvage_rights.title": "Salvage Rights",
+  "advancements.stillborough.salvage_rights.description": "Carry both a Machete and a Hatchet"
 }

@@ -1,23 +1,33 @@
 package net.stillborough;
 
 import net.fabricmc.api.ModInitializer;
-import net.minecraft.item.AxeItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.SwordItem;
-import net.minecraft.item.ToolMaterials;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.Identifier;
+import net.stillborough.config.StillboroughConfig;
+import net.stillborough.item.TreeFeller;
+import net.stillborough.world.ConfiguredSpreadPlacement;
 
 public final class Stillborough implements ModInitializer {
+    public static final String MOD_ID = "stillborough";
+
+    public static Identifier id(String path) {
+        return Identifier.of(MOD_ID, path);
+    }
+
     @Override
     public void onInitialize() {
-        var iron = ToolMaterials.IRON;
-        Registry.register(Registries.ITEM, Identifier.of("stillborough", "machete"),
-                new SwordItem(iron, new Item.Settings()
-                        .attributeModifiers(SwordItem.createAttributeModifiers(iron, 3, -2.2F))));
-        Registry.register(Registries.ITEM, Identifier.of("stillborough", "hatchet"),
-                new AxeItem(iron, new Item.Settings()
-                        .attributeModifiers(AxeItem.createAttributeModifiers(iron, 4, -2.7F))));
+        StillboroughConfig.load(FabricLoader.getInstance().getConfigDir().resolve("stillborough.json"));
+        Registry.register(Registries.STRUCTURE_PLACEMENT, id("configured_spread"), ConfiguredSpreadPlacement.TYPE);
+        StillboroughContent.register();
+        PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
+            if (world instanceof ServerWorld serverWorld && player instanceof ServerPlayerEntity serverPlayer) {
+                TreeFeller.afterBreak(serverWorld, serverPlayer, pos, state);
+            }
+        });
     }
 }
