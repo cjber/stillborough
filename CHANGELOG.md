@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Added
+
+- Towns and farms in plains, savanna, taiga, snowy and desert biomes, each built from local materials and guarded by the local undead.
+- Town squares, streets and eight building types, each with its own loot, plus maps that lead from towns to farms and back.
+- Tipped carts, barricades, fallen lamp posts, flooded sinkholes and spawner cellars in clinics.
+- Rotten Planks that give way under anything that walks on them unless it sneaks.
+- The Machete clears a 3 by 3 by 3 patch of undergrowth, and the Hatchet fells a whole tree unless you sneak.
+- Six advancements.
+- `config/stillborough.json` sets how far apart towns and farms spawn.
+
+### Changed
+
+- Town streets follow the ground instead of staying level with the square.
+- The icon is drawn from the Machete and Hatchet sprites.
+
 ## [1.0.0]
 
 ### Added

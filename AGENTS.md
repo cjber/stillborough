@@ -1,9 +1,25 @@
-# Development
+# Stillborough
 
-Use Java 21. Run `./gradlew checkstyleMain checkstyleGametest` to check Java formatting and imports, `./gradlew compileJava` to type-check, `./gradlew build` to compile the mod and `./gradlew runGametest` for the server tests. Start the development client with `./gradlew runClient`.
+A Fabric mod for Minecraft 1.21.1 that adds deserted towns and abandoned farms, Rotten Planks, a Machete and a Hatchet.
 
-A signed version tag triggers the release workflow. Set the CurseForge project ID before publishing.
+## Commands
+
+- Java 21; Gradle wrapper only, one Gradle build at a time with `nice`.
+- Gate: `./gradlew build runGametest` (checkstyle, `-Werror` compile, JUnit, jar, server gametests).
+- Structures: edit `tools/build_structures.py` and run `uv run tools/build_structures.py`; it writes every structure template and the worldgen JSON. Never hand-edit the generated files.
+- Art: `uv run tools/make_art.py` draws the item and block textures and the icon from pixel grids.
+- Captures: `scripts/capture.sh` runs the dev-only `src/capture` client mod on Xvfb with the profile in `run/capture` and writes `docs/screenshots/`.
+- Release: a signed `vX.Y.Z` tag on `main` whose version matches `gradle.properties`.
+
+## Conventions
+
+- Store copy lives in `docs/store.md` and `docs/store.json`; the README uses the same voice.
+- Every README promise has a gametest in `src/gametest`.
 
 ## Standards
 
-This repository follows the repo-standards pack.
+This repository follows `repo-standards`, `game-mod` and `minecraft-mod`.
+
+## Waivers
+
+None.

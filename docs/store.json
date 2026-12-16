@@ -1,0 +1,21 @@
+{
+  "name": "Stillborough",
+  "summary": "Deserted towns and abandoned farms to search, with rotten floors, a Machete and a Hatchet.",
+  "categories": [
+    "Adventure and RPG",
+    "World Gen",
+    "Structures"
+  ],
+  "loaders": [
+    "Fabric"
+  ],
+  "game_versions": [
+    "1.21.1"
+  ],
+  "dependencies": {
+    "required": [
+      "fabric-api"
+    ]
+  },
+  "environment": "client and server"
+}
