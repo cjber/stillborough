@@ -1,0 +1,23 @@
+{
+  "parent": "stillborough:adventure/empty_streets",
+  "display": {
+    "icon": {
+      "id": "stillborough:machete"
+    },
+    "title": {
+      "translate": "advancements.stillborough.clearing_the_way.title"
+    },
+    "description": {
+      "translate": "advancements.stillborough.clearing_the_way.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

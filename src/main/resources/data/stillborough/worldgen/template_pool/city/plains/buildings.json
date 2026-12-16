@@ -1,0 +1,77 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/house",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/shop",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/apartment",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/workshop",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/clinic",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/town_hall",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/ruin",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/garden",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

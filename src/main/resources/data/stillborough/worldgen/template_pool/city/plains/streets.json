@@ -1,0 +1,59 @@
+{
+  "fallback": "stillborough:city/plains/street_ends",
+  "elements": [
+    {
+      "weight": 6,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/street_plain",
+        "processors": "stillborough:weathering",
+        "projection": "terrain_matching"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/street_cart",
+        "processors": "stillborough:weathering",
+        "projection": "terrain_matching"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/street_sinkhole",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/street_barricade",
+        "processors": "stillborough:weathering",
+        "projection": "terrain_matching"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/crossroads",
+        "processors": "stillborough:weathering",
+        "projection": "terrain_matching"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:city/plains/street_end",
+        "processors": "stillborough:weathering",
+        "projection": "terrain_matching"
+      }
+    }
+  ]
+}

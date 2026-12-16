@@ -1,0 +1,33 @@
+{
+  "structures": [
+    {
+      "structure": "stillborough:farm_plains",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:farm_savanna",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:farm_taiga",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:farm_desert",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:farm_snowy",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "stillborough:configured_spread",
+    "setting": "farm",
+    "salt": 7311913,
+    "exclusion_zone": {
+      "other_set": "stillborough:cities",
+      "chunk_count": 5
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "stillborough:rotten_planks"
+    },
+    {
+      "item": "stillborough:rotten_planks"
+    }
+  ],
+  "result": {
+    "id": "minecraft:stick",
+    "count": 3
+  }
+}

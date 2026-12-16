@@ -8,10 +8,38 @@ dependencies {
     mappings "net.fabricmc:yarn:${minecraft_version}+build.3:v2"
     modImplementation "net.fabricmc:fabric-loader:${loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-loom.mods {
-    stillborough { sourceSet sourceSets.main }
+test {
+    useJUnitPlatform()
+}
+
+sourceSets {
+    // Dev-only client mod that drives scripts/capture.sh; it never ships in the jar.
+    capture {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+loom {
+    mods {
+        stillborough { sourceSet sourceSets.main }
+        stillborough_capture { sourceSet sourceSets.capture }
+    }
+    runs {
+        capture {
+            client()
+            name 'Capture'
+            source sourceSets.capture
+            runDir 'run/capture'
+            programArgs '--width', '1920', '--height', '1080'
+        }
+    }
 }
 
 fabricApi.configureTests {

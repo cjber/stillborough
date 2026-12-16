@@ -1,0 +1,32 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:farm/desert/homestead",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:farm/desert/farmstead",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:farm/desert/croft",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

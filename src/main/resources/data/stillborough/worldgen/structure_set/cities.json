@@ -1,0 +1,33 @@
+{
+  "structures": [
+    {
+      "structure": "stillborough:city_plains",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:city_savanna",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:city_taiga",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:city_desert",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:city_snowy",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "stillborough:configured_spread",
+    "setting": "city",
+    "salt": 4819131,
+    "exclusion_zone": {
+      "other_set": "minecraft:villages",
+      "chunk_count": 5
+    }
+  }
+}

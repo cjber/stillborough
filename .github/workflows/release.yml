@@ -30,6 +30,7 @@ jobs:
           test -n "$CURSEFORGE_PROJECT_ID"
           version=$(sed -n 's/^version=//p' gradle.properties)
           test "$GITHUB_REF_NAME" = "v$version"
+          test "$(jq -r .version src/main/resources/fabric.mod.json)" = "\${version}"
           git merge-base --is-ancestor HEAD origin/main
           tag_object=$(git rev-parse "refs/tags/$GITHUB_REF_NAME")
           test "$(git cat-file -t "$tag_object")" = tag
@@ -40,12 +41,30 @@ jobs:
             found { print }
           ' CHANGELOG.md > release-notes.md
           test -s release-notes.md
-      - run: ./gradlew build runGametest --console=plain
-      - uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3
+      - run: ./gradlew --no-daemon build runGametest --console=plain
+      - name: Check the version in the built fabric.mod.json
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          jar="build/libs/stillborough-$version.jar"
+          test -f "$jar"
+          test "$(unzip -p "$jar" fabric.mod.json | jq -r .version)" = "$version"
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" build/libs/stillborough-*.jar \
+            --verify-tag --title "Stillborough $GITHUB_REF_NAME" --notes-file release-notes.md
+      - name: Check for the CurseForge token
+        id: curseforge
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          if [ -n "$CURSEFORGE_TOKEN" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.curseforge.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3
         with:
-          curseforge-id: 1879301
+          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
           files: build/libs/stillborough-*.jar
           changelog-file: release-notes.md
           loaders: fabric

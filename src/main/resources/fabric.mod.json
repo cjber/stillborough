@@ -3,7 +3,7 @@
   "id": "stillborough",
   "version": "${version}",
   "name": "Stillborough",
-  "description": "Explore empty cities and abandoned farms and recover a machete or hatchet.",
+  "description": "Deserted towns and abandoned farms to search, with rotten floors, a Machete that clears undergrowth and a Hatchet that fells whole trees.",
   "authors": ["cjber"],
   "license": "MIT",
   "icon": "assets/stillborough/icon.png",
