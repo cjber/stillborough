@@ -7,3 +7,9 @@ Stillborough adds two places to discover in new Overworld chunks. Empty city blo
 The machete swings faster and cuts cobwebs. The hatchet hits harder and chops logs. Both work with their usual sword or axe enchantments.
 
 Install Stillborough and Fabric API on the client and server for Minecraft Java Edition 1.21.1 with Fabric Loader. Explore plains, sunflower plains or savannas with structure generation enabled.
+
+## Screenshots
+
+![Empty city streets and multistory buildings in a naturally generated city](screenshots/city.png)
+
+![An abandoned farm with a well, dry fields and barn](screenshots/farm.png)
