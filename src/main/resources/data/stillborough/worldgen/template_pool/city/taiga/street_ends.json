@@ -7,7 +7,7 @@
         "element_type": "minecraft:single_pool_element",
         "location": "stillborough:city/taiga/street_end",
         "processors": "stillborough:weathering",
-        "projection": "rigid"
+        "projection": "terrain_matching"
       }
     }
   ]

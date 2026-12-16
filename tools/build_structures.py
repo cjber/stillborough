@@ -1601,6 +1601,7 @@ def pool(
     processors=f"{NS}:weathering",
     projection="rigid",
 ):
+    """Elements are (location, weight) or (location, weight, projection)."""
     write_json(
         f"worldgen/template_pool/{name}.json",
         {
@@ -1612,10 +1613,10 @@ def pool(
                         "element_type": "minecraft:single_pool_element",
                         "location": f"{NS}:{location}",
                         "processors": processors,
-                        "projection": projection,
+                        "projection": own[0] if own else projection,
                     },
                 }
-                for location, weight in elements
+                for location, weight, *own in elements
             ],
         },
     )
@@ -1642,7 +1643,7 @@ SPAWNS = {
     ],
 }
 
-CITY_SIZE = {"plains": 7, "savanna": 5, "taiga": 5, "desert": 6, "snowy": 4}
+CITY_SIZE = {"plains": 7, "savanna": 5, "taiga": 5, "desert": 6, "snowy": 6}
 
 
 def structure(name, p, pal, start_pool, size, max_distance):
@@ -1698,15 +1699,26 @@ def worldgen():
             ("barricade", 1),
         ):
             street(pal, rng, p, kind).save(f"city/{p}/street_{kind}")
-            streets.append((f"city/{p}/street_{kind}", weight))
+            # Streets follow the ground so a town spreads over hills instead of
+            # hanging level off them; the sinkhole keeps its dug cellar rigid.
+            projection = "rigid" if kind == "sinkhole" else "terrain_matching"
+            streets.append((f"city/{p}/street_{kind}", weight, projection))
         crossroads(pal, rng, p).save(f"city/{p}/crossroads")
         street_end(pal, rng, p).save(f"city/{p}/street_end")
         pool(
             f"city/{p}/streets",
-            streets + [(f"city/{p}/crossroads", 4), (f"city/{p}/street_end", 1)],
+            streets
+            + [
+                (f"city/{p}/crossroads", 4, "terrain_matching"),
+                (f"city/{p}/street_end", 1, "terrain_matching"),
+            ],
             fallback=f"{NS}:city/{p}/street_ends",
         )
-        pool(f"city/{p}/street_ends", [(f"city/{p}/street_end", 1)])
+        pool(
+            f"city/{p}/street_ends",
+            [(f"city/{p}/street_end", 1)],
+            projection="terrain_matching",
+        )
         buildings = []
         for name, (builder, weight) in BUILDINGS.items():
             builder(pal, Random(f"{p}-{name}")).save(f"city/{p}/{name}")

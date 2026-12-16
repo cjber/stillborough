@@ -35,7 +35,7 @@
   },
   "terrain_adaptation": "beard_thin",
   "start_pool": "stillborough:city/snowy/squares",
-  "size": 4,
+  "size": 6,
   "start_height": {
     "absolute": -1
   },
