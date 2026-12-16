@@ -4,6 +4,8 @@ Explore deserted city streets and abandoned farms in Minecraft Java Edition 1.21
 
 [![CI](https://github.com/cjber/stillborough/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/stillborough/actions/workflows/ci.yml)
 
+**[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/stillborough)**
+
 ![Empty streets and multistory buildings in a naturally generated city](docs/screenshots/city.png)
 
 ## Play
