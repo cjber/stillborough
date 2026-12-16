@@ -52,28 +52,48 @@ public final class StillboroughTests implements FabricGameTest {
 
     @GameTest(templateName = EMPTY_STRUCTURE)
     public void everyCityAndFarmAssembles(TestContext test) {
-        ServerWorld world = test.getWorld();
-        var structures = world.getRegistryManager().get(RegistryKeys.STRUCTURE);
-        var generator = world.getChunkManager().getChunkGenerator();
         ChunkPos chunk = new ChunkPos(test.getAbsolutePos(BlockPos.ORIGIN));
         for (String palette : PALETTES) {
             for (String kind : List.of("city", "farm")) {
-                Structure structure = structures.get(Stillborough.id(kind + "_" + palette));
-                test.assertTrue(structure != null, kind + "_" + palette + " is not registered");
-                StructureStart start = structure.createStructureStart(world.getRegistryManager(), generator,
-                        generator.getBiomeSource(), world.getChunkManager().getNoiseConfig(),
-                        world.getStructureTemplateManager(), world.getSeed(), chunk, 0, world, biome -> true);
+                StructureStart start = startAt(test, kind + "_" + palette, chunk);
                 test.assertTrue(start.hasChildren(), kind + "_" + palette + " assembled no pieces");
                 if (kind.equals("city")) {
-                    long buildings = start.getChildren().stream()
-                            .map(Object::toString)
-                            .filter(piece -> !piece.contains("street") && !piece.contains("square")
-                                    && !piece.contains("crossroads"))
-                            .count();
-                    test.assertTrue(start.getChildren().size() >= 6 && buildings >= 2,
-                            "city_" + palette + " is too small: " + start.getChildren().size() + " pieces, "
-                                    + buildings + " buildings");
+                    expectFullTown(test, palette, chunk);
                 }
+            }
+        }
+        test.complete();
+    }
+
+    private static void expectFullTown(TestContext test, String palette, ChunkPos chunk) {
+        StructureStart start = startAt(test, "city_" + palette, chunk);
+        long buildings = start.getChildren().stream()
+                .map(Object::toString)
+                .filter(piece -> !piece.contains("street") && !piece.contains("square")
+                        && !piece.contains("crossroads"))
+                .count();
+        test.assertTrue(start.getChildren().size() >= 6 && buildings >= 2,
+                "city_" + palette + " at " + chunk + " is too small: " + start.getChildren().size() + " pieces, "
+                        + buildings + " buildings");
+    }
+
+    private static StructureStart startAt(TestContext test, String name, ChunkPos chunk) {
+        ServerWorld world = test.getWorld();
+        Structure structure = world.getRegistryManager().get(RegistryKeys.STRUCTURE).get(Stillborough.id(name));
+        test.assertTrue(structure != null, name + " is not registered");
+        var generator = world.getChunkManager().getChunkGenerator();
+        return structure.createStructureStart(world.getRegistryManager(), generator, generator.getBiomeSource(),
+                world.getChunkManager().getNoiseConfig(), world.getStructureTemplateManager(), world.getSeed(),
+                chunk, 0, world, biome -> true);
+    }
+
+    /** Chunks where a green square once opened onto two dead ends and the town stopped at the square. */
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void squaresNeverOpenOntoDeadEnds(TestContext test) {
+        for (String palette : PALETTES) {
+            for (ChunkPos chunk : List.of(new ChunkPos(397509, -599999), new ChunkPos(74, -106),
+                    new ChunkPos(4144, -5936), new ChunkPos(5624, -8056))) {
+                expectFullTown(test, palette, chunk);
             }
         }
         test.complete();

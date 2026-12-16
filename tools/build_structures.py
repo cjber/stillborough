@@ -1018,7 +1018,7 @@ def street_entry(t, pal):
     )
 
 
-def street_exit(t, pal, p, x, z, facing):
+def street_exit(t, pal, p, x, z, facing, pool="streets"):
     t.jigsaw(
         x,
         0,
@@ -1026,7 +1026,7 @@ def street_exit(t, pal, p, x, z, facing):
         facing,
         STREET_TARGET,
         STREET_NAME,
-        f"{NS}:city/{p}/streets",
+        f"{NS}:city/{p}/{pool}",
         pal["road"][0],
     )
 
@@ -1142,7 +1142,9 @@ def square(pal, rng, p, kind):
     if kind == "green":
         exits = {k: v for k, v in exits.items() if k in ("west", "east")}
     for facing, (x, z) in exits.items():
-        street_exit(t, pal, p, x, z, facing)
+        # A square never opens onto a dead end, or a green with two exits could
+        # close off the whole town before a single lot is reached.
+        street_exit(t, pal, p, x, z, facing, pool="main_streets")
     for x, z in ((2, 2), (14, 2), (2, 14), (14, 14)):
         lamp(t, pal, rng, x, z, fallen_dir=(1, 0) if rng.random() < 0.25 else None)
     if kind == "well":
@@ -1705,13 +1707,15 @@ def worldgen():
             streets.append((f"city/{p}/street_{kind}", weight, projection))
         crossroads(pal, rng, p).save(f"city/{p}/crossroads")
         street_end(pal, rng, p).save(f"city/{p}/street_end")
+        main_streets = streets + [(f"city/{p}/crossroads", 4, "terrain_matching")]
+        pool(
+            f"city/{p}/main_streets",
+            main_streets,
+            fallback=f"{NS}:city/{p}/street_ends",
+        )
         pool(
             f"city/{p}/streets",
-            streets
-            + [
-                (f"city/{p}/crossroads", 4, "terrain_matching"),
-                (f"city/{p}/street_end", 1, "terrain_matching"),
-            ],
+            main_streets + [(f"city/{p}/street_end", 1, "terrain_matching")],
             fallback=f"{NS}:city/{p}/street_ends",
         )
         pool(
