@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "stillborough_capture",
+  "version": "1.0.0",
+  "name": "Stillborough Capture",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "net.stillborough.capture.CaptureMode"
+    ]
+  },
+  "depends": {
+    "stillborough": "*",
+    "fabric-lifecycle-events-v1": "*"
+  }
+}

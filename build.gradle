@@ -18,8 +18,28 @@ test {
     useJUnitPlatform()
 }
 
-loom.mods {
-    stillborough { sourceSet sourceSets.main }
+sourceSets {
+    // Dev-only client mod that drives scripts/capture.sh; it never ships in the jar.
+    capture {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+loom {
+    mods {
+        stillborough { sourceSet sourceSets.main }
+        stillborough_capture { sourceSet sourceSets.capture }
+    }
+    runs {
+        capture {
+            client()
+            name 'Capture'
+            source sourceSets.capture
+            runDir 'run/capture'
+            programArgs '--width', '1920', '--height', '1080'
+        }
+    }
 }
 
 fabricApi.configureTests {
