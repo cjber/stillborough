@@ -50,7 +50,6 @@ public final class CaptureMode implements ClientModInitializer {
             new Shot("town-taiga", "city_taiga", View.OVERVIEW, 60),
             new Shot("town-savanna", "city_savanna", View.OVERVIEW, 220),
             new Shot("farm-plains", "farm_plains", View.FARM, 45),
-            new Shot("farm-taiga", "farm_taiga", View.FARM, 160),
             new Shot("farm-desert", "farm_desert", View.FARM, 250));
 
     private Stage stage = Stage.TITLE;

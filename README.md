@@ -71,10 +71,6 @@ Savanna towns:
 
 ![An acacia town running down to a river in the savanna](docs/screenshots/town-savanna.png)
 
-A taiga croft:
-
-![A croft in a clearing in the taiga](docs/screenshots/farm-taiga.png)
-
 A desert homestead:
 
 ![A desert homestead with a cactus patch and dry beds](docs/screenshots/farm-desert.png)
