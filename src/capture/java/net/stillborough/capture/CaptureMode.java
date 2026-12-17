@@ -70,7 +70,7 @@ public final class CaptureMode implements ClientModInitializer {
     private static final int DUSK = 12700;
     private static final Vec3d UNDERGROWTH = new Vec3d(-2505.5, 73, 3423.5);
     private static final Vec3d ACACIA = new Vec3d(2741.5, 63, -4220.5);
-    private static final Vec3d STREET = new Vec3d(5253.9, 110, -3689.2);
+    private static final Vec3d STREET = new Vec3d(5253.9, 110, -3690.2);
     private static final int BODY_TURN = 47;
 
     private static final Site PLAINS = new Site("city_plains", -1093, -983);
@@ -86,7 +86,7 @@ public final class CaptureMode implements ClientModInitializer {
     private static final Site FARM_DESERT = new Site("farm_desert", -366, 3780);
 
     private static final List<Shot> SHOTS = List.of(
-            near("street-dusk", JUNGLE_STREET, new Vec3d(5262, 111.6, -3687.8), new Vec3d(5229.5, 113.6, -3688.2))
+            near("street-dusk", JUNGLE_STREET, new Vec3d(5262, 111.6, -3689.1), new Vec3d(5229.5, 113.6, -3689.5))
                     .at(SUNSET).doing(Action.SURVIVOR),
             orbit("street-plains", PLAINS, "square_well", 300, 13, 6),
             orbit("town-desert", DESERT, "square_", 225, 25, 22),
@@ -337,20 +337,18 @@ public final class CaptureMode implements ClientModInitializer {
         player.getInventory().setStack(0, new ItemStack(item));
     }
 
-    /** Dresses the player for the overgrown street, with a torch on the road and zombies beyond the sinkhole. */
+    /** Dresses the player for the overgrown street, with zombies on the far side of the sinkhole. */
     private static void survivor(MinecraftServer server, ServerWorld world, ServerPlayerEntity player) {
         for (BlockPos pos : BlockPos.iterate(5233, 109, -3691, 5263, 113, -3687)) {
             if (world.getBlockState(pos).getBlock() instanceof PlantBlock) {
                 world.setBlockState(pos, Blocks.AIR.getDefaultState());
             }
         }
-        world.setBlockState(new BlockPos(5252, 110, -3688), Blocks.TORCH.getDefaultState());
         hold(player, StillboroughContent.MACHETE);
-        run(server, "item replace entity @a weapon.offhand with minecraft:torch",
-                "item replace entity @a armor.chest with minecraft:leather_chestplate[dyed_color=8006178]",
+        run(server, "item replace entity @a armor.chest with minecraft:leather_chestplate[dyed_color=8006178]",
                 "item replace entity @a armor.legs with minecraft:leather_leggings[dyed_color=3883850]",
                 "item replace entity @a armor.feet with minecraft:leather_boots[dyed_color=2761504]");
-        for (Vec3d spot : List.of(new Vec3d(5241, 110, -3688), new Vec3d(5238, 110, -3689.6), new Vec3d(5234, 110, -3687.7))) {
+        for (Vec3d spot : List.of(new Vec3d(5242.6, 110, -3688.2), new Vec3d(5242.4, 110, -3689.7), new Vec3d(5240, 110, -3688.95))) {
             pose(world, EntityType.ZOMBIE, spot, yaw(STREET.subtract(spot)));
         }
     }
