@@ -13,7 +13,7 @@ A Fabric mod for Minecraft 1.21.1 that adds deserted towns and abandoned farms, 
 
 ## Conventions
 
-- Store copy lives in `docs/store.md` and `docs/store.json`; the README uses the same voice.
+- Store copy lives in `docs/store.md` and `docs/store.json`; the README uses the same voice. `store-drift.yml` compares this copy with the live store pages and reports any difference in the `store-drift` issue.
 - Every README promise has a gametest in `src/gametest`.
 
 ## Standards
