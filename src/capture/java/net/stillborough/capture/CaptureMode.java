@@ -337,10 +337,16 @@ public final class CaptureMode implements ClientModInitializer {
         player.getInventory().setStack(0, new ItemStack(item));
     }
 
-    /** Dresses the player for the overgrown street, with zombies on the far side of the sinkhole. */
+    /** Dresses the player for the overgrown street, with zombies crossing the sinkhole towards them. */
     private static void survivor(MinecraftServer server, ServerWorld world, ServerPlayerEntity player) {
         for (BlockPos pos : BlockPos.iterate(5233, 109, -3691, 5263, 113, -3687)) {
             if (world.getBlockState(pos).getBlock() instanceof PlantBlock) {
+                world.setBlockState(pos, Blocks.AIR.getDefaultState());
+            }
+        }
+        // A vine hanging from the canopy over the road is seen edge on here, as a broken line across the sky.
+        for (BlockPos pos : BlockPos.iterate(5234, 112, -3691, 5250, 124, -3690)) {
+            if (world.getBlockState(pos).isOf(Blocks.VINE)) {
                 world.setBlockState(pos, Blocks.AIR.getDefaultState());
             }
         }
@@ -348,7 +354,7 @@ public final class CaptureMode implements ClientModInitializer {
         run(server, "item replace entity @a armor.chest with minecraft:leather_chestplate[dyed_color=8006178]",
                 "item replace entity @a armor.legs with minecraft:leather_leggings[dyed_color=3883850]",
                 "item replace entity @a armor.feet with minecraft:leather_boots[dyed_color=2761504]");
-        for (Vec3d spot : List.of(new Vec3d(5242.6, 110, -3688.2), new Vec3d(5242.4, 110, -3689.7), new Vec3d(5240, 110, -3688.95))) {
+        for (Vec3d spot : List.of(new Vec3d(5248.6, 110, -3688.3), new Vec3d(5242.5, 110, -3689.6), new Vec3d(5241, 110, -3688.4))) {
             pose(world, EntityType.ZOMBIE, spot, yaw(STREET.subtract(spot)));
         }
     }
