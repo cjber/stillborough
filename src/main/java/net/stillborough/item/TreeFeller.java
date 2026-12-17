@@ -17,12 +17,11 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.BlockPos;
 import net.stillborough.Advancements;
 import net.stillborough.StillboroughContent;
+import net.stillborough.config.StillboroughConfig;
 import org.jetbrains.annotations.Nullable;
 
 /** Fells the rest of a tree after a hatchet cuts one of its logs. */
 public final class TreeFeller {
-    public static final int MAX_LOGS = 64;
-
     private TreeFeller() {
     }
 
@@ -46,7 +45,7 @@ public final class TreeFeller {
         if (!originState.isIn(BlockTags.LOGS)) {
             return 0;
         }
-        List<BlockPos> logs = connectedLogs(world, origin, originState.getBlock());
+        List<BlockPos> logs = connectedLogs(world, origin, originState.getBlock(), StillboroughConfig.get().hatchetMaxLogs());
         // Only a tree has leaves that grew there: log cabins, barns and fences of logs carry
         // none, or only player-placed (persistent) ones, so they are never felled.
         if (logs.isEmpty() || logs.stream().noneMatch(log -> touchesNaturalLeaves(world, log))) {
@@ -73,16 +72,16 @@ public final class TreeFeller {
         return felled;
     }
 
-    private static List<BlockPos> connectedLogs(ServerWorld world, BlockPos origin, Block block) {
+    private static List<BlockPos> connectedLogs(ServerWorld world, BlockPos origin, Block block, int maxLogs) {
         List<BlockPos> found = new ArrayList<>();
         Set<BlockPos> seen = new HashSet<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         seen.add(origin);
         queue.add(origin);
-        while (!queue.isEmpty() && found.size() < MAX_LOGS) {
+        while (!queue.isEmpty() && found.size() < maxLogs) {
             BlockPos current = queue.poll();
             for (BlockPos next : BlockPos.iterate(current.add(-1, 0, -1), current.add(1, 1, 1))) {
-                if (found.size() >= MAX_LOGS) {
+                if (found.size() >= maxLogs) {
                     break;
                 }
                 BlockPos candidate = next.toImmutable();
