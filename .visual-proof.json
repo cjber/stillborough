@@ -1,26 +1,26 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "fb2c891d930b773d79ffc5da3c884893e3415c6dc162f912ba0e2cef3bee8a04",
-  "source_commit": "51fe0ca9a9d87a68accd6c9895eee85841ce7455",
+  "input_digest": "fb25d1b13317a60e40d4d5ace67362f1cf8f4791d713df990b0978cf4fee402c",
+  "source_commit": "2aaae05c542f850767931296963d2bcac44b6c2b",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/stillborough/actions/runs/50143714696",
-    "finished_at": "2026-12-17T20:06:27Z"
+    "where": "https://github.com/cjber/stillborough/actions/runs/50169674704",
+    "finished_at": "2026-12-17T22:23:15Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-17T20:07:30Z",
+    "reviewed_at": "2026-12-17T22:24:30Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Towns in five biomes, street details, night undead, loot, Rotten Planks, both farm looks, both tools and an advancement are shown. Forest, taiga and swamp towns are only described in text; forest is seen in the dusk shot."
+      "note": "Towns in five biomes, a jungle street at dusk from street level, night undead, loot, Rotten Planks, both farm looks, both tools and an advancement are shown. Forest, taiga and swamp towns are only described in text; forest is seen in the dusk undead shot."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "deead86cc3c38a4ce5c72c68e822e8203cd9b01bbf2185a4264e18b699b77e7c",
+      "sha256": "14edb3d200f41d4ee8df8997181e10246d3895f7308fab71b6b8bb2e240cf88a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -36,7 +36,7 @@
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "8b9d33c6a5dbd4108b7f6ee388d677d7cf155b9b0a8d8a6e5f9fc7ec3d57fdad",
+      "sha256": "17f0a657faac8ce51854edd61ed3abb093794b5258446ebd107c2d4224bc508b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -52,7 +52,7 @@
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "a8856e675310f85355821abe8bfe2920650380e971907b3503e364241ca864b3",
+      "sha256": "9971b3c772aea803f0f45d8fef1e9f20340bf821e07b3b4eb0e30a787e85a2c2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -68,7 +68,7 @@
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "f90abc51c54b6724566a5fbce2c366f9b147215f7fd58b01957c1096a30c6bcd",
+      "sha256": "9341dafa1854df4ac50316d96b326537d683af5fc5f752e8219fbd1072b59ba9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -84,7 +84,7 @@
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "844b7858165d1f96b7de683732b9ed394aa5558b34ee10a8fbcf2ddcb2cd97af",
+      "sha256": "7c7051f8876363f8436aed8d5bccc97aaa297018f4cf62912881aa353b89ee52",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -100,7 +100,7 @@
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "5e557044a84347e39ff8977c3c79a4eb0c2c6d2ff2afcc3fa90d7f27b40ce781",
+      "sha256": "0439343502cfeccbdc6babb20fe83381a38b0a73657b0dcf40bf42ead4415c8e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -114,9 +114,25 @@
       "note": "The player is dropping through a Rotten Plank as it breaks, with the rest of the rotten ring and the room below visible."
     },
     {
+      "path": "docs/screenshots/street-dusk.png",
+      "kind": "capture",
+      "sha256": "493a4c10b5bed2503440bc93215a2d28ae3701c55d89d004dfbf5d0871314335",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Street-level view down an overgrown jungle town street at sunset: mossy ruined houses, vines and lit lanterns frame the sun, three zombies cross the sinkhole towards a survivor with the Machete. Sky clear of stray vines."
+    },
+    {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "d315b398677a80ceabc44f4fb276d56d966e3560668865f178e61d0a5cdb0174",
+      "sha256": "8823c7e8704c151f0ad6f151f9f249b438cf68e53e2abca13db8b78229439648",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -132,7 +148,7 @@
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "41549cdb1a87d8b4ab5783937b036ac4b8b7e56542242d79aa834425a209e67a",
+      "sha256": "d358110c34872e2b871fc3a27acfc36aea709d6cd472022f1006eca3f516b10a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -148,7 +164,7 @@
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "656ec04c6821db1d0bf0d2960d37cd6cdb9291d636a2ec495ece60c76b770af6",
+      "sha256": "12f161cf7172dd3aed136592ce8215ab0cf717a370fce5761fe5df4e44fb962a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -164,7 +180,7 @@
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "163117d83cec984fa20bc63fdb55b83ba60fccd7ee520642901dc1686b01cc89",
+      "sha256": "c34ef45fb78674eda8adde7c681fe127abd2e4b2311a51acae138e08ea61ae57",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -178,25 +194,9 @@
       "note": "Two flat roofs with holes frame the overgrown street, houses show through the trees. Canopy hides part of the town, which is true to the biome."
     },
     {
-      "path": "docs/screenshots/town-plains.png",
-      "kind": "capture",
-      "sha256": "e079479ce574f1311c4840e96eb0ecd6112bc5846ba530443f7db15bcd73b907",
-      "checks": {
-        "LOOK-1": "pass",
-        "LOOK-2": "pass",
-        "LOOK-3": "pass",
-        "LOOK-4": "pass",
-        "LOOK-5": "pass",
-        "LOOK-6": "pass",
-        "LOOK-7": "pass",
-        "LOOK-8": "pass"
-      },
-      "note": "Lead. The square, streets, ruins and houses fill the frame, sky about a sixth. Shows the mod's main effect at a glance."
-    },
-    {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "a095fa0f2e3006daed33a835f86cf79eb8ee6d0b5df31b9b13789a4ae6079e31",
+      "sha256": "bf10f1e9e46fc0da918d14c8b16c83a030db3da7154a0cc36910d7dff364dc1c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -212,7 +212,7 @@
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "a291ecf2bd950f181dc735cdb9f45a7443de37651ecee0ffebc000149a905634",
+      "sha256": "7f1151c788cb2d2417eedb0952d820341ba0d020344f18c1027d938bebcc2a7d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -228,7 +228,7 @@
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "ddcc9ae6df82f9aa69e8c8935c315f3b8d6935048d4581f779a1f743ce075939",
+      "sha256": "a631b8dbb47816c08efa563c9036c0ca64464c4fad2e737fc14f9496e9a49c93",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",

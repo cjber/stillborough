@@ -7,6 +7,8 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.PlantBlock;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.TitleScreen;
 import net.minecraft.client.gui.screen.world.CreateWorldScreen;
@@ -16,9 +18,11 @@ import net.minecraft.client.option.Perspective;
 import net.minecraft.client.toast.AdvancementToast;
 import net.minecraft.client.toast.Toast;
 import net.minecraft.client.util.ScreenshotRecorder;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.mob.Monster;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.RegistryKeys;
@@ -37,6 +41,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
@@ -64,9 +69,13 @@ public final class CaptureMode implements ClientModInitializer {
     private static final int MAX_ACTION_TICKS = 200;
     private static final int SWING_TICKS = 2;
     private static final int MORNING = 2000;
+    private static final int SUNSET = 12560;
     private static final int DUSK = 12700;
     private static final Vec3d UNDERGROWTH = new Vec3d(-2505.5, 73, 3423.5);
     private static final Vec3d ACACIA = new Vec3d(2741.5, 63, -4220.5);
+    private static final Vec3d STREET = new Vec3d(5253.9, 110, -3690.2);
+    /** How far the survivor's body turns from the head to show the Machete; living entities keep it within 50 degrees. */
+    private static final int BODY_TURN = 47;
 
     private static final Site PLAINS = new Site("city_plains", -1093, -983);
     private static final Site TOWN_HALL = new Site("city_plains", -616, -3662);
@@ -75,12 +84,14 @@ public final class CaptureMode implements ClientModInitializer {
     private static final Site SAVANNA = new Site("city_savanna", 2753, -4296);
     private static final Site SAVANNA_HILL = new Site("city_savanna", -2473, 3352);
     private static final Site JUNGLE = new Site("city_jungle", -1016, -3756);
+    private static final Site JUNGLE_STREET = new Site("city_jungle", 5225, -3687);
     private static final Site FOREST = new Site("city_forest", 1032, -2504);
     private static final Site FARM_PLAINS = new Site("farm_plains", 2516, 1585);
     private static final Site FARM_DESERT = new Site("farm_desert", -366, 3780);
 
     private static final List<Shot> SHOTS = List.of(
-            orbit("town-plains", PLAINS, "square_well", 45, 31, 20),
+            near("street-dusk", JUNGLE_STREET, new Vec3d(5262, 111.6, -3689.1), new Vec3d(5229.5, 113.6, -3689.5))
+                    .at(SUNSET).doing(Action.SURVIVOR),
             orbit("street-plains", PLAINS, "square_well", 300, 13, 6),
             orbit("town-desert", DESERT, "square_", 225, 25, 22),
             orbit("town-snowy", SNOWY, "square_", 90, 27, 20),
@@ -167,6 +178,7 @@ public final class CaptureMode implements ClientModInitializer {
                     Action action = SHOTS.get(shot).action();
                     scene = framing.join();
                     client.options.getFov().setValue(action.fieldOfView);
+                    client.options.getGamma().setValue(action == Action.SURVIVOR ? 0.5 : 1.0);
                     client.options.hudHidden = action != Action.ADVANCEMENT;
                     client.options.setPerspective(action.showsPlayer ? Perspective.THIRD_PERSON_BACK : Perspective.FIRST_PERSON);
                     advance(Stage.RENDERING);
@@ -255,6 +267,12 @@ public final class CaptureMode implements ClientModInitializer {
                 client.getToastManager().clear();
                 server.execute(() -> run(server, "advancement revoke @a only stillborough:adventure/empty_streets"));
             }
+            case SURVIVOR -> {
+                client.player.setBodyYaw(scene.bodyYaw() - BODY_TURN);
+                server.execute(() -> server.getOverworld()
+                        .getEntitiesByClass(MobEntity.class, Box.of(STREET, 96, 48, 96), mob -> !(mob instanceof Monster))
+                        .forEach(Entity::discard));
+            }
             case VIEW, UNDEAD -> {
             }
             default -> throw new IllegalStateException("unknown action " + action);
@@ -273,7 +291,7 @@ public final class CaptureMode implements ClientModInitializer {
             case CLEAR, FELL, FALL -> client.world.getBlockState(scene.subject()).isAir();
             case LOOT -> client.currentScreen != null;
             case ADVANCEMENT -> client.getToastManager().getToast(AdvancementToast.class, Toast.TYPE) != null;
-            case VIEW, UNDEAD -> true;
+            case VIEW, UNDEAD, SURVIVOR -> true;
         };
     }
 
@@ -285,6 +303,7 @@ public final class CaptureMode implements ClientModInitializer {
         Scene framed = switch (shot.action()) {
             case CLEAR -> Scene.of(shot.eye(), shot.look(), UNDERGROWTH, UNDERGROWTH.add(2.2, 0, 0));
             case FELL -> Scene.of(shot.eye(), shot.look(), ACACIA, ACACIA.add(-2.2, 0, 0));
+            case SURVIVOR -> Scene.of(shot.eye(), shot.look(), STREET.add(-1.9, 0, 1), STREET);
             case FALL -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
                     local(piece, new Vec3d(5.5, 4.5, 4.5)), local(piece, new Vec3d(5.5, 5, 2.5)));
             case LOOT -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
@@ -306,6 +325,7 @@ public final class CaptureMode implements ClientModInitializer {
             case CLEAR -> hold(player, StillboroughContent.MACHETE);
             case FELL -> hold(player, StillboroughContent.HATCHET);
             case UNDEAD -> undead(world, piece, framed.eye());
+            case SURVIVOR -> survivor(server, world, player);
             default -> {
             }
         }
@@ -323,6 +343,28 @@ public final class CaptureMode implements ClientModInitializer {
         player.getInventory().setStack(0, new ItemStack(item));
     }
 
+    /** Dresses the player for the overgrown street, with zombies crossing the sinkhole towards them. */
+    private static void survivor(MinecraftServer server, ServerWorld world, ServerPlayerEntity player) {
+        for (BlockPos pos : BlockPos.iterate(5233, 109, -3691, 5263, 113, -3687)) {
+            if (world.getBlockState(pos).getBlock() instanceof PlantBlock) {
+                world.setBlockState(pos, Blocks.AIR.getDefaultState());
+            }
+        }
+        // A vine hanging from the canopy over the road is seen edge on here, as a broken line across the sky.
+        for (BlockPos pos : BlockPos.iterate(5234, 112, -3691, 5250, 124, -3690)) {
+            if (world.getBlockState(pos).isOf(Blocks.VINE)) {
+                world.setBlockState(pos, Blocks.AIR.getDefaultState());
+            }
+        }
+        hold(player, StillboroughContent.MACHETE);
+        run(server, "item replace entity @a armor.chest with minecraft:leather_chestplate[dyed_color=8006178]",
+                "item replace entity @a armor.legs with minecraft:leather_leggings[dyed_color=3883850]",
+                "item replace entity @a armor.feet with minecraft:leather_boots[dyed_color=2761504]");
+        for (Vec3d spot : List.of(new Vec3d(5248.6, 110, -3688.3), new Vec3d(5242.5, 110, -3689.6), new Vec3d(5241, 110, -3688.4))) {
+            pose(world, EntityType.ZOMBIE, spot, yaw(STREET.subtract(spot)));
+        }
+    }
+
     /** The town's own night spawns, standing in the square and turned towards the camera. */
     private static void undead(ServerWorld world, PoolStructurePiece square, Vec3d eye) {
         List<EntityType<? extends MobEntity>> types = List.of(EntityType.ZOMBIE, EntityType.ZOMBIE, EntityType.SKELETON,
@@ -330,13 +372,16 @@ public final class CaptureMode implements ClientModInitializer {
         double[][] spots = {{5.5, 4.5}, {11.5, 6.5}, {3.5, 9.5}, {9.5, 12.5}, {13.5, 11.5}};
         for (int i = 0; i < spots.length; i++) {
             Vec3d spot = local(square, new Vec3d(spots[i][0], 1, spots[i][1]));
-            MobEntity mob = types.get(i).spawn(world, BlockPos.ofFloored(spot), SpawnReason.COMMAND);
-            float yaw = yaw(eye.subtract(spot)) + (i - 2) * 18;
-            mob.refreshPositionAndAngles(spot.x, spot.y, spot.z, yaw, 0);
-            mob.setHeadYaw(yaw);
-            mob.setBodyYaw(yaw);
-            mob.setAiDisabled(true);
+            pose(world, types.get(i), spot, yaw(eye.subtract(spot)) + (i - 2) * 18);
         }
+    }
+
+    private static void pose(ServerWorld world, EntityType<? extends MobEntity> type, Vec3d spot, float yaw) {
+        MobEntity mob = type.spawn(world, BlockPos.ofFloored(spot), SpawnReason.COMMAND);
+        mob.refreshPositionAndAngles(spot.x, spot.y, spot.z, yaw, 0);
+        mob.setHeadYaw(yaw);
+        mob.setBodyYaw(yaw);
+        mob.setAiDisabled(true);
     }
 
     private static <T> T found(@Nullable T value, String what) {
@@ -398,6 +443,7 @@ public final class CaptureMode implements ClientModInitializer {
     private enum Action {
         VIEW(false, 0, 70),
         UNDEAD(false, 0, 70),
+        SURVIVOR(true, 20, 34),
         CLEAR(true, 12, 45),
         FELL(true, 5, 50),
         FALL(true, 4, 70),
