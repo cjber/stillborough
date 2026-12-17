@@ -5,7 +5,7 @@ Stillborough adds deserted towns and abandoned farms to new Overworld chunks in 
 [![CI](https://github.com/cjber/stillborough/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/stillborough/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/stillborough)](https://github.com/cjber/stillborough/releases/latest)
 
-**[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/stillborough)**
+**Download on [Modrinth](https://modrinth.com/mod/stillborough) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/stillborough)**
 
 ![A deserted plains town spread along its streets, with a sinkhole square in the woods](docs/screenshots/town-plains.png)
 
