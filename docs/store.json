@@ -32,7 +32,7 @@
   "gallery": [
     {
       "file": "docs/screenshots/town-plains.png",
-      "title": "A deserted plains town spread along its streets, with a sinkhole square in the woods",
+      "title": "A deserted plains town of oak and brick around a square with a dry well",
       "featured": true
     },
     {
@@ -40,40 +40,52 @@
       "title": "A town square at street level: a dry well, a fallen lamp post and a tipped hay cart"
     },
     {
+      "file": "docs/screenshots/undead-dusk.png",
+      "title": "Zombies, a zombie villager and a skeleton in a town square at dusk"
+    },
+    {
       "file": "docs/screenshots/town-desert.png",
-      "title": "A sandstone and terracotta town climbing a desert hill"
+      "title": "A sandstone and terracotta town around an empty market, climbing a desert hill"
     },
     {
       "file": "docs/screenshots/town-snowy.png",
-      "title": "Spruce houses and stone apartments half buried in a snowy plain"
-    },
-    {
-      "file": "docs/screenshots/town-taiga.png",
-      "title": "A taiga town on a forested slope"
+      "title": "Spruce houses and stone apartments under snow, with an empty market in the street"
     },
     {
       "file": "docs/screenshots/town-savanna.png",
-      "title": "An acacia town running down to a river in the savanna"
-    },
-    {
-      "file": "docs/screenshots/town-forest.png",
-      "title": "A birch and dark oak town among forest trees"
+      "title": "An acacia and terracotta town with broken roofs beside a savanna river"
     },
     {
       "file": "docs/screenshots/town-jungle.png",
-      "title": "A jungle town of jungle wood and mossy stone, running down to a river"
+      "title": "A jungle town of jungle wood and mossy stone, hung with vines"
     },
     {
-      "file": "docs/screenshots/town-swamp.png",
-      "title": "A mangrove wood and mud brick town in wooded hills"
+      "file": "docs/screenshots/town-hall-chest.png",
+      "title": "The town hall chest, holding a map, golden carrots, emeralds and a book"
+    },
+    {
+      "file": "docs/screenshots/rotten-planks.png",
+      "title": "Rotten Planks giving way under a player on the upper floor of a town hall"
+    },
+    {
+      "file": "docs/screenshots/machete.png",
+      "title": "One swing of the Machete clearing a patch of grass"
+    },
+    {
+      "file": "docs/screenshots/hatchet.png",
+      "title": "The Hatchet felling a whole acacia from its bottom log"
     },
     {
       "file": "docs/screenshots/farm-plains.png",
-      "title": "A plains farm with overgrown fields, a scarecrow and a collapsed silo"
+      "title": "A plains farm with a farmhouse, a stone silo, a well, a scarecrow and stray animals"
     },
     {
       "file": "docs/screenshots/farm-desert.png",
       "title": "A desert homestead with a cactus patch and dry beds"
+    },
+    {
+      "file": "docs/screenshots/advancement.png",
+      "title": "The Empty Streets advancement, earned by walking into a town"
     }
   ]
 }

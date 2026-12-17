@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Shop barrels and the town hall chest face into the room instead of the wall.
+
 ## [1.2.0] - 2026-12-17
 
 ### Added

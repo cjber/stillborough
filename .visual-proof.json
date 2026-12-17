@@ -1,0 +1,254 @@
+{
+  "schema": "mod-visual-proof/1",
+  "standard": "mod-look/1",
+  "input_digest": "fb2c891d930b773d79ffc5da3c884893e3415c6dc162f912ba0e2cef3bee8a04",
+  "source_commit": "51fe0ca9a9d87a68accd6c9895eee85841ce7455",
+  "capture": {
+    "script": "scripts/capture.sh",
+    "where": "https://github.com/cjber/stillborough/actions/runs/50143714696",
+    "finished_at": "2026-12-17T20:06:27Z"
+  },
+  "review": {
+    "reviewer": "model:claude-opus-5-5",
+    "reviewed_at": "2026-12-17T20:07:30Z",
+    "coverage": {
+      "verdict": "pass",
+      "note": "Towns in five biomes, street details, night undead, loot, Rotten Planks, both farm looks, both tools and an advancement are shown. Forest, taiga and swamp towns are only described in text; forest is seen in the dusk shot."
+    }
+  },
+  "images": [
+    {
+      "path": "docs/screenshots/advancement.png",
+      "kind": "capture",
+      "sha256": "deead86cc3c38a4ce5c72c68e822e8203cd9b01bbf2185a4264e18b699b77e7c",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "The whole toast is readable over a savanna town square, no chat, hotbar or hand in the way."
+    },
+    {
+      "path": "docs/screenshots/farm-desert.png",
+      "kind": "capture",
+      "sha256": "8b9d33c6a5dbd4108b7f6ee388d677d7cf155b9b0a8d8a6e5f9fc7ec3d57fdad",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Barn, ruined house, cart, dry beds and cactus patch, with badlands spires behind."
+    },
+    {
+      "path": "docs/screenshots/farm-plains.png",
+      "kind": "capture",
+      "sha256": "a8856e675310f85355821abe8bfe2920650380e971907b3503e364241ca864b3",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Farmhouse, large timber outbuilding, stone silo, well, paddock with animals, crops and scarecrow on dry ground. Sky about a fifth."
+    },
+    {
+      "path": "docs/screenshots/hatchet.png",
+      "kind": "capture",
+      "sha256": "f90abc51c54b6724566a5fbce2c366f9b147215f7fd58b01957c1096a30c6bcd",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Player about two fifths of the frame height with the Hatchet clear, logs dropping where the trunk stood and bark falling from above. No grass over the player or the logs."
+    },
+    {
+      "path": "docs/screenshots/machete.png",
+      "kind": "capture",
+      "sha256": "844b7858165d1f96b7de683732b9ed394aa5558b34ee10a8fbcf2ddcb2cd97af",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Player whole and near the centre, over a third of the frame height, Machete clear against the grass. Bare cut patch with settling clippings in front, uncut grass behind and to both sides. Short savanna grass, so the patch is clear but low contrast."
+    },
+    {
+      "path": "docs/screenshots/rotten-planks.png",
+      "kind": "capture",
+      "sha256": "5e557044a84347e39ff8977c3c79a4eb0c2c6d2ff2afcc3fa90d7f27b40ce781",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "The player is dropping through a Rotten Plank as it breaks, with the rest of the rotten ring and the room below visible."
+    },
+    {
+      "path": "docs/screenshots/street-plains.png",
+      "kind": "capture",
+      "sha256": "d315b398677a80ceabc44f4fb276d56d966e3560668865f178e61d0a5cdb0174",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Low view across the square with well, tipped hay cart and fallen lamp. Sky is about a quarter; a lamp post stands in the right foreground but covers nothing."
+    },
+    {
+      "path": "docs/screenshots/town-desert.png",
+      "kind": "capture",
+      "sha256": "41549cdb1a87d8b4ab5783937b036ac4b8b7e56542242d79aa834425a209e67a",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Market stalls in the middle, sandstone and terracotta blocks up the hill, sky about a fifth. Pale palette but buildings separate clearly."
+    },
+    {
+      "path": "docs/screenshots/town-hall-chest.png",
+      "kind": "capture",
+      "sha256": "656ec04c6821db1d0bf0d2960d37cd6cdb9291d636a2ec495ece60c76b770af6",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Open chest beside its screen on the town hall's upper floor. Map, golden carrots, emeralds and a book are readable; the game dims the room behind the screen."
+    },
+    {
+      "path": "docs/screenshots/town-jungle.png",
+      "kind": "capture",
+      "sha256": "163117d83cec984fa20bc63fdb55b83ba60fccd7ee520642901dc1686b01cc89",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Two flat roofs with holes frame the overgrown street, houses show through the trees. Canopy hides part of the town, which is true to the biome."
+    },
+    {
+      "path": "docs/screenshots/town-plains.png",
+      "kind": "capture",
+      "sha256": "e079479ce574f1311c4840e96eb0ecd6112bc5846ba530443f7db15bcd73b907",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Lead. The square, streets, ruins and houses fill the frame, sky about a sixth. Shows the mod's main effect at a glance."
+    },
+    {
+      "path": "docs/screenshots/town-savanna.png",
+      "kind": "capture",
+      "sha256": "a095fa0f2e3006daed33a835f86cf79eb8ee6d0b5df31b9b13789a4ae6079e31",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Main street runs from the near roofs to the river and forest. Strong colour and depth."
+    },
+    {
+      "path": "docs/screenshots/town-snowy.png",
+      "kind": "capture",
+      "sha256": "a291ecf2bd950f181dc735cdb9f45a7443de37651ecee0ffebc000149a905634",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Street with stalls between spruce houses and stone apartments, forest behind. The near foreground is plain snow."
+    },
+    {
+      "path": "docs/screenshots/undead-dusk.png",
+      "kind": "capture",
+      "sha256": "ddcc9ae6df82f9aa69e8c8935c315f3b8d6935048d4581f779a1f743ce075939",
+      "checks": {
+        "LOOK-1": "pass",
+        "LOOK-2": "pass",
+        "LOOK-3": "pass",
+        "LOOK-4": "pass",
+        "LOOK-5": "pass",
+        "LOOK-6": "pass",
+        "LOOK-7": "pass",
+        "LOOK-8": "pass"
+      },
+      "note": "Three zombies, a small zombie villager and a skeleton around the well, readable in lantern and dusk light. The mobs are spawned and posed by the capture client."
+    },
+    {
+      "path": "media/icon-400.png",
+      "kind": "icon",
+      "sha256": "5740dc9364f64a4729833b55a151edcced449f37982b0ab1aedbfdf5142098b2",
+      "checks": {
+        "LOOK-10": "pass"
+      },
+      "note": "Crossed Hatchet and Machete, pixel art on a flat green ground, clear at 64 px."
+    }
+  ]
+}

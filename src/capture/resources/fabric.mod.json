@@ -9,6 +9,9 @@
       "net.stillborough.capture.CaptureMode"
     ]
   },
+  "mixins": [
+    "stillborough_capture.mixins.json"
+  ],
   "depends": {
     "stillborough": "*",
     "fabric-lifecycle-events-v1": "*"

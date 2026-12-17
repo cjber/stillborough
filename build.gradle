@@ -32,12 +32,17 @@ loom {
         stillborough_capture { sourceSet sourceSets.capture }
     }
     runs {
+        // Every game the build starts is silent, wherever it runs. Set here because the Gradle daemon can drop the caller's environment.
+        configureEach {
+            environmentVariable 'SDL_AUDIODRIVER', 'dummy'
+            environmentVariable 'ALSOFT_DRIVERS', 'null'
+        }
         capture {
             client()
             name 'Capture'
             source sourceSets.capture
             runDir 'run/capture'
-            programArgs '--width', '1920', '--height', '1080'
+            programArgs '--width', '1920', '--height', '1080', '--username', 'Salvager'
         }
     }
 }
