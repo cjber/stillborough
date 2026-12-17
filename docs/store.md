@@ -62,7 +62,7 @@ Savanna towns:
 
 Forest towns:
 
-![A birch and dark oak town on a forested hillside](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-forest.png)
+![A birch and dark oak town among forest trees](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-forest.png)
 
 Jungle towns:
 
