@@ -3,10 +3,8 @@ package net.stillborough.capture;
 import com.mojang.datafixers.util.Pair;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -43,7 +41,6 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
-import net.minecraft.util.math.BlockBox;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.Direction;
@@ -60,16 +57,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Drives the client for scripts/capture.sh: creates a world from a fixed seed, finds each town, farm
- * and scene where the world generator put it, plays out what the shot shows, saves a screenshot, and
+ * Drives the client for scripts/capture.sh: creates a world from a fixed seed, goes to each town
+ * and farm where the world generator put it, plays out what the shot shows, saves a screenshot, and
  * quits. A shot that cannot be staged stops the client with an error, so the script fails.
  */
 public final class CaptureMode implements ClientModInitializer {
     private static final Logger LOGGER = LoggerFactory.getLogger("stillborough-capture");
     private static final String SEED = System.getProperty("stillborough.capture.seed", "stillborough");
-    private static final int SEARCH_RADIUS_CHUNKS = 160;
-    private static final int LEVEL_RANGE = 10;
-    private static final int WET_PENALTY = 3;
+    private static final int SITE_RADIUS_CHUNKS = 8;
     private static final int LOADED_CHUNKS = 12;
     private static final int MIN_RENDER_TICKS = 200;
     private static final int MAX_RENDER_TICKS = 2400;
@@ -79,27 +74,38 @@ public final class CaptureMode implements ClientModInitializer {
     private static final int SPOT_RADIUS = 56;
     private static final double SWING_REACH = 2.2;
 
+    private static final Site PLAINS = new Site("city_plains", -1093, -983);
+    private static final Site TOWN_HALL = new Site("city_plains", -616, -3662);
+    private static final Site DESERT = new Site("city_desert", 1656, 2760);
+    private static final Site SNOWY = new Site("city_snowy", -1028, 282);
+    private static final Site SAVANNA = new Site("city_savanna", -2473, 3352);
+    private static final Site JUNGLE = new Site("city_jungle", -1016, -3756);
+    private static final Site FOREST = new Site("city_forest", 1032, -2504);
+    private static final Site TAIGA = new Site("city_taiga", 3208, -1250);
+    private static final Site FARM_PLAINS = new Site("farm_plains", -705, -828);
+    private static final Site FARM_DESERT = new Site("farm_desert", -366, 3780);
+
     private static final List<Shot> SHOTS = List.of(
-            orbit("town-plains", "city_plains", "square_well", 35, 34, 19),
-            orbit("street-plains", "city_plains", "square_well", 200, 11, 3.5),
-            orbit("town-desert", "city_desert", "square_", 140, 30, 16),
-            orbit("town-snowy", "city_snowy", "square_", 300, 30, 16),
-            orbit("town-savanna", "city_savanna", "square_", 220, 30, 16),
-            orbit("town-jungle", "city_jungle", "square_", 40, 30, 16),
-            orbit("undead-dusk", "city_forest", "square_", 160, 11, 3).at(DUSK).doing(Action.UNDEAD),
-            orbit("farm-plains", "farm_plains", "farm/plains/farmstead", 45, 26, 14),
-            orbit("farm-desert", "farm_desert", "farm/desert/", 250, 22, 12),
-            inside("rotten-planks", "city_plains", "town_hall", new Vec3d(9.3, 7.4, 11.6), new Vec3d(5.5, 4.6, 5))
+            orbit("town-plains", PLAINS, "square_well", 45, 31, 20),
+            orbit("street-plains", PLAINS, "square_well", 200, 11, 3.5),
+            orbit("town-desert", DESERT, "square_", 225, 27, 18),
+            orbit("town-snowy", SNOWY, "square_", 90, 27, 18),
+            orbit("town-savanna", SAVANNA, "square_", 315, 28, 17),
+            orbit("town-jungle", JUNGLE, "square_", 0, 27, 18),
+            orbit("undead-dusk", FOREST, "square_", 160, 11, 3).at(DUSK).doing(Action.UNDEAD),
+            orbit("farm-plains", FARM_PLAINS, "farm/plains/farmstead", 45, 24, 15),
+            orbit("farm-desert", FARM_DESERT, "farm/desert/", 45, 18, 12),
+            inside("rotten-planks", TOWN_HALL, "town_hall", new Vec3d(9.3, 7.4, 11.6), new Vec3d(5.5, 4.6, 5))
                     .doing(Action.FALL),
-            inside("town-hall-chest", "city_plains", "town_hall", new Vec3d(6.4, 6.8, 8.6), new Vec3d(5.4, 5.6, 12.5))
+            inside("town-hall-chest", TOWN_HALL, "town_hall", new Vec3d(6.4, 6.8, 8.6), new Vec3d(5.4, 5.6, 12.5))
                     .doing(Action.LOOT),
-            orbit("machete", "city_savanna", "square_", 0, 0, 0).doing(Action.CLEAR),
-            orbit("hatchet", "city_forest", "square_", 0, 0, 0).doing(Action.FELL),
-            orbit("advancement", "city_taiga", "square_", 120, 12, 2.6).doing(Action.ADVANCEMENT));
+            orbit("machete", SAVANNA, "square_", 0, 0, 0).doing(Action.CLEAR),
+            orbit("hatchet", FOREST, "square_", 0, 0, 0).doing(Action.FELL),
+            orbit("advancement", TAIGA, "square_", 120, 12, 2.6).doing(Action.ADVANCEMENT));
 
     private static volatile @Nullable Scene scene;
 
-    private final Map<String, StructureStart> starts = new HashMap<>();
+    private final Map<Site, StructureStart> starts = new HashMap<>();
     private Stage stage = Stage.TITLE;
     private int ticks;
     private int actedAt;
@@ -278,9 +284,8 @@ public final class CaptureMode implements ClientModInitializer {
     /** Finds the shot's place in the world, sets the scene up and moves the player there. */
     private Scene frame(MinecraftServer server, Shot shot) {
         ServerWorld world = server.getOverworld();
-        StructureStart start = starts.computeIfAbsent(shot.structure() + "/" + shot.piece(),
-                key -> locateSettled(world, shot.structure(), shot.piece()));
-        PoolStructurePiece piece = piece(start, shot.piece());
+        StructureStart start = starts.computeIfAbsent(shot.site(), site -> locate(world, site));
+        PoolStructurePiece piece = found(piece(start, shot.piece()), shot.piece());
         Scene framed = switch (shot.action()) {
             case CLEAR -> undergrowth(world, start, piece);
             case FELL -> tree(world, start, piece);
@@ -445,7 +450,7 @@ public final class CaptureMode implements ClientModInitializer {
         return value;
     }
 
-    private static PoolStructurePiece piece(StructureStart start, String name) {
+    private static @Nullable PoolStructurePiece piece(StructureStart start, String name) {
         for (StructurePiece piece : start.getChildren()) {
             if (piece instanceof PoolStructurePiece placed && placed.getPoolElement().toString().contains(name)) {
                 return placed;
@@ -460,79 +465,13 @@ public final class CaptureMode implements ClientModInitializer {
                 .add(Vec3d.of(piece.getPos()));
     }
 
-    /**
-     * Searches outwards from rings of origins for a start that has the piece, has its centre in one of
-     * the structure's own biomes and stands on level, dry ground; the best one found when none is level.
-     */
-    private static StructureStart locateSettled(ServerWorld world, String name, String piece) {
+    private static StructureStart locate(ServerWorld world, Site site) {
         RegistryEntry<Structure> structure = world.getRegistryManager().get(RegistryKeys.STRUCTURE)
-                .getEntry(Identifier.of("stillborough", name)).orElseThrow();
-        StructureStart best = null;
-        int bestRange = Integer.MAX_VALUE;
-        Set<BlockPos> seen = new HashSet<>();
-        for (BlockPos origin : searchOrigins()) {
-            Pair<BlockPos, RegistryEntry<Structure>> found = world.getChunkManager().getChunkGenerator()
-                    .locateStructure(world, RegistryEntryList.of(structure), origin, SEARCH_RADIUS_CHUNKS, false);
-            if (found == null || !seen.add(found.getFirst())) {
-                continue;
-            }
-            StructureStart start = startAt(world, structure, found.getFirst());
-            if (!start.hasChildren() || piece(start, piece) == null) {
-                continue;
-            }
-            BlockBox box = start.getBoundingBox();
-            BlockPos centre = box.getCenter();
-            if (!structure.value().getValidBiomes()
-                    .contains(world.getBiome(centre.withY(surface(world, centre.getX(), centre.getZ()))))) {
-                continue;
-            }
-            int range = unevenness(world, box);
-            LOGGER.info("{}: candidate at {}, unevenness {}", name, centre, range);
-            if (range <= LEVEL_RANGE) {
-                return start;
-            }
-            if (range < bestRange) {
-                best = start;
-                bestRange = range;
-            }
-        }
-        return found(best, name + " with " + piece);
-    }
-
-    private static List<BlockPos> searchOrigins() {
-        List<BlockPos> origins = new ArrayList<>();
-        origins.add(BlockPos.ORIGIN);
-        for (int ring = 1; ring <= 2; ring++) {
-            for (int i = 0; i < 8 * ring; i++) {
-                double angle = 2 * Math.PI * i / (8 * ring);
-                origins.add(new BlockPos((int) (Math.cos(angle) * ring * 1200), 0, (int) (Math.sin(angle) * ring * 1200)));
-            }
-        }
-        return origins;
-    }
-
-    /** The height range across the box, with a penalty for each sampled point under water. */
-    private static int unevenness(ServerWorld world, BlockBox box) {
-        int low = Integer.MAX_VALUE;
-        int high = Integer.MIN_VALUE;
-        int wet = 0;
-        for (int i = 0; i <= 4; i++) {
-            for (int j = 0; j <= 4; j++) {
-                int x = Math.min(box.getMinX() + box.getBlockCountX() * i / 4, box.getMaxX());
-                int z = Math.min(box.getMinZ() + box.getBlockCountZ() * j / 4, box.getMaxZ());
-                int y = surface(world, x, z);
-                low = Math.min(low, y);
-                high = Math.max(high, y);
-                if (!world.getFluidState(new BlockPos(x, y - 1, z)).isEmpty()) {
-                    wet++;
-                }
-            }
-        }
-        return high - low + wet * WET_PENALTY;
-    }
-
-    private static StructureStart startAt(ServerWorld world, RegistryEntry<Structure> structure, BlockPos pos) {
-        ChunkPos chunk = new ChunkPos(pos);
+                .getEntry(Identifier.of("stillborough", site.structure())).orElseThrow();
+        Pair<BlockPos, RegistryEntry<Structure>> nearest = found(world.getChunkManager().getChunkGenerator()
+                .locateStructure(world, RegistryEntryList.of(structure), new BlockPos(site.x(), 0, site.z()),
+                        SITE_RADIUS_CHUNKS, false), site.toString());
+        ChunkPos chunk = new ChunkPos(nearest.getFirst());
         return world.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS).getStructureStart(structure.value());
     }
 
@@ -547,15 +486,15 @@ public final class CaptureMode implements ClientModInitializer {
     }
 
     /** A camera outside, turned around a point in a piece's centre. */
-    private static Shot orbit(String name, String structure, String piece, double angle, double distance, double height) {
+    private static Shot orbit(String name, Site site, String piece, double angle, double distance, double height) {
         Vec3d look = new Vec3d(8.5, 2, 8.5);
         double turn = Math.toRadians(angle);
         Vec3d eye = look.add(Math.sin(turn) * distance, height - look.y, Math.cos(turn) * distance);
-        return new Shot(name, structure, piece, eye, look, MORNING, Action.VIEW);
+        return new Shot(name, site, piece, eye, look, MORNING, Action.VIEW);
     }
 
-    private static Shot inside(String name, String structure, String piece, Vec3d eye, Vec3d look) {
-        return new Shot(name, structure, piece, eye, look, MORNING, Action.VIEW);
+    private static Shot inside(String name, Site site, String piece, Vec3d eye, Vec3d look) {
+        return new Shot(name, site, piece, eye, look, MORNING, Action.VIEW);
     }
 
     private enum Stage { TITLE, CREATING, LOADING, SETUP, NEXT_SHOT, FRAMING, RENDERING, ACTING, FINISHING, DONE }
@@ -579,14 +518,18 @@ public final class CaptureMode implements ClientModInitializer {
         }
     }
 
+    /** A town or farm to photograph: its structure and a spot near its centre in the fixed seed's world. */
+    private record Site(String structure, int x, int z) {
+    }
+
     /** A shot to take; eye and look are points in the piece's own template. */
-    private record Shot(String name, String structure, String piece, Vec3d eye, Vec3d look, int time, Action action) {
+    private record Shot(String name, Site site, String piece, Vec3d eye, Vec3d look, int time, Action action) {
         Shot at(int newTime) {
-            return new Shot(name, structure, piece, eye, look, newTime, action);
+            return new Shot(name, site, piece, eye, look, newTime, action);
         }
 
         Shot doing(Action newAction) {
-            return new Shot(name, structure, piece, eye, look, time, newAction);
+            return new Shot(name, site, piece, eye, look, time, newAction);
         }
     }
 
