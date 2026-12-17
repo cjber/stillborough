@@ -49,6 +49,9 @@ public final class CaptureMode implements ClientModInitializer {
             new Shot("town-snowy", "city_snowy", View.OVERVIEW, 300),
             new Shot("town-taiga", "city_taiga", View.OVERVIEW, 60),
             new Shot("town-savanna", "city_savanna", View.OVERVIEW, 220),
+            new Shot("town-forest", "city_forest", View.OVERVIEW, 120),
+            new Shot("town-jungle", "city_jungle", View.OVERVIEW, 40),
+            new Shot("town-swamp", "city_swamp", View.OVERVIEW, 200),
             new Shot("farm-plains", "farm_plains", View.FARM, 45),
             new Shot("farm-desert", "farm_desert", View.FARM, 250));
 

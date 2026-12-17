@@ -1,0 +1,32 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:farm/swamp/homestead",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:farm/swamp/farmstead",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "stillborough:farm/swamp/croft",
+        "processors": "stillborough:weathering",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

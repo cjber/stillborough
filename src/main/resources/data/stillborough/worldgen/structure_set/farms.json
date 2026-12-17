@@ -19,6 +19,18 @@
     {
       "structure": "stillborough:farm_snowy",
       "weight": 1
+    },
+    {
+      "structure": "stillborough:farm_forest",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:farm_jungle",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:farm_swamp",
+      "weight": 1
     }
   ],
   "placement": {

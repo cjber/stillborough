@@ -47,9 +47,11 @@ import net.stillborough.item.TreeFeller;
 import net.stillborough.world.ConfiguredSpreadPlacement;
 
 public final class StillboroughTests implements FabricGameTest {
-    private static final List<String> PALETTES = List.of("plains", "savanna", "taiga", "desert", "snowy");
-    private static final Map<String, String> UNDEAD = Map.of(
-            "plains", "zombie", "savanna", "zombie", "taiga", "zombie", "desert", "husk", "snowy", "stray");
+    private static final List<String> PALETTES = List.of("plains", "savanna", "taiga", "desert", "snowy",
+            "forest", "jungle", "swamp");
+    private static final Map<String, String> UNDEAD = Map.of("plains", "zombie", "savanna", "zombie",
+            "taiga", "zombie", "desert", "husk", "snowy", "stray", "forest", "zombie", "jungle", "zombie",
+            "swamp", "zombie");
     private static final List<String> LOOT_TABLES = List.of("city_house", "city_shop", "city_workshop",
             "city_tool_cache", "city_clinic", "city_town_hall", "farm_house", "farm_barn", "farm_tool_cache",
             "farm_cellar");
