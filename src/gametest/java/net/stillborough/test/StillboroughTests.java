@@ -1,5 +1,8 @@
 package net.stillborough.test;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -39,13 +42,16 @@ import net.stillborough.Stillborough;
 import net.stillborough.StillboroughContent;
 import net.stillborough.block.RottenPlanksBlock;
 import net.stillborough.config.StillboroughConfig;
+import net.stillborough.config.StructureSpread;
 import net.stillborough.item.TreeFeller;
 import net.stillborough.world.ConfiguredSpreadPlacement;
 
 public final class StillboroughTests implements FabricGameTest {
-    private static final List<String> PALETTES = List.of("plains", "savanna", "taiga", "desert", "snowy");
-    private static final Map<String, String> UNDEAD = Map.of(
-            "plains", "zombie", "savanna", "zombie", "taiga", "zombie", "desert", "husk", "snowy", "stray");
+    private static final List<String> PALETTES = List.of("plains", "savanna", "taiga", "desert", "snowy",
+            "forest", "jungle", "swamp");
+    private static final Map<String, String> UNDEAD = Map.of("plains", "zombie", "savanna", "zombie",
+            "taiga", "zombie", "desert", "husk", "snowy", "stray", "forest", "zombie", "jungle", "zombie",
+            "swamp", "zombie");
     private static final List<String> LOOT_TABLES = List.of("city_house", "city_shop", "city_workshop",
             "city_tool_cache", "city_clinic", "city_town_hall", "farm_house", "farm_barn", "farm_tool_cache",
             "farm_cellar");
@@ -152,9 +158,28 @@ public final class StillboroughTests implements FabricGameTest {
                     setting.asString() + " structure set must list every palette");
             test.assertTrue(set.placement() instanceof ConfiguredSpreadPlacement placement
                     && placement.setting() == setting
-                    && placement.getSpacing() == setting.spacing(config).spacing()
-                    && placement.getSeparation() == setting.spacing(config).separation(),
+                    && placement.getSpacing() == setting.spread(config).spacing()
+                    && placement.getSeparation() == setting.spread(config).separation()
+                    && placement.enabled() == setting.spread(config).enabled(),
                     setting.asString() + " placement does not use the configured spacing");
+        }
+        test.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void switchedOffStructuresNeverStart(TestContext test) {
+        var calculator = test.getWorld().getChunkManager().getStructurePlacementCalculator();
+        for (var setting : ConfiguredSpreadPlacement.Setting.values()) {
+            var on = ConfiguredSpreadPlacement.of(setting, new StructureSpread(true, 8, 2), 1234);
+            var off = ConfiguredSpreadPlacement.of(setting, new StructureSpread(false, 8, 2), 1234);
+            int starts = 0;
+            for (int x = 0; x < 64; x++) {
+                for (int z = 0; z < 64; z++) {
+                    test.assertTrue(!off.shouldGenerate(calculator, x, z), setting.asString() + " started while off");
+                    starts += on.shouldGenerate(calculator, x, z) ? 1 : 0;
+                }
+            }
+            test.assertTrue(starts >= 32, setting.asString() + " placement found only " + starts + " starts");
         }
         test.complete();
     }
@@ -231,6 +256,34 @@ public final class StillboroughTests implements FabricGameTest {
         player.interactionManager.tryBreakBlock(test.getAbsolutePos(new BlockPos(2, 1, 2)));
         test.expectBlock(Blocks.AIR, 2, 1, 2);
         test.expectBlock(Blocks.OAK_LOG, 2, 2, 2);
+        test.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void hatchetFellsNoMoreThanTheConfiguredLogs(TestContext test) throws IOException {
+        plantTree(test, true);
+        for (int y = 6; y <= 9; y++) {
+            test.setBlockState(2, y, 2, Blocks.OAK_LOG);
+        }
+        int limit = StillboroughConfig.get().hatchetMaxLogs();
+        test.assertTrue(limit == 64, "the default log limit is " + limit);
+        var original = StillboroughConfig.get();
+        Path file = Files.createTempFile("stillborough", ".json");
+        try {
+            Files.writeString(file, "{\"hatchetMaxLogs\": 6}");
+            StillboroughConfig.load(file);
+            ItemStack hatchet = new ItemStack(StillboroughContent.HATCHET);
+            BlockPos base = new BlockPos(2, 1, 2);
+            BlockState log = test.getBlockState(base);
+            test.setBlockState(base, Blocks.AIR);
+            int felled = TreeFeller.fell(test.getWorld(), test.getAbsolutePos(base), log, null, hatchet);
+            test.assertTrue(felled == 6, "felled " + felled + " logs with a limit of 6");
+            test.expectBlock(Blocks.OAK_LOG, 2, 8, 2);
+        } finally {
+            Files.writeString(file, original.toJson());
+            StillboroughConfig.load(file);
+            Files.delete(file);
+        }
         test.complete();
     }
 

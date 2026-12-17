@@ -19,6 +19,18 @@
     {
       "structure": "stillborough:city_snowy",
       "weight": 1
+    },
+    {
+      "structure": "stillborough:city_forest",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:city_jungle",
+      "weight": 1
+    },
+    {
+      "structure": "stillborough:city_swamp",
+      "weight": 1
     }
   ],
   "placement": {

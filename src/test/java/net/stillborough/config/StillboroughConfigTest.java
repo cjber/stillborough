@@ -18,8 +18,27 @@ class StillboroughConfigTest {
     @Test
     void missingSectionsKeepDefaults() {
         var config = StillboroughConfig.parse("{\"cities\": {\"spacing\": 60}}");
-        assertEquals(new SpawnSpacing(60, 14), config.cities());
+        assertEquals(new StructureSpread(true, 60, 14), config.cities());
         assertEquals(StillboroughConfig.DEFAULTS.farms(), config.farms());
+    }
+
+    @Test
+    void townsAndFarmsCanBeSwitchedOff() {
+        var config = StillboroughConfig.parse("{\"cities\": {\"enabled\": false}, \"farms\": {\"spacing\": 50}}");
+        assertEquals(new StructureSpread(false, 40, 14), config.cities());
+        assertEquals(new StructureSpread(true, 50, 9), config.farms());
+        assertThrows(IllegalArgumentException.class,
+                () -> StillboroughConfig.parse("{\"cities\": {\"enabled\": \"no\"}}"));
+    }
+
+    @Test
+    void hatchetLimitIsChecked() {
+        assertEquals(12, StillboroughConfig.parse("{\"hatchetMaxLogs\": 12}").hatchetMaxLogs());
+        assertEquals(64, StillboroughConfig.parse("{}").hatchetMaxLogs());
+        for (String bad : new String[] {"0", "513", "\"many\"", "2.5"}) {
+            assertThrows(IllegalArgumentException.class,
+                    () -> StillboroughConfig.parse("{\"hatchetMaxLogs\": " + bad + "}"), bad);
+        }
     }
 
     @Test
@@ -35,7 +54,7 @@ class StillboroughConfigTest {
                 () -> StillboroughConfig.parse("{\"cities\": {\"spacing\": \"far\"}}"));
         assertThrows(IllegalArgumentException.class, () -> StillboroughConfig.parse("{\"cities\": 40}"));
         assertThrows(IllegalArgumentException.class, () -> StillboroughConfig.parse("[]"));
-        assertThrows(IllegalArgumentException.class, () -> new SpawnSpacing(0, 0));
+        assertThrows(IllegalArgumentException.class, () -> new StructureSpread(true, 0, 0));
     }
 
     @Test
@@ -47,7 +66,7 @@ class StillboroughConfigTest {
 
         Files.writeString(file, "{\"cities\": {\"spacing\": 80, \"separation\": 30}}");
         StillboroughConfig.load(file);
-        assertEquals(new SpawnSpacing(80, 30), StillboroughConfig.get().cities());
+        assertEquals(new StructureSpread(true, 80, 30), StillboroughConfig.get().cities());
 
         Files.writeString(file, "{\"cities\": {\"spacing\": 5, \"separation\": 9}}");
         StillboroughConfig.load(file);

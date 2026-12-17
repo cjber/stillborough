@@ -4,6 +4,9 @@
     "stillborough:city_savanna",
     "stillborough:city_taiga",
     "stillborough:city_desert",
-    "stillborough:city_snowy"
+    "stillborough:city_snowy",
+    "stillborough:city_forest",
+    "stillborough:city_jungle",
+    "stillborough:city_swamp"
   ]
 }

@@ -16,7 +16,7 @@ Stillborough adds deserted towns and abandoned farms to new Overworld chunks in 
 
 ## Quickstart
 
-Create a world with structures on and head into plains, savanna, taiga, snowy or desert biomes. Towns and farms only appear in chunks generated after the mod is installed. With cheats on, `/locate structure #stillborough:cities` or `/locate structure #stillborough:farms` gives the nearest one.
+Create a world with structures on and head into a plains, forest, savanna, taiga, snowy, desert, jungle or swamp biome. Towns and farms only appear in chunks generated after the mod is installed. With cheats on, `/locate structure #stillborough:cities` or `/locate structure #stillborough:farms` gives the nearest one.
 
 ## Towns
 
@@ -25,10 +25,13 @@ Towns grow from a square with a dry well, an empty market or a green, and their 
 Each biome builds its towns from its own materials:
 
 - Plains, sunflower plains and meadows: oak, brick and stone brick.
+- Forests, flower forests, birch forests and dark forests: birch, stone brick and dark oak roofs.
 - Savannas: acacia, terracotta and mud brick.
 - Taigas and old growth taigas: spruce, cobblestone and stone brick.
 - Snowy plains and snowy taigas: spruce, stone brick and diorite under snow.
 - Deserts: sandstone and terracotta with flat roofs.
+- Jungles, sparse jungles and bamboo jungles: jungle wood and mossy stone brick, with vines.
+- Swamps and mangrove swamps: mangrove wood and mud brick.
 
 ![A sandstone and terracotta town climbing a desert hill](docs/screenshots/town-desert.png)
 
@@ -51,7 +54,7 @@ Abandoned homesteads, farmsteads and crofts sit away from the towns, with overgr
 Every town has a Machete to find and every farm a Hatchet. Both are iron tools: they wear out, repair with iron ingots at an anvil and smelt down to iron nuggets.
 
 - **Machete**: right-click grass, ferns, flowers, vines, berry bushes or cobwebs to clear a 3 by 3 by 3 patch in one swing. It cuts leaves, bamboo, melons, pumpkins, hay and moss quickly and takes the usual sword enchantments.
-- **Hatchet**: chopping the bottom log of a tree fells the whole tree, up to 64 logs, one point of durability per log. It leaves log walls and buildings alone, stops before the hatchet breaks, and cuts a single log when you sneak. It takes the usual axe enchantments.
+- **Hatchet**: chopping the bottom log of a tree fells the whole tree, up to 64 logs (a setting in the config), one point of durability per log. It leaves log walls and buildings alone, stops before the hatchet breaks, and cuts a single log when you sneak. It takes the usual axe enchantments.
 
 ## Advancements
 
@@ -71,18 +74,31 @@ Savanna towns:
 
 ![An acacia town running down to a river in the savanna](docs/screenshots/town-savanna.png)
 
+Forest towns:
+
+![A birch and dark oak town among forest trees](docs/screenshots/town-forest.png)
+
+Jungle towns:
+
+![A jungle town of jungle wood and mossy stone, running down to a river](docs/screenshots/town-jungle.png)
+
+Swamp towns:
+
+![A mangrove wood and mud brick town in wooded hills](docs/screenshots/town-swamp.png)
+
 A desert homestead:
 
 ![A desert homestead with a cactus patch and dry beds](docs/screenshots/farm-desert.png)
 
 ## Configuration
 
-`config/stillborough.json` is written on first launch and sets the spacing of towns and farms in chunks. `spacing` is the size of the grid cell each one may spawn in and `separation` the minimum gap, which must be smaller than `spacing`. A file that fails to parse is reported in the log and the defaults are used.
+`config/stillborough.json` is written on first launch. Each of `cities` and `farms` has `enabled` (set it to false to stop that kind spawning), `spacing` (the size in chunks of the grid cell each one may spawn in) and `separation` (the minimum gap, which must be smaller than `spacing`). `hatchetMaxLogs` is the most logs one swing of the Hatchet fells, from 1 to 512. Numbers must be whole. A file that fails to parse is reported in the log and the defaults are used. Changes apply after a restart, and worlds keep the towns they already have.
 
 ```json
 {
-  "cities": { "spacing": 40, "separation": 14 },
-  "farms": { "spacing": 28, "separation": 9 }
+  "cities": { "enabled": true, "spacing": 40, "separation": 14 },
+  "farms": { "enabled": true, "spacing": 28, "separation": 9 },
+  "hatchetMaxLogs": 64
 }
 ```
 

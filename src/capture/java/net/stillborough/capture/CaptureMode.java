@@ -1,6 +1,7 @@
 package net.stillborough.capture;
 
 import com.mojang.datafixers.util.Pair;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -39,6 +40,7 @@ public final class CaptureMode implements ClientModInitializer {
     private static final Logger LOGGER = LoggerFactory.getLogger("stillborough-capture");
     private static final String SEED = System.getProperty("stillborough.capture.seed", "stillborough");
     private static final int SEARCH_RADIUS_CHUNKS = 160;
+    private static final int LEVEL_RANGE = 10;
     private static final int MIN_RENDER_TICKS = 300;
     private static final int MAX_RENDER_TICKS = 2400;
 
@@ -49,6 +51,9 @@ public final class CaptureMode implements ClientModInitializer {
             new Shot("town-snowy", "city_snowy", View.OVERVIEW, 300),
             new Shot("town-taiga", "city_taiga", View.OVERVIEW, 60),
             new Shot("town-savanna", "city_savanna", View.OVERVIEW, 220),
+            new Shot("town-forest", "city_forest", View.CLOSE, 120, true),
+            new Shot("town-jungle", "city_jungle", View.OVERVIEW, 40, true),
+            new Shot("town-swamp", "city_swamp", View.CLOSE, 200, true),
             new Shot("farm-plains", "farm_plains", View.FARM, 45),
             new Shot("farm-desert", "farm_desert", View.FARM, 250));
 
@@ -167,17 +172,9 @@ public final class CaptureMode implements ClientModInitializer {
         Identifier id = Identifier.of("stillborough", shot.structure());
         RegistryEntry<Structure> structure = world.getRegistryManager().get(RegistryKeys.STRUCTURE)
                 .getEntry(id).orElseThrow();
-        Pair<BlockPos, RegistryEntry<Structure>> found = world.getChunkManager().getChunkGenerator()
-                .locateStructure(world, RegistryEntryList.of(structure), BlockPos.ORIGIN, SEARCH_RADIUS_CHUNKS, false);
-        if (found == null) {
-            LOGGER.error("No {} within {} chunks of the origin", id, SEARCH_RADIUS_CHUNKS);
-            return false;
-        }
-        ChunkPos chunk = new ChunkPos(found.getFirst());
-        StructureStart start = world.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS)
-                .getStructureStart(structure.value());
+        StructureStart start = shot.inBiome() ? locateSettled(world, structure) : locateNearest(world, structure);
         if (start == null || !start.hasChildren()) {
-            LOGGER.error("{} at {} has no pieces", id, chunk);
+            LOGGER.error("{} has no usable start within {} chunks", id, SEARCH_RADIUS_CHUNKS);
             return false;
         }
         BlockBox box = shot.view() == View.STREET ? start.getChildren().get(0).getBoundingBox() : start.getBoundingBox();
@@ -188,6 +185,7 @@ public final class CaptureMode implements ClientModInitializer {
         double angle = Math.toRadians(shot.angle());
         double distance = switch (shot.view()) {
             case OVERVIEW -> radius * 0.75 + 12;
+            case CLOSE -> radius * 0.4 + 6;
             case FARM -> radius + 10;
             case STREET -> radius + 2;
         };
@@ -196,6 +194,7 @@ public final class CaptureMode implements ClientModInitializer {
         int cameraGround = surface(world, (int) cameraX, (int) cameraZ);
         double cameraY = switch (shot.view()) {
             case OVERVIEW -> Math.max(ground, cameraGround) + radius * 0.45 + 12;
+            case CLOSE -> Math.max(ground, cameraGround) + radius * 0.25 + 8;
             case FARM -> Math.max(ground, cameraGround) + radius * 0.5 + 8;
             case STREET -> Math.max(ground, cameraGround) + 3.5;
         };
@@ -213,6 +212,77 @@ public final class CaptureMode implements ClientModInitializer {
         return true;
     }
 
+    private static StructureStart locateNearest(ServerWorld world, RegistryEntry<Structure> structure) {
+        Pair<BlockPos, RegistryEntry<Structure>> found = world.getChunkManager().getChunkGenerator()
+                .locateStructure(world, RegistryEntryList.of(structure), BlockPos.ORIGIN, SEARCH_RADIUS_CHUNKS, false);
+        return found == null ? null : startAt(world, structure, found.getFirst());
+    }
+
+    /**
+     * Searches outwards from rings of origins for a start whose centre is in one of the structure's own
+     * biomes and whose area is level, so the gallery shows the town where a player will find it.
+     */
+    private static StructureStart locateSettled(ServerWorld world, RegistryEntry<Structure> structure) {
+        StructureStart best = null;
+        int bestRange = Integer.MAX_VALUE;
+        for (BlockPos origin : searchOrigins()) {
+            Pair<BlockPos, RegistryEntry<Structure>> found = world.getChunkManager().getChunkGenerator()
+                    .locateStructure(world, RegistryEntryList.of(structure), origin, SEARCH_RADIUS_CHUNKS, false);
+            StructureStart start = found == null ? null : startAt(world, structure, found.getFirst());
+            if (start == null || !start.hasChildren()) {
+                continue;
+            }
+            BlockBox box = start.getBoundingBox();
+            int x = (box.getMinX() + box.getMaxX()) / 2;
+            int z = (box.getMinZ() + box.getMaxZ()) / 2;
+            BlockPos centre = new BlockPos(x, surface(world, x, z), z);
+            if (!structure.value().getValidBiomes().contains(world.getBiome(centre))) {
+                continue;
+            }
+            int range = heightRange(world, box);
+            if (range <= LEVEL_RANGE) {
+                return start;
+            }
+            if (range < bestRange) {
+                best = start;
+                bestRange = range;
+            }
+        }
+        return best;
+    }
+
+    private static List<BlockPos> searchOrigins() {
+        List<BlockPos> origins = new ArrayList<>();
+        origins.add(BlockPos.ORIGIN);
+        for (int ring = 1; ring <= 2; ring++) {
+            for (int i = 0; i < 8 * ring; i++) {
+                double angle = 2 * Math.PI * i / (8 * ring);
+                origins.add(new BlockPos((int) (Math.cos(angle) * ring * 1200), 0, (int) (Math.sin(angle) * ring * 1200)));
+            }
+        }
+        return origins;
+    }
+
+    private static int heightRange(ServerWorld world, BlockBox box) {
+        int low = Integer.MAX_VALUE;
+        int high = Integer.MIN_VALUE;
+        for (int i = 0; i <= 4; i++) {
+            for (int j = 0; j <= 4; j++) {
+                int x = box.getMinX() + box.getBlockCountX() * i / 4;
+                int z = box.getMinZ() + box.getBlockCountZ() * j / 4;
+                int y = surface(world, Math.min(x, box.getMaxX()), Math.min(z, box.getMaxZ()));
+                low = Math.min(low, y);
+                high = Math.max(high, y);
+            }
+        }
+        return high - low;
+    }
+
+    private static StructureStart startAt(ServerWorld world, RegistryEntry<Structure> structure, BlockPos pos) {
+        ChunkPos chunk = new ChunkPos(pos);
+        return world.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS).getStructureStart(structure.value());
+    }
+
     /** The heightmap is empty until the chunk is fully generated, so load it before reading it. */
     private static int surface(ServerWorld world, int x, int z) {
         world.getChunk(new BlockPos(x, 0, z));
@@ -221,8 +291,11 @@ public final class CaptureMode implements ClientModInitializer {
 
     private enum Stage { TITLE, CREATING, LOADING, SETUP, NEXT_SHOT, FRAMING, RENDERING, FINISHING, DONE }
 
-    private enum View { OVERVIEW, STREET, FARM }
+    private enum View { OVERVIEW, CLOSE, STREET, FARM }
 
-    private record Shot(String name, String structure, View view, double angle) {
+    private record Shot(String name, String structure, View view, double angle, boolean inBiome) {
+        Shot(String name, String structure, View view, double angle) {
+            this(name, structure, view, angle, false);
+        }
     }
 }

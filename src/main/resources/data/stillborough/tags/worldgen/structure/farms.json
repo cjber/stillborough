@@ -4,6 +4,9 @@
     "stillborough:farm_savanna",
     "stillborough:farm_taiga",
     "stillborough:farm_desert",
-    "stillborough:farm_snowy"
+    "stillborough:farm_snowy",
+    "stillborough:farm_forest",
+    "stillborough:farm_jungle",
+    "stillborough:farm_swamp"
   ]
 }

@@ -3,20 +3,76 @@
   "modrinth_project_id": "XTVMiHuX",
   "summary": "Deserted towns and abandoned farms to search, with rotten floors, a Machete and a Hatchet.",
   "categories": [
+    "adventure",
+    "worldgen",
+    "equipment"
+  ],
+  "curseforge_categories": [
     "Adventure and RPG",
     "World Gen",
     "Structures"
   ],
   "loaders": [
-    "Fabric"
+    "fabric"
   ],
   "game_versions": [
     "1.21.1"
   ],
+  "license": "MIT",
+  "client_side": "required",
+  "server_side": "required",
   "dependencies": {
     "required": [
       "fabric-api"
     ]
   },
-  "environment": "client and server"
+  "source_url": "https://github.com/cjber/stillborough",
+  "issues_url": "https://github.com/cjber/stillborough/issues",
+  "gallery": [
+    {
+      "file": "docs/screenshots/town-plains.png",
+      "caption": "A deserted plains town spread along its streets, with a sinkhole square in the woods",
+      "featured": true
+    },
+    {
+      "file": "docs/screenshots/street-plains.png",
+      "caption": "A town square at street level: a dry well, a fallen lamp post and a tipped hay cart"
+    },
+    {
+      "file": "docs/screenshots/town-desert.png",
+      "caption": "A sandstone and terracotta town climbing a desert hill"
+    },
+    {
+      "file": "docs/screenshots/town-snowy.png",
+      "caption": "Spruce houses and stone apartments half buried in a snowy plain"
+    },
+    {
+      "file": "docs/screenshots/town-taiga.png",
+      "caption": "A taiga town on a forested slope"
+    },
+    {
+      "file": "docs/screenshots/town-savanna.png",
+      "caption": "An acacia town running down to a river in the savanna"
+    },
+    {
+      "file": "docs/screenshots/town-forest.png",
+      "caption": "A birch and dark oak town among forest trees"
+    },
+    {
+      "file": "docs/screenshots/town-jungle.png",
+      "caption": "A jungle town of jungle wood and mossy stone, running down to a river"
+    },
+    {
+      "file": "docs/screenshots/town-swamp.png",
+      "caption": "A mangrove wood and mud brick town in wooded hills"
+    },
+    {
+      "file": "docs/screenshots/farm-plains.png",
+      "caption": "A plains farm with overgrown fields, a scarecrow and a collapsed silo"
+    },
+    {
+      "file": "docs/screenshots/farm-desert.png",
+      "caption": "A desert homestead with a cactus patch and dry beds"
+    }
+  ]
 }

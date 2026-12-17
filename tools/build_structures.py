@@ -6,7 +6,7 @@
 
 Cities are jigsaw structures: a square starts the town, streets branch from it and buildings
 attach to the street sides. Farms are single templates in three layouts. Each settlement comes in
-five biome palettes, so a plains city and a desert city share the same layout code.
+eight biome palettes, so a plains city and a desert city share the same layout code.
 """
 
 import gzip
@@ -144,6 +144,75 @@ PALETTES = {
         crops=["potatoes", "beetroots"],
         animals=["sheep", "rabbit", "rabbit"],
         snow=True,
+    ),
+    "forest": palette(
+        biomes=[
+            "minecraft:forest",
+            "minecraft:flower_forest",
+            "minecraft:birch_forest",
+            "minecraft:old_growth_birch_forest",
+            "minecraft:dark_forest",
+        ],
+        road=["gravel", "coarse_dirt", "cobblestone", "podzol", "gravel"],
+        pavement=["stone_bricks", "mossy_stone_bricks", "cobblestone"],
+        walls=["birch_planks", "stone_bricks", "stripped_birch_log", "white_terracotta"],
+        accent="stripped_birch_log",
+        floor="birch_planks",
+        wood="birch",
+        roof_wood="dark_oak",
+        flat_roof=False,
+        ground="grass_block",
+        rubble=["cobblestone", "mossy_cobblestone", "gravel", "bricks"],
+        plants=["short_grass", "fern", "tall_grass", "lily_of_the_valley", "oxeye_daisy"],
+        leaves="birch_leaves",
+        log="birch_log",
+        lamp_post="mossy_cobblestone_wall",
+        undead="zombie",
+        crops=["wheat", "carrots", "beetroots"],
+        animals=["pig", "sheep", "chicken", "cow"],
+        snow=False,
+    ),
+    "jungle": palette(
+        biomes=["minecraft:jungle", "minecraft:sparse_jungle", "minecraft:bamboo_jungle"],
+        road=["mossy_cobblestone", "coarse_dirt", "cobblestone", "gravel"],
+        pavement=["mossy_stone_bricks", "stone_bricks", "mossy_cobblestone"],
+        walls=["jungle_planks", "mossy_stone_bricks", "stripped_jungle_log", "mossy_cobblestone"],
+        accent="stripped_jungle_log",
+        floor="jungle_planks",
+        wood="jungle",
+        roof_wood="jungle",
+        flat_roof=False,
+        ground="grass_block",
+        rubble=["mossy_cobblestone", "cobblestone", "gravel"],
+        plants=["fern", "short_grass", "tall_grass", "large_fern", "poppy"],
+        leaves="jungle_leaves",
+        log="jungle_log",
+        lamp_post="mossy_cobblestone_wall",
+        undead="zombie",
+        crops=["potatoes", "carrots"],
+        animals=["chicken", "pig", "chicken"],
+        snow=False,
+    ),
+    "swamp": palette(
+        biomes=["minecraft:swamp", "minecraft:mangrove_swamp"],
+        road=["gravel", "packed_mud", "coarse_dirt", "mud"],
+        pavement=["mud_bricks", "mossy_stone_bricks", "stone_bricks"],
+        walls=["mangrove_planks", "mud_bricks", "stripped_mangrove_log", "mossy_stone_bricks"],
+        accent="stripped_mangrove_log",
+        floor="mangrove_planks",
+        wood="mangrove",
+        roof_wood="mangrove",
+        flat_roof=False,
+        ground="grass_block",
+        rubble=["mud_bricks", "mossy_cobblestone", "gravel", "packed_mud"],
+        plants=["short_grass", "fern", "blue_orchid", "tall_grass", "dead_bush"],
+        leaves="mangrove_leaves",
+        log="mangrove_log",
+        lamp_post="mud_brick_wall",
+        undead="zombie",
+        crops=["wheat", "potatoes"],
+        animals=["sheep", "chicken", "cow"],
+        snow=False,
     ),
 }
 
@@ -1348,7 +1417,7 @@ def barn(t, pal, rng, x0, z0, table):
         11,
         13,
         2,
-        f"{pal['wood']}_planks" if pal["wood"] != "jungle" else "smooth_sandstone",
+        f"{pal['wood']}_planks" if pal["ground"] != "sand" else "smooth_sandstone",
         roof="pitched",
     )
     b.shell(windows=False)
@@ -1554,7 +1623,7 @@ def croft(pal, rng, p):
         7,
         8,
         1,
-        f"{pal['wood']}_planks" if pal["wood"] != "jungle" else "sandstone",
+        f"{pal['wood']}_planks" if pal["ground"] != "sand" else "sandstone",
         roof="pitched",
     )
     b.shell(windows=False)
@@ -1645,7 +1714,16 @@ SPAWNS = {
     ],
 }
 
-CITY_SIZE = {"plains": 7, "savanna": 5, "taiga": 5, "desert": 6, "snowy": 6}
+CITY_SIZE = {
+    "plains": 7,
+    "savanna": 5,
+    "taiga": 5,
+    "desert": 6,
+    "snowy": 6,
+    "forest": 6,
+    "jungle": 5,
+    "swamp": 5,
+}
 
 
 def structure(name, p, pal, start_pool, size, max_distance):
