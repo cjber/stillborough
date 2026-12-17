@@ -1,16 +1,16 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "b7fc26941d331e3d3b1b961a585bdf16db316415ef23491ab9b1cd96106af60e",
-  "source_commit": "d15c5a98cd0e21bd3658f3be88552b3b8b962af5",
+  "input_digest": "fb2c891d930b773d79ffc5da3c884893e3415c6dc162f912ba0e2cef3bee8a04",
+  "source_commit": "51fe0ca9a9d87a68accd6c9895eee85841ce7455",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/stillborough/actions/runs/50133111713",
-    "finished_at": "2026-12-17T19:14:27Z"
+    "where": "https://github.com/cjber/stillborough/actions/runs/50143714696",
+    "finished_at": "2026-12-17T20:06:27Z"
   },
   "review": {
     "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-17T19:15:39Z",
+    "reviewed_at": "2026-12-17T20:07:30Z",
     "coverage": {
       "verdict": "pass",
       "note": "Towns in five biomes, street details, night undead, loot, Rotten Planks, both farm looks, both tools and an advancement are shown. Forest, taiga and swamp towns are only described in text; forest is seen in the dusk shot."
@@ -20,7 +20,7 @@
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "56fd9d64f6ce7ce05a2f85785566e8d93cc226cd10181805e9e4d593b15a3221",
+      "sha256": "deead86cc3c38a4ce5c72c68e822e8203cd9b01bbf2185a4264e18b699b77e7c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -36,7 +36,7 @@
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "ac057ce952bb175ba5ba0ad506902e25d8600c570946bda4fee0211b9083ff73",
+      "sha256": "8b9d33c6a5dbd4108b7f6ee388d677d7cf155b9b0a8d8a6e5f9fc7ec3d57fdad",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -52,7 +52,7 @@
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "189052bcacfb175285c2cb6efbd99bf1e5616490d2f015201632b90be11d00ba",
+      "sha256": "a8856e675310f85355821abe8bfe2920650380e971907b3503e364241ca864b3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,12 +63,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Farmhouse, broken barn, silo, well, paddock with animals, crops and scarecrow on dry ground. Sky about a fifth."
+      "note": "Farmhouse, large timber outbuilding, stone silo, well, paddock with animals, crops and scarecrow on dry ground. Sky about a fifth."
     },
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "d0a9b915d0f3222ba81cfa58c00cc65af2c5f2296d1753aca34a766acd2b0af1",
+      "sha256": "f90abc51c54b6724566a5fbce2c366f9b147215f7fd58b01957c1096a30c6bcd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -79,12 +79,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Player mid-swing, trunk gone, logs dropping and the canopy left hanging. Player is about a quarter of the frame height, with the felled tree and town around."
+      "note": "Player about two fifths of the frame height with the Hatchet clear, logs dropping where the trunk stood and bark falling from above. No grass over the player or the logs."
     },
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "0d00df85ae2a7e52f15b7accc9e974c036aebd4bb650c158d38158cce9e503e3",
+      "sha256": "844b7858165d1f96b7de683732b9ed394aa5558b34ee10a8fbcf2ddcb2cd97af",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -95,12 +95,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Player mid-swing with the Machete, cut grass flying and bare ground in front. Tall grass in the right foreground overlaps the player's back, not the tool."
+      "note": "Player whole and near the centre, over a third of the frame height, Machete clear against the grass. Bare cut patch with settling clippings in front, uncut grass behind and to both sides. Short savanna grass, so the patch is clear but low contrast."
     },
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "1950583e0ac622ca436dacbc8c5759dfaf1cb53c89752116e993bf917e933141",
+      "sha256": "5e557044a84347e39ff8977c3c79a4eb0c2c6d2ff2afcc3fa90d7f27b40ce781",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -116,7 +116,7 @@
     {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "bcfc49be5d52d5282b277ed3ff2e2cd601fd87e580d7f9dd7f66f19e1648ef28",
+      "sha256": "d315b398677a80ceabc44f4fb276d56d966e3560668865f178e61d0a5cdb0174",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -132,7 +132,7 @@
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "eb7b6341abe3efeba10f2dfb787c76cc8c76731c1818d9f28f8617982a7f9e19",
+      "sha256": "41549cdb1a87d8b4ab5783937b036ac4b8b7e56542242d79aa834425a209e67a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -148,7 +148,7 @@
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "16a74d7086c58221bc27efe8e6c76baea326f3e0d8e1cae2741a4ab4d086a8de",
+      "sha256": "656ec04c6821db1d0bf0d2960d37cd6cdb9291d636a2ec495ece60c76b770af6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -164,7 +164,7 @@
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "132ef4514d762af6eff2a6b6d0a26bdc2d0f7450eec3e3e0a1c2570b3cb21574",
+      "sha256": "163117d83cec984fa20bc63fdb55b83ba60fccd7ee520642901dc1686b01cc89",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -180,7 +180,7 @@
     {
       "path": "docs/screenshots/town-plains.png",
       "kind": "capture",
-      "sha256": "d497e954e53cd3100e5a1c0566b35c31b2aa82968c38df8052f53ea87c4f820e",
+      "sha256": "e079479ce574f1311c4840e96eb0ecd6112bc5846ba530443f7db15bcd73b907",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -196,7 +196,7 @@
     {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "f3e3c983653bb76703a976ee2efaeeff4a53f73fef68ceb026b50fb9653ee740",
+      "sha256": "a095fa0f2e3006daed33a835f86cf79eb8ee6d0b5df31b9b13789a4ae6079e31",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -212,7 +212,7 @@
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "fd640d38191a930b6ce2b5e130f63d4b69e4a616878c237fb5255b19b1179402",
+      "sha256": "a291ecf2bd950f181dc735cdb9f45a7443de37651ecee0ffebc000149a905634",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -228,7 +228,7 @@
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "7792a7cfbec5a069f7c1451ddfc69243c6169d38d2bb9fad87f66a79edd1da2d",
+      "sha256": "ddcc9ae6df82f9aa69e8c8935c315f3b8d6935048d4581f779a1f743ce075939",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
