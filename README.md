@@ -84,7 +84,7 @@ Jungle towns:
 
 Swamp towns:
 
-![A mangrove wood and mud brick town in a swamp](docs/screenshots/town-swamp.png)
+![A mangrove wood and mud brick town in wooded hills](docs/screenshots/town-swamp.png)
 
 A desert homestead:
 

@@ -49,9 +49,9 @@ public final class CaptureMode implements ClientModInitializer {
             new Shot("town-snowy", "city_snowy", View.OVERVIEW, 300),
             new Shot("town-taiga", "city_taiga", View.OVERVIEW, 60),
             new Shot("town-savanna", "city_savanna", View.OVERVIEW, 220),
-            new Shot("town-forest", "city_forest", View.OVERVIEW, 120),
+            new Shot("town-forest", "city_forest", View.CLOSE, 120),
             new Shot("town-jungle", "city_jungle", View.OVERVIEW, 40),
-            new Shot("town-swamp", "city_swamp", View.OVERVIEW, 200),
+            new Shot("town-swamp", "city_swamp", View.CLOSE, 200),
             new Shot("farm-plains", "farm_plains", View.FARM, 45),
             new Shot("farm-desert", "farm_desert", View.FARM, 250));
 
@@ -191,6 +191,7 @@ public final class CaptureMode implements ClientModInitializer {
         double angle = Math.toRadians(shot.angle());
         double distance = switch (shot.view()) {
             case OVERVIEW -> radius * 0.75 + 12;
+            case CLOSE -> radius * 0.4 + 6;
             case FARM -> radius + 10;
             case STREET -> radius + 2;
         };
@@ -199,6 +200,7 @@ public final class CaptureMode implements ClientModInitializer {
         int cameraGround = surface(world, (int) cameraX, (int) cameraZ);
         double cameraY = switch (shot.view()) {
             case OVERVIEW -> Math.max(ground, cameraGround) + radius * 0.45 + 12;
+            case CLOSE -> Math.max(ground, cameraGround) + radius * 0.25 + 8;
             case FARM -> Math.max(ground, cameraGround) + radius * 0.5 + 8;
             case STREET -> Math.max(ground, cameraGround) + 3.5;
         };
@@ -224,7 +226,7 @@ public final class CaptureMode implements ClientModInitializer {
 
     private enum Stage { TITLE, CREATING, LOADING, SETUP, NEXT_SHOT, FRAMING, RENDERING, FINISHING, DONE }
 
-    private enum View { OVERVIEW, STREET, FARM }
+    private enum View { OVERVIEW, CLOSE, STREET, FARM }
 
     private record Shot(String name, String structure, View view, double angle) {
     }
