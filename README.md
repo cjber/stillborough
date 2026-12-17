@@ -53,7 +53,7 @@ Some floors are Rotten Planks. They creak and give way a moment after a player o
 
 Abandoned homesteads, farmsteads and crofts sit away from the towns, with overgrown fields, orchards, scarecrows, barns and the odd animal that stayed. A tool cache holds the Hatchet, the cellar holds seeds and the farmhouse has a map to the nearest town.
 
-![A plains farm with overgrown fields, a scarecrow, a barn and stray animals](docs/screenshots/farm-plains.png)
+![A plains farm with a farmhouse, a stone silo, a well, a scarecrow and stray animals](docs/screenshots/farm-plains.png)
 
 ## Tools
 
@@ -62,7 +62,7 @@ Every town has a Machete to find and every farm a Hatchet. Both are iron tools: 
 - **Machete**: right-click grass, ferns, flowers, vines, berry bushes or cobwebs to clear a 3 by 3 by 3 patch in one swing. It cuts leaves, bamboo, melons, pumpkins, hay and moss quickly and takes the usual sword enchantments.
 - **Hatchet**: chopping the bottom log of a tree fells the whole tree, up to 64 logs (a setting in the config), one point of durability per log. It leaves log walls and buildings alone, stops before the hatchet breaks, and cuts a single log when you sneak. It takes the usual axe enchantments.
 
-![One swing of the Machete clearing a patch of tall grass](docs/screenshots/machete.png)
+![One swing of the Machete clearing a patch of grass](docs/screenshots/machete.png)
 
 ![The Hatchet felling a whole acacia from its bottom log](docs/screenshots/hatchet.png)
 

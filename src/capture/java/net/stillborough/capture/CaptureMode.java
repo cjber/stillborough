@@ -1,16 +1,12 @@
 package net.stillborough.capture;
 
 import com.mojang.datafixers.util.Pair;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.LeavesBlock;
-import net.minecraft.block.ShapeContext;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.TitleScreen;
 import net.minecraft.client.gui.screen.world.CreateWorldScreen;
@@ -28,7 +24,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.entry.RegistryEntryList;
-import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -41,15 +36,12 @@ import net.minecraft.util.BlockMirror;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.GameMode;
-import net.minecraft.world.Heightmap;
-import net.minecraft.world.RaycastContext;
 import net.minecraft.world.chunk.ChunkStatus;
 import net.minecraft.world.gen.structure.Structure;
 import net.stillborough.StillboroughContent;
@@ -73,8 +65,8 @@ public final class CaptureMode implements ClientModInitializer {
     private static final int SWING_TICKS = 2;
     private static final int MORNING = 2000;
     private static final int DUSK = 12700;
-    private static final int SPOT_RADIUS = 56;
-    private static final double SWING_REACH = 2.2;
+    private static final Vec3d UNDERGROWTH = new Vec3d(-2505.5, 73, 3423.5);
+    private static final Vec3d ACACIA = new Vec3d(2741.5, 63, -4220.5);
 
     private static final Site PLAINS = new Site("city_plains", -1093, -983);
     private static final Site TOWN_HALL = new Site("city_plains", -616, -3662);
@@ -101,8 +93,10 @@ public final class CaptureMode implements ClientModInitializer {
                     .doing(Action.FALL),
             inside("town-hall-chest", TOWN_HALL, "town_hall", new Vec3d(6.2, 6.6, 9.6), new Vec3d(5.8, 5.4, 12.5))
                     .doing(Action.LOOT),
-            orbit("machete", SAVANNA_HILL, "square_", 0, 0, 0).doing(Action.CLEAR),
-            orbit("hatchet", SAVANNA, "square_", 0, 0, 0).doing(Action.FELL),
+            near("machete", SAVANNA_HILL, new Vec3d(-2507, 76.2, 3428.2), new Vec3d(-2504.3, 73.75, 3423.5))
+                    .doing(Action.CLEAR),
+            near("hatchet", SAVANNA, new Vec3d(2740.6, 65.7, -4215.1), new Vec3d(2740.6, 64.9, -4220.5))
+                    .doing(Action.FELL),
             orbit("advancement", SAVANNA, "square_", 180, 13, 6).doing(Action.ADVANCEMENT));
 
     private static volatile @Nullable Scene scene;
@@ -172,6 +166,7 @@ public final class CaptureMode implements ClientModInitializer {
                 if (framing.isDone()) {
                     Action action = SHOTS.get(shot).action();
                     scene = framing.join();
+                    client.options.getFov().setValue(action.fieldOfView);
                     client.options.hudHidden = action != Action.ADVANCEMENT;
                     client.options.setPerspective(action.showsPlayer ? Perspective.THIRD_PERSON_BACK : Perspective.FIRST_PERSON);
                     advance(Stage.RENDERING);
@@ -288,8 +283,8 @@ public final class CaptureMode implements ClientModInitializer {
         StructureStart start = starts.computeIfAbsent(shot.site(), site -> locate(world, site));
         PoolStructurePiece piece = found(piece(start, shot.piece()), shot.piece());
         Scene framed = switch (shot.action()) {
-            case CLEAR -> undergrowth(world, start, piece);
-            case FELL -> tree(world, start, piece);
+            case CLEAR -> Scene.of(shot.eye(), shot.look(), UNDERGROWTH, UNDERGROWTH.add(2.2, 0, 0));
+            case FELL -> Scene.of(shot.eye(), shot.look(), ACACIA, ACACIA.add(-2.2, 0, 0));
             case FALL -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
                     local(piece, new Vec3d(5.5, 4.5, 4.5)), local(piece, new Vec3d(5.5, 5, 2.5)));
             case LOOT -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
@@ -344,102 +339,6 @@ public final class CaptureMode implements ClientModInitializer {
         }
     }
 
-    /** The thickest natural undergrowth near the town with room for the player and a clear view. */
-    private static Scene undergrowth(ServerWorld world, StructureStart start, PoolStructurePiece near) {
-        Scene best = null;
-        int most = 0;
-        for (BlockPos column : naturalColumns(start, near)) {
-            BlockPos pos = column.withY(surface(world, column.getX(), column.getZ()));
-            if (!world.getBlockState(pos).isIn(StillboroughContent.MACHETE_CLEARABLE)) {
-                continue;
-            }
-            int brush = 0;
-            for (BlockPos each : BlockPos.iterate(pos.add(-1, -1, -1), pos.add(1, 1, 1))) {
-                if (world.getBlockState(each).isIn(StillboroughContent.MACHETE_CLEARABLE)) {
-                    brush++;
-                }
-            }
-            if (brush <= most) {
-                continue;
-            }
-            Scene found = beside(world, pos, 3.6, 2.1, 0.6);
-            if (found != null) {
-                best = found;
-                most = brush;
-            }
-        }
-        return found(best, "undergrowth");
-    }
-
-    /** The nearest natural tree with a bare trunk, room for the player and a clear view. */
-    private static Scene tree(ServerWorld world, StructureStart start, PoolStructurePiece near) {
-        for (BlockPos column : naturalColumns(start, near)) {
-            BlockPos base = column.withY(surface(world, column.getX(), column.getZ()) - 1);
-            int height = 0;
-            while (world.getBlockState(base).isIn(BlockTags.LOGS)) {
-                base = base.down();
-                height++;
-            }
-            base = base.up();
-            if (height < 5 || !world.getBlockState(base.down()).isIn(BlockTags.DIRT)
-                    || !leafy(world.getBlockState(base.up(height)))) {
-                continue;
-            }
-            Scene found = beside(world, base, 5.5, 2.4, 2);
-            if (found != null) {
-                return found;
-            }
-        }
-        return found(null, "tree");
-    }
-
-    private static boolean leafy(BlockState state) {
-        return state.isIn(BlockTags.LEAVES) && !state.get(LeavesBlock.PERSISTENT);
-    }
-
-    /**
-     * Stands the player next to a block, on its level, with the camera to one side of the pair; null
-     * when the ground or the view is blocked from every side.
-     */
-    private static @Nullable Scene beside(ServerWorld world, BlockPos subject, double distance, double height, double aim) {
-        Vec3d base = subject.toBottomCenterPos();
-        for (Direction out : Direction.Type.HORIZONTAL) {
-            Vec3d stand = base.add(Vec3d.of(out.getVector()).multiply(SWING_REACH));
-            if (surface(world, (int) Math.floor(stand.x), (int) Math.floor(stand.z)) != subject.getY()) {
-                continue;
-            }
-            for (Direction side : List.of(out.rotateYClockwise(), out.rotateYCounterclockwise())) {
-                Vec3d eye = base.add(Vec3d.of(out.getVector()).multiply(-0.4))
-                        .add(Vec3d.of(side.getVector()).multiply(distance)).add(0, height, 0);
-                Vec3d look = base.lerp(stand, 0.4).add(0, aim, 0);
-                if (clear(world, eye, stand.add(0, 1.6, 0)) && clear(world, eye, stand.add(0, 0.3, 0))
-                        && clear(world, eye, base.add(Vec3d.of(side.getVector()).multiply(0.7)).add(0, 0.3, 0))
-                        && clear(world, eye, base.add(Vec3d.of(side.getVector()).multiply(0.7)).add(0, aim + 1, 0))) {
-                    return Scene.of(eye, look, subject.toCenterPos(), stand);
-                }
-            }
-        }
-        return null;
-    }
-
-    private static boolean clear(ServerWorld world, Vec3d from, Vec3d to) {
-        return world.raycast(new RaycastContext(from, to, RaycastContext.ShapeType.VISUAL, RaycastContext.FluidHandling.ANY,
-                ShapeContext.absent())).getType() == HitResult.Type.MISS;
-    }
-
-    /** Columns around a piece, nearest first, that no building or street of the town covers. */
-    private static List<BlockPos> naturalColumns(StructureStart start, PoolStructurePiece near) {
-        BlockPos centre = near.getBoundingBox().getCenter();
-        List<BlockPos> columns = new ArrayList<>();
-        for (BlockPos pos : BlockPos.iterateOutwards(centre.withY(0), SPOT_RADIUS, 0, SPOT_RADIUS)) {
-            if (start.getChildren().stream().noneMatch(piece -> piece.getBoundingBox().expand(2)
-                    .contains(pos.withY(piece.getBoundingBox().getMinY())))) {
-                columns.add(pos.toImmutable());
-            }
-        }
-        return columns;
-    }
-
     private static <T> T found(@Nullable T value, String what) {
         if (value == null) {
             throw new IllegalStateException("no usable " + what + " within reach");
@@ -472,12 +371,6 @@ public final class CaptureMode implements ClientModInitializer {
         return world.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS).getStructureStart(structure.value());
     }
 
-    /** The heightmap is empty until the chunk is fully generated, so load it before reading it. */
-    private static int surface(ServerWorld world, int x, int z) {
-        world.getChunk(new BlockPos(x, 0, z));
-        return world.getTopY(Heightmap.Type.MOTION_BLOCKING_NO_LEAVES, x, z);
-    }
-
     private static float yaw(Vec3d direction) {
         return (float) Math.toDegrees(MathHelper.atan2(-direction.x, direction.z));
     }
@@ -494,24 +387,31 @@ public final class CaptureMode implements ClientModInitializer {
         return new Shot(name, site, piece, eye, look, MORNING, Action.VIEW);
     }
 
+    /** A camera in the open country by a town; eye and look are points in the world. */
+    private static Shot near(String name, Site site, Vec3d eye, Vec3d look) {
+        return new Shot(name, site, "square_", eye, look, MORNING, Action.VIEW);
+    }
+
     private enum Stage { TITLE, CREATING, LOADING, SETUP, NEXT_SHOT, FRAMING, RENDERING, ACTING, FINISHING, DONE }
 
-    /** What happens in a shot, whether the player is in it, and how many ticks later to take it. */
+    /** What happens in a shot, whether the player is in it, how many ticks later to take it, and the field of view. */
     private enum Action {
-        VIEW(false, 0),
-        UNDEAD(false, 0),
-        CLEAR(true, 5),
-        FELL(true, 8),
-        FALL(true, 4),
-        LOOT(false, 10),
-        ADVANCEMENT(false, 25);
+        VIEW(false, 0, 70),
+        UNDEAD(false, 0, 70),
+        CLEAR(true, 12, 45),
+        FELL(true, 5, 50),
+        FALL(true, 4, 70),
+        LOOT(false, 10, 70),
+        ADVANCEMENT(false, 25, 70);
 
         private final boolean showsPlayer;
         private final int delay;
+        private final int fieldOfView;
 
-        Action(boolean showsPlayer, int delay) {
+        Action(boolean showsPlayer, int delay, int fieldOfView) {
             this.showsPlayer = showsPlayer;
             this.delay = delay;
+            this.fieldOfView = fieldOfView;
         }
 
         private boolean usesTool() {
@@ -527,7 +427,7 @@ public final class CaptureMode implements ClientModInitializer {
     private record Site(String structure, int x, int z) {
     }
 
-    /** A shot to take; eye and look are points in the piece's own template. */
+    /** A shot to take; eye and look are points in the piece's own template, or in the world by a town. */
     private record Shot(String name, Site site, String piece, Vec3d eye, Vec3d look, int time, Action action) {
         Shot at(int newTime) {
             return new Shot(name, site, piece, eye, look, newTime, action);
