@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Remakes the gallery in docs/screenshots from a real client running the mod.
 # The client runs on its own Xvfb display with the repo-local profile in run/capture,
-# creates a world from a fixed seed, and photographs each town and farm variant
-# (see src/capture). Needs xvfb-run.
+# creates a world from a fixed seed, and photographs towns, farms, tools, loot,
+# Rotten Planks, undead and an advancement where the world generator put them (see src/capture). Needs xvfb-run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

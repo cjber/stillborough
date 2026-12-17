@@ -84,27 +84,26 @@ public final class CaptureMode implements ClientModInitializer {
     private static final Site SAVANNA_HILL = new Site("city_savanna", -2473, 3352);
     private static final Site JUNGLE = new Site("city_jungle", -1016, -3756);
     private static final Site FOREST = new Site("city_forest", 1032, -2504);
-    private static final Site TAIGA = new Site("city_taiga", 3208, -1250);
     private static final Site FARM_PLAINS = new Site("farm_plains", 2516, 1585);
     private static final Site FARM_DESERT = new Site("farm_desert", -366, 3780);
 
     private static final List<Shot> SHOTS = List.of(
             orbit("town-plains", PLAINS, "square_well", 45, 31, 20),
-            orbit("street-plains", PLAINS, "square_well", 200, 11, 3.5),
+            orbit("street-plains", PLAINS, "square_well", 300, 13, 6),
             orbit("town-desert", DESERT, "square_", 225, 25, 22),
             orbit("town-snowy", SNOWY, "square_", 90, 27, 20),
             orbit("town-savanna", SAVANNA, "square_", 0, 28, 18),
             orbit("town-jungle", JUNGLE, "square_", 0, 27, 18),
-            orbit("undead-dusk", FOREST, "square_", 160, 9, 5.5).at(DUSK).doing(Action.UNDEAD),
-            orbit("farm-plains", FARM_PLAINS, "farm/plains/farmstead", 45, 31, 20),
+            orbit("undead-dusk", FOREST, "square_", 60, 9, 5.5).at(DUSK).doing(Action.UNDEAD),
+            orbit("farm-plains", FARM_PLAINS, "farm/plains/farmstead", 60, 28, 19),
             orbit("farm-desert", FARM_DESERT, "farm/desert/", 45, 18, 12),
-            inside("rotten-planks", TOWN_HALL, "town_hall", new Vec3d(6.2, 6.9, 11.2), new Vec3d(5.5, 4.7, 5))
+            inside("rotten-planks", TOWN_HALL, "town_hall", new Vec3d(3.2, 6.7, 10.2), new Vec3d(5.6, 4.6, 5))
                     .doing(Action.FALL),
             inside("town-hall-chest", TOWN_HALL, "town_hall", new Vec3d(6.2, 6.6, 9.6), new Vec3d(5.8, 5.4, 12.5))
                     .doing(Action.LOOT),
             orbit("machete", SAVANNA_HILL, "square_", 0, 0, 0).doing(Action.CLEAR),
-            orbit("hatchet", FOREST, "square_", 0, 0, 0).doing(Action.FELL),
-            orbit("advancement", TAIGA, "square_", 120, 12, 2.6).doing(Action.ADVANCEMENT));
+            orbit("hatchet", SAVANNA, "square_", 0, 0, 0).doing(Action.FELL),
+            orbit("advancement", SAVANNA, "square_", 180, 13, 6).doing(Action.ADVANCEMENT));
 
     private static volatile @Nullable Scene scene;
 
@@ -295,13 +294,15 @@ public final class CaptureMode implements ClientModInitializer {
                     local(piece, new Vec3d(5.5, 4.5, 4.5)), local(piece, new Vec3d(5.5, 5, 2.5)));
             case LOOT -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
                     local(piece, new Vec3d(3.5, 5.5, 12.5)), local(piece, new Vec3d(5.5, 5, 11.5)));
-            case VIEW, UNDEAD, ADVANCEMENT -> {
+            case ADVANCEMENT -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
+                    local(piece, shot.look()), local(piece, new Vec3d(3.5, 2, 8.5)));
+            case VIEW, UNDEAD -> {
                 Vec3d eye = local(piece, shot.eye());
                 Vec3d look = local(piece, shot.look());
                 yield Scene.of(eye, look, look, eye);
             }
         };
-        run(server, "time set " + shot.time(), "clear @a", "kill @e[type=item]", "kill @e[type=#minecraft:undead]");
+        run(server, "time set " + shot.time(), "clear @a", "kill @e[type=#minecraft:undead]", "kill @e[type=item]");
         ServerPlayerEntity player = player(server);
         player.changeGameMode(shot.action().playsAsSurvivor() ? GameMode.SURVIVAL : GameMode.SPECTATOR);
         Vec3d stand = framed.stand();

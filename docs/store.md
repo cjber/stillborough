@@ -2,7 +2,7 @@
 
 Stillborough adds deserted towns and abandoned farms to new Overworld chunks. Search them for loot, watch your step on the rotten floors and recover a Machete and a Hatchet that clear undergrowth and fell trees.
 
-![A deserted plains town spread along its streets, with a sinkhole square in the woods](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-plains.png)
+![A deserted plains town of oak and brick around a square with a dry well](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-plains.png)
 
 ## Towns
 
@@ -19,21 +19,27 @@ Each biome builds its towns from its own materials:
 - Jungles, sparse jungles and bamboo jungles: jungle wood and mossy stone brick, with vines.
 - Swamps and mangrove swamps: mangrove wood and mud brick.
 
-![A sandstone and terracotta town climbing a desert hill](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-desert.png)
+![A sandstone and terracotta town around an empty market, climbing a desert hill](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-desert.png)
+
+![The town hall chest, holding a map, golden carrots, emeralds and a book](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-hall-chest.png)
 
 ## Signs of what happened
 
 Carts lie tipped in the road, lamp posts have fallen, barricades block streets and some roads have dropped into flooded cellars. Roofs have holes, windows are broken and vines grow up the walls. The local undead still walk the streets at night: zombies, husks in the desert and strays in the snow. A clinic cellar holds a spawner.
 
+![A town square at street level: a dry well, a fallen lamp post and a tipped hay cart](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/street-plains.png)
+
+![Zombies, a zombie villager and a skeleton in a town square at dusk](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/undead-dusk.png)
+
 Some floors are Rotten Planks. They creak and give way a moment after a player or mob steps on them, and a fall of more than about a block and a half breaks them at once. Sneak to cross safely. Rotten Planks break into sticks.
 
-![A town square at street level: a dry well, a fallen lamp post and a tipped hay cart](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/street-plains.png)
+![Rotten Planks giving way under a player on the upper floor of a town hall](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/rotten-planks.png)
 
 ## Farms
 
 Abandoned farms sit away from the towns in three layouts, the homestead, the farmstead and the croft, with overgrown fields, orchards, scarecrows, barns and the odd animal that stayed. A tool cache holds the Hatchet, the cellar holds seeds and the farmhouse may have a map to the nearest town.
 
-![A plains farm with overgrown fields, a scarecrow and a collapsed silo](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-plains.png)
+![A plains farm with overgrown fields, a scarecrow, a barn and stray animals](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-plains.png)
 
 ## Tools
 
@@ -42,35 +48,29 @@ Every town has a Machete to find and every farm a Hatchet. Both are iron tools: 
 - **Machete**: right-click grass, ferns, small flowers, vines, berry bushes or cobwebs to clear a 3 by 3 by 3 patch in one swing. It cuts leaves, bamboo, melons, pumpkins, hay and moss quickly and takes the usual sword enchantments.
 - **Hatchet**: breaking a log of a tree fells the connected logs of the same type from that log upwards, up to 64 more (a setting in the config), one point of durability per log. It leaves log walls and buildings alone, stops before the hatchet breaks, and cuts a single log when you sneak. It takes the usual axe enchantments.
 
+![One swing of the Machete clearing a patch of tall grass](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/machete.png)
+
+![The Hatchet felling a whole acacia from its bottom log](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/hatchet.png)
+
 ## Advancements
 
 Six advancements follow the mod: walk into a town, find a farm, clear undergrowth with the Machete, fell a tree with the Hatchet, fall through Rotten Planks and carry both tools.
+
+![The Empty Streets advancement, earned by walking into a town](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/advancement.png)
 
 ## More places
 
 Snowy towns:
 
-![Spruce houses and stone apartments half buried in a snowy plain](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-snowy.png)
-
-Taiga towns:
-
-![A taiga town on a forested slope](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-taiga.png)
+![Spruce houses and stone apartments under snow, with an empty market in the street](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-snowy.png)
 
 Savanna towns:
 
-![An acacia town running down to a river in the savanna](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-savanna.png)
-
-Forest towns:
-
-![A birch and dark oak town among forest trees](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-forest.png)
+![An acacia and terracotta town with broken roofs beside a savanna river](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-savanna.png)
 
 Jungle towns:
 
-![A jungle town of jungle wood and mossy stone, running down to a river](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-jungle.png)
-
-Swamp towns:
-
-![A mangrove wood and mud brick town in wooded hills](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-swamp.png)
+![A jungle town of jungle wood and mossy stone, hung with vines](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-jungle.png)
 
 A desert homestead:
 
