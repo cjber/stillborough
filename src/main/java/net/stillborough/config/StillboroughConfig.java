@@ -86,7 +86,7 @@ public record StillboroughConfig(StructureSpread cities, StructureSpread farms, 
         JsonObject section = root.getAsJsonObject(name);
         try {
             return new StructureSpread(
-                    section.has("enabled") ? flag(name, section.get("enabled")) : fallback.enabled(),
+                    section.has("enabled") ? flag(section.get("enabled")) : fallback.enabled(),
                     section.has("spacing") ? whole(section.get("spacing")) : fallback.spacing(),
                     section.has("separation") ? whole(section.get("separation")) : fallback.separation());
         } catch (ArithmeticException | NumberFormatException | UnsupportedOperationException
@@ -105,9 +105,9 @@ public record StillboroughConfig(StructureSpread cities, StructureSpread farms, 
         return value.getAsBigDecimal().intValueExact();
     }
 
-    private static boolean flag(String name, JsonElement value) {
+    private static boolean flag(JsonElement value) {
         if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isBoolean()) {
-            throw new IllegalArgumentException(name + ": enabled must be true or false");
+            throw new IllegalArgumentException("enabled must be true or false");
         }
         return value.getAsBoolean();
     }
