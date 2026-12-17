@@ -2,14 +2,20 @@
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-17
+
 ### Added
 
-- Towns and farms in forests, flower forests, birch forests, dark forests, jungles, bamboo jungles, swamps and mangrove swamps, each built from local materials.
-- `enabled` in the `cities` and `farms` sections of `config/stillborough.json` stops that kind spawning, and `hatchetMaxLogs` limits how many logs one swing of the Hatchet fells.
+- Towns and farms now appear in forests, flower, birch and dark forests, jungles, sparse and bamboo jungles, swamps and mangrove swamps, each built from local materials.
+- New config: enabled switches for cities and farms, and hatchetMaxLogs (1 to 512), the most logs one Hatchet swing fells.
+
+### Changed
+
+- A fractional spacing such as 2.5 is now rejected instead of being cut to 2.
 
 ### Fixed
 
-- A spacing such as 2.5 in the config is rejected instead of being cut to 2.
+- Jungle farms keep jungle floors instead of sandstone.
 
 ## [1.1.0] - 2026-12-17
 
