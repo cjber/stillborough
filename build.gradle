@@ -37,7 +37,7 @@ loom {
             name 'Capture'
             source sourceSets.capture
             runDir 'run/capture'
-            programArgs '--width', '1920', '--height', '1080'
+            programArgs '--width', '1920', '--height', '1080', '--username', 'Salvager'
         }
     }
 }

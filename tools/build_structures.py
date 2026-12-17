@@ -760,8 +760,8 @@ def shop(pal, rng):
         t.put(x, 1, 5, "barrel", facing="up") if x != 5 else t.container(
             x, 1, 5, "city_shop"
         )
-    t.container(2, 1, 8, "city_shop", facing="south")
-    t.container(8, 1, 8, "city_shop", facing="south")
+    t.container(2, 1, 8, "city_shop", facing="north")
+    t.container(8, 1, 8, "city_shop", facing="north")
     for x in (3, 4, 6, 7):
         t.put(x, 1, 8, "bookshelf" if rng.random() < 0.5 else "barrel", facing="north")
     t.put(5, 2, 5, "candle", candles=3, lit=False)
@@ -957,7 +957,7 @@ def town_hall(pal, rng):
                     shape="straight",
                 )
     t.container(9, 1, 12, "city_town_hall", facing="north")
-    t.container(2, 5, 12, "city_town_hall", block="chest", facing="south")
+    t.container(2, 5, 12, "city_town_hall", block="chest", facing="north")
     t.put(5, 1, 12, "bell", attachment="floor", facing="north", powered=False)
     for x in (3, 7):
         t.put(x, 2, 12, "wall_torch" if False else "lantern")

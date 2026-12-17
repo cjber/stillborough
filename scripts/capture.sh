@@ -20,8 +20,9 @@ renderDistance:16
 simulationDistance:8
 graphicsMode:1
 renderClouds:"false"
-fov:0.25
-guiScale:2
+fov:0.0
+gamma:1.0
+guiScale:3
 entityShadows:true
 soundCategory_master:0.0
 narrator:0
