@@ -40,7 +40,7 @@ Abandoned farms sit away from the towns in three layouts, the homestead, the far
 Every town has a Machete to find and every farm a Hatchet. Both are iron tools: they wear out, repair with iron ingots at an anvil and smelt down to iron nuggets.
 
 - **Machete**: right-click grass, ferns, small flowers, vines, berry bushes or cobwebs to clear a 3 by 3 by 3 patch in one swing. It cuts leaves, bamboo, melons, pumpkins, hay and moss quickly and takes the usual sword enchantments.
-- **Hatchet**: breaking a log of a tree fells the logs of the same type above it, up to 64 more (a setting in the config), one point of durability per log. It leaves log walls and buildings alone, stops before the hatchet breaks, and cuts a single log when you sneak. It takes the usual axe enchantments.
+- **Hatchet**: breaking a log of a tree fells the connected logs of the same type from that log upwards, up to 64 more (a setting in the config), one point of durability per log. It leaves log walls and buildings alone, stops before the hatchet breaks, and cuts a single log when you sneak. It takes the usual axe enchantments.
 
 ## Advancements
 
