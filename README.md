@@ -7,7 +7,7 @@ Stillborough adds deserted towns and abandoned farms to new Overworld chunks in 
 
 **Download on [Modrinth](https://modrinth.com/mod/stillborough) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/stillborough)**
 
-![A deserted plains town of oak and brick around a square with a dry well](docs/screenshots/town-plains.png)
+![A survivor with a Machete facing zombies down an overgrown jungle street at dusk](docs/screenshots/street-dusk.png)
 
 ## Install
 

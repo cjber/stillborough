@@ -2,7 +2,7 @@
 
 Stillborough adds deserted towns and abandoned farms to new Overworld chunks. Search them for loot, watch your step on the rotten floors and recover a Machete and a Hatchet that clear undergrowth and fell trees.
 
-![A deserted plains town of oak and brick around a square with a dry well](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-plains.png)
+![A survivor with a Machete facing zombies down an overgrown jungle street at dusk](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/street-dusk.png)
 
 ## Towns
 
