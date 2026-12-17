@@ -11,10 +11,13 @@ Towns grow from a square with a dry well, an empty market or a green, and their 
 Each biome builds its towns from its own materials:
 
 - Plains, sunflower plains and meadows: oak, brick and stone brick.
+- Forests, flower forests, birch forests and dark forests: birch, stone brick and dark oak roofs.
 - Savannas: acacia, terracotta and mud brick.
 - Taigas and old growth taigas: spruce, cobblestone and stone brick.
 - Snowy plains and snowy taigas: spruce, stone brick and diorite under snow.
 - Deserts: sandstone and terracotta with flat roofs.
+- Jungles, sparse jungles and bamboo jungles: jungle wood and mossy stone brick, with vines.
+- Swamps and mangrove swamps: mangrove wood and mud brick.
 
 ![A sandstone and terracotta town climbing a desert hill](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-desert.png)
 
@@ -37,7 +40,7 @@ Abandoned homesteads, farmsteads and crofts sit away from the towns, with overgr
 Every town has a Machete to find and every farm a Hatchet. Both are iron tools: they wear out, repair with iron ingots at an anvil and smelt down to iron nuggets.
 
 - **Machete**: right-click grass, ferns, flowers, vines, berry bushes or cobwebs to clear a 3 by 3 by 3 patch in one swing. It cuts leaves, bamboo, melons, pumpkins, hay and moss quickly and takes the usual sword enchantments.
-- **Hatchet**: chopping the bottom log of a tree fells the whole tree, up to 64 logs, one point of durability per log. It leaves log walls and buildings alone, stops before the hatchet breaks, and cuts a single log when you sneak. It takes the usual axe enchantments.
+- **Hatchet**: chopping the bottom log of a tree fells the whole tree, up to 64 logs (a setting in the config), one point of durability per log. It leaves log walls and buildings alone, stops before the hatchet breaks, and cuts a single log when you sneak. It takes the usual axe enchantments.
 
 ## Advancements
 
@@ -65,4 +68,4 @@ A desert homestead:
 
 Stillborough needs Fabric Loader 0.20.1 or later and Fabric API on Minecraft Java Edition 1.21.1. Install it on the server and on every client. Towns and farms only appear in chunks generated after it is installed.
 
-Server owners can change how far apart towns and farms are in `config/stillborough.json`.
+Server owners can change how far apart towns and farms are, switch either off, and limit how many logs the Hatchet fells in `config/stillborough.json`.
