@@ -22,7 +22,7 @@ graphicsMode:1
 renderClouds:"false"
 fov:0.0
 gamma:1.0
-guiScale:3
+guiScale:4
 entityShadows:true
 soundCategory_master:0.0
 narrator:0

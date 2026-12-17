@@ -17,13 +17,14 @@ import net.minecraft.client.gui.screen.world.CreateWorldScreen;
 import net.minecraft.client.gui.screen.world.WorldCreator;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.option.Perspective;
+import net.minecraft.client.toast.AdvancementToast;
+import net.minecraft.client.toast.Toast;
 import net.minecraft.client.util.ScreenshotRecorder;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.mob.MobEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.registry.entry.RegistryEntryList;
@@ -69,6 +70,7 @@ public final class CaptureMode implements ClientModInitializer {
     private static final int MIN_RENDER_TICKS = 200;
     private static final int MAX_RENDER_TICKS = 2400;
     private static final int MAX_ACTION_TICKS = 200;
+    private static final int SWING_TICKS = 2;
     private static final int MORNING = 2000;
     private static final int DUSK = 12700;
     private static final int SPOT_RADIUS = 56;
@@ -78,28 +80,29 @@ public final class CaptureMode implements ClientModInitializer {
     private static final Site TOWN_HALL = new Site("city_plains", -616, -3662);
     private static final Site DESERT = new Site("city_desert", 1656, 2760);
     private static final Site SNOWY = new Site("city_snowy", -1028, 282);
-    private static final Site SAVANNA = new Site("city_savanna", -2473, 3352);
+    private static final Site SAVANNA = new Site("city_savanna", 2753, -4296);
+    private static final Site SAVANNA_HILL = new Site("city_savanna", -2473, 3352);
     private static final Site JUNGLE = new Site("city_jungle", -1016, -3756);
     private static final Site FOREST = new Site("city_forest", 1032, -2504);
     private static final Site TAIGA = new Site("city_taiga", 3208, -1250);
-    private static final Site FARM_PLAINS = new Site("farm_plains", -705, -828);
+    private static final Site FARM_PLAINS = new Site("farm_plains", 2516, 1585);
     private static final Site FARM_DESERT = new Site("farm_desert", -366, 3780);
 
     private static final List<Shot> SHOTS = List.of(
             orbit("town-plains", PLAINS, "square_well", 45, 31, 20),
             orbit("street-plains", PLAINS, "square_well", 200, 11, 3.5),
-            orbit("town-desert", DESERT, "square_", 225, 27, 18),
-            orbit("town-snowy", SNOWY, "square_", 90, 27, 18),
-            orbit("town-savanna", SAVANNA, "square_", 315, 28, 17),
+            orbit("town-desert", DESERT, "square_", 225, 25, 22),
+            orbit("town-snowy", SNOWY, "square_", 90, 27, 20),
+            orbit("town-savanna", SAVANNA, "square_", 0, 28, 18),
             orbit("town-jungle", JUNGLE, "square_", 0, 27, 18),
-            orbit("undead-dusk", FOREST, "square_", 160, 11, 3).at(DUSK).doing(Action.UNDEAD),
-            orbit("farm-plains", FARM_PLAINS, "farm/plains/farmstead", 45, 24, 15),
+            orbit("undead-dusk", FOREST, "square_", 160, 9, 5.5).at(DUSK).doing(Action.UNDEAD),
+            orbit("farm-plains", FARM_PLAINS, "farm/plains/farmstead", 45, 31, 20),
             orbit("farm-desert", FARM_DESERT, "farm/desert/", 45, 18, 12),
-            inside("rotten-planks", TOWN_HALL, "town_hall", new Vec3d(9.3, 7.4, 11.6), new Vec3d(5.5, 4.6, 5))
+            inside("rotten-planks", TOWN_HALL, "town_hall", new Vec3d(6.2, 6.9, 11.2), new Vec3d(5.5, 4.7, 5))
                     .doing(Action.FALL),
-            inside("town-hall-chest", TOWN_HALL, "town_hall", new Vec3d(6.4, 6.8, 8.6), new Vec3d(5.4, 5.6, 12.5))
+            inside("town-hall-chest", TOWN_HALL, "town_hall", new Vec3d(6.2, 6.6, 9.6), new Vec3d(5.8, 5.4, 12.5))
                     .doing(Action.LOOT),
-            orbit("machete", SAVANNA, "square_", 0, 0, 0).doing(Action.CLEAR),
+            orbit("machete", SAVANNA_HILL, "square_", 0, 0, 0).doing(Action.CLEAR),
             orbit("hatchet", FOREST, "square_", 0, 0, 0).doing(Action.FELL),
             orbit("advancement", TAIGA, "square_", 120, 12, 2.6).doing(Action.ADVANCEMENT));
 
@@ -194,7 +197,10 @@ public final class CaptureMode implements ClientModInitializer {
                 if (actedAt < 0 && ticks >= MAX_ACTION_TICKS) {
                     throw new IllegalStateException(SHOTS.get(shot).name() + ": " + action + " never happened");
                 }
-                if (actedAt >= 0 && ticks >= actedAt + action.delay) {
+                if (actedAt >= 0 && ticks == actedAt + action.delay - SWING_TICKS && action.usesTool()) {
+                    client.player.swingHand(Hand.MAIN_HAND);
+                }
+                if (actedAt >= 0 && ticks >= actedAt + action.delay && client.worldRenderer.isTerrainRenderComplete()) {
                     String name = SHOTS.get(shot).name() + ".png";
                     ScreenshotRecorder.saveScreenshot(client.runDirectory, name, client.getFramebuffer(),
                             message -> LOGGER.info("{}: {}", name, message.getString()));
@@ -235,7 +241,7 @@ public final class CaptureMode implements ClientModInitializer {
 
     private static void run(MinecraftServer server, String... commands) {
         for (String command : commands) {
-            server.getCommandManager().executeWithPrefix(server.getCommandSource(), command);
+            server.getCommandManager().executeWithPrefix(server.getCommandSource().withSilent(), command);
         }
     }
 
@@ -243,15 +249,10 @@ public final class CaptureMode implements ClientModInitializer {
     private static void act(MinecraftClient client, Action action, Scene scene) {
         MinecraftServer server = client.getServer();
         switch (action) {
-            case CLEAR, LOOT -> {
+            case CLEAR, LOOT ->
                 client.interactionManager.interactBlock(client.player, Hand.MAIN_HAND,
                         new BlockHitResult(scene.subject().toCenterPos(), Direction.UP, scene.subject(), false));
-                client.player.swingHand(Hand.MAIN_HAND);
-            }
-            case FELL -> {
-                server.execute(() -> player(server).interactionManager.tryBreakBlock(scene.subject()));
-                client.player.swingHand(Hand.MAIN_HAND);
-            }
+            case FELL -> server.execute(() -> player(server).interactionManager.tryBreakBlock(scene.subject()));
             case FALL -> server.execute(() -> {
                 Vec3d boards = scene.subject().up().toBottomCenterPos();
                 player(server).teleport(server.getOverworld(), boards.x, boards.y, boards.z, scene.bodyYaw(), 25);
@@ -277,7 +278,8 @@ public final class CaptureMode implements ClientModInitializer {
         return switch (action) {
             case CLEAR, FELL, FALL -> client.world.getBlockState(scene.subject()).isAir();
             case LOOT -> client.currentScreen != null;
-            case ADVANCEMENT, VIEW, UNDEAD -> true;
+            case ADVANCEMENT -> client.getToastManager().getToast(AdvancementToast.class, Toast.TYPE) != null;
+            case VIEW, UNDEAD -> true;
         };
     }
 
@@ -290,7 +292,7 @@ public final class CaptureMode implements ClientModInitializer {
             case CLEAR -> undergrowth(world, start, piece);
             case FELL -> tree(world, start, piece);
             case FALL -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
-                    local(piece, new Vec3d(5.5, 4.5, 4.5)), local(piece, new Vec3d(2.5, 5, 9.5)));
+                    local(piece, new Vec3d(5.5, 4.5, 4.5)), local(piece, new Vec3d(5.5, 5, 2.5)));
             case LOOT -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
                     local(piece, new Vec3d(3.5, 5.5, 12.5)), local(piece, new Vec3d(5.5, 5, 11.5)));
             case VIEW, UNDEAD, ADVANCEMENT -> {
@@ -299,21 +301,15 @@ public final class CaptureMode implements ClientModInitializer {
                 yield Scene.of(eye, look, look, eye);
             }
         };
-        run(server, "time set " + shot.time(), "clear @a", "kill @e[type=item]");
+        run(server, "time set " + shot.time(), "clear @a", "kill @e[type=item]", "kill @e[type=#minecraft:undead]");
         ServerPlayerEntity player = player(server);
-        player.changeGameMode(shot.action() == Action.VIEW || shot.action() == Action.UNDEAD
-                ? GameMode.SPECTATOR : GameMode.SURVIVAL);
+        player.changeGameMode(shot.action().playsAsSurvivor() ? GameMode.SURVIVAL : GameMode.SPECTATOR);
         Vec3d stand = framed.stand();
         player.teleport(world, stand.x, stand.y, stand.z, framed.bodyYaw(), 15);
         switch (shot.action()) {
             case CLEAR -> hold(player, StillboroughContent.MACHETE);
             case FELL -> hold(player, StillboroughContent.HATCHET);
             case UNDEAD -> undead(world, piece, framed.eye());
-            case ADVANCEMENT -> {
-                hold(player, StillboroughContent.MACHETE);
-                player.getInventory().setStack(1, new ItemStack(StillboroughContent.HATCHET));
-                player.getInventory().setStack(2, new ItemStack(Items.BREAD, 6));
-            }
             default -> {
             }
         }
@@ -388,7 +384,7 @@ public final class CaptureMode implements ClientModInitializer {
                     || !leafy(world.getBlockState(base.up(height)))) {
                 continue;
             }
-            Scene found = beside(world, base, 7, 2.6, 2.6);
+            Scene found = beside(world, base, 5.5, 2.4, 2);
             if (found != null) {
                 return found;
             }
@@ -503,11 +499,11 @@ public final class CaptureMode implements ClientModInitializer {
     private enum Action {
         VIEW(false, 0),
         UNDEAD(false, 0),
-        CLEAR(true, 3),
-        FELL(true, 4),
-        FALL(true, 3),
+        CLEAR(true, 5),
+        FELL(true, 8),
+        FALL(true, 4),
         LOOT(false, 10),
-        ADVANCEMENT(false, 45);
+        ADVANCEMENT(false, 25);
 
         private final boolean showsPlayer;
         private final int delay;
@@ -515,6 +511,14 @@ public final class CaptureMode implements ClientModInitializer {
         Action(boolean showsPlayer, int delay) {
             this.showsPlayer = showsPlayer;
             this.delay = delay;
+        }
+
+        private boolean usesTool() {
+            return this == CLEAR || this == FELL;
+        }
+
+        private boolean playsAsSurvivor() {
+            return showsPlayer || this == LOOT;
         }
     }
 
