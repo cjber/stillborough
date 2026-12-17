@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - Towns and farms in plains, savanna, taiga, snowy and desert biomes, each built from local materials and guarded by the local undead.
