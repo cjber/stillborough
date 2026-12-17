@@ -18,9 +18,11 @@ import net.minecraft.client.option.Perspective;
 import net.minecraft.client.toast.AdvancementToast;
 import net.minecraft.client.toast.Toast;
 import net.minecraft.client.util.ScreenshotRecorder;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.mob.MobEntity;
+import net.minecraft.entity.mob.Monster;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.RegistryKeys;
@@ -39,6 +41,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.MathHelper;
@@ -71,6 +74,7 @@ public final class CaptureMode implements ClientModInitializer {
     private static final Vec3d UNDERGROWTH = new Vec3d(-2505.5, 73, 3423.5);
     private static final Vec3d ACACIA = new Vec3d(2741.5, 63, -4220.5);
     private static final Vec3d STREET = new Vec3d(5253.9, 110, -3690.2);
+    /** How far the survivor's body turns from the head to show the Machete; living entities keep it within 50 degrees. */
     private static final int BODY_TURN = 47;
 
     private static final Site PLAINS = new Site("city_plains", -1093, -983);
@@ -265,7 +269,9 @@ public final class CaptureMode implements ClientModInitializer {
             }
             case SURVIVOR -> {
                 client.player.setBodyYaw(scene.bodyYaw() - BODY_TURN);
-                server.execute(() -> run(server, "tp @e[type=!player,type=!#minecraft:undead] ~ -200 ~"));
+                server.execute(() -> server.getOverworld()
+                        .getEntitiesByClass(MobEntity.class, Box.of(STREET, 96, 48, 96), mob -> !(mob instanceof Monster))
+                        .forEach(Entity::discard));
             }
             case VIEW, UNDEAD -> {
             }
