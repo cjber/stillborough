@@ -1,6 +1,6 @@
 # Stillborough
 
-Stillborough adds deserted towns and abandoned farms to new Overworld chunks. Search them for loot, watch your step on the rotten floors and recover a Machete and a Hatchet that clear undergrowth and fell whole trees.
+Stillborough adds deserted towns and abandoned farms to new Overworld chunks. Search them for loot, watch your step on the rotten floors and recover a Machete and a Hatchet that clear undergrowth and fell trees.
 
 ![A deserted plains town spread along its streets, with a sinkhole square in the woods](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-plains.png)
 
@@ -25,13 +25,13 @@ Each biome builds its towns from its own materials:
 
 Carts lie tipped in the road, lamp posts have fallen, barricades block streets and some roads have dropped into flooded cellars. Roofs have holes, windows are broken and vines grow up the walls. The local undead still walk the streets at night: zombies, husks in the desert and strays in the snow. A clinic cellar holds a spawner.
 
-Some floors are Rotten Planks. They creak and give way a moment after a player or mob steps on them, and a fall onto them breaks them at once. Sneak to cross safely. Rotten Planks break into sticks.
+Some floors are Rotten Planks. They creak and give way a moment after a player or mob steps on them, and a fall of more than about a block and a half breaks them at once. Sneak to cross safely. Rotten Planks break into sticks.
 
 ![A town square at street level: a dry well, a fallen lamp post and a tipped hay cart](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/street-plains.png)
 
 ## Farms
 
-Abandoned homesteads, farmsteads and crofts sit away from the towns, with overgrown fields, orchards, scarecrows, barns and the odd animal that stayed. A tool cache holds the Hatchet, the cellar holds seeds and the farmhouse has a map to the nearest town.
+Abandoned farms sit away from the towns in three layouts, the homestead, the farmstead and the croft, with overgrown fields, orchards, scarecrows, barns and the odd animal that stayed. A tool cache holds the Hatchet, the cellar holds seeds and the farmhouse may have a map to the nearest town.
 
 ![A plains farm with overgrown fields, a scarecrow and a collapsed silo](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-plains.png)
 
@@ -39,8 +39,8 @@ Abandoned homesteads, farmsteads and crofts sit away from the towns, with overgr
 
 Every town has a Machete to find and every farm a Hatchet. Both are iron tools: they wear out, repair with iron ingots at an anvil and smelt down to iron nuggets.
 
-- **Machete**: right-click grass, ferns, flowers, vines, berry bushes or cobwebs to clear a 3 by 3 by 3 patch in one swing. It cuts leaves, bamboo, melons, pumpkins, hay and moss quickly and takes the usual sword enchantments.
-- **Hatchet**: chopping the bottom log of a tree fells the whole tree, up to 64 logs (a setting in the config), one point of durability per log. It leaves log walls and buildings alone, stops before the hatchet breaks, and cuts a single log when you sneak. It takes the usual axe enchantments.
+- **Machete**: right-click grass, ferns, small flowers, vines, berry bushes or cobwebs to clear a 3 by 3 by 3 patch in one swing. It cuts leaves, bamboo, melons, pumpkins, hay and moss quickly and takes the usual sword enchantments.
+- **Hatchet**: breaking a log of a tree fells the connected logs of the same type from that log upwards, up to 64 more (a setting in the config), one point of durability per log. It leaves log walls and buildings alone, stops before the hatchet breaks, and cuts a single log when you sneak. It takes the usual axe enchantments.
 
 ## Advancements
 
@@ -78,6 +78,8 @@ A desert homestead:
 
 ## Install
 
-Stillborough needs Fabric Loader 0.20.1 or later and Fabric API on Minecraft Java Edition 1.21.1. Install it on the server and on every client. Towns and farms only appear in chunks generated after it is installed.
+Stillborough needs Fabric Loader 0.20.1 or later and Fabric API 0.116.19 or later on Minecraft Java Edition 1.21.1, with Java 21. Install it on the server and on every client. Towns and farms only appear in chunks generated after it is installed.
 
 Server owners can change how far apart towns and farms are, switch either off, and limit how many logs the Hatchet fells in `config/stillborough.json`.
+
+Source and issues: https://github.com/cjber/stillborough
