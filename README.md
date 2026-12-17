@@ -74,6 +74,18 @@ Savanna towns:
 
 ![An acacia town running down to a river in the savanna](docs/screenshots/town-savanna.png)
 
+Forest towns:
+
+![A birch and dark oak town on a forested hillside](docs/screenshots/town-forest.png)
+
+Jungle towns:
+
+![A jungle town of jungle wood and mossy stone, running down to a river](docs/screenshots/town-jungle.png)
+
+Swamp towns:
+
+![A mangrove wood and mud brick town in a swamp](docs/screenshots/town-swamp.png)
+
 A desert homestead:
 
 ![A desert homestead with a cactus patch and dry beds](docs/screenshots/farm-desert.png)

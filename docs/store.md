@@ -60,6 +60,18 @@ Savanna towns:
 
 ![An acacia town running down to a river in the savanna](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-savanna.png)
 
+Forest towns:
+
+![A birch and dark oak town on a forested hillside](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-forest.png)
+
+Jungle towns:
+
+![A jungle town of jungle wood and mossy stone, running down to a river](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-jungle.png)
+
+Swamp towns:
+
+![A mangrove wood and mud brick town in a swamp](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-swamp.png)
+
 A desert homestead:
 
 ![A desert homestead with a cactus patch and dry beds](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-desert.png)
