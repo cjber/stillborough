@@ -1,5 +1,5 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "stillborough:dry_jigsaw",
   "biomes": "#stillborough:has_structure/forest",
   "step": "surface_structures",
   "spawn_overrides": {
