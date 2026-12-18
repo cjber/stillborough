@@ -1,0 +1,23 @@
+{
+  "parent": "stillborough:adventure/empty_streets",
+  "display": {
+    "icon": {
+      "id": "stillborough:crowbar"
+    },
+    "title": {
+      "translate": "advancements.stillborough.jimmied.title"
+    },
+    "description": {
+      "translate": "advancements.stillborough.jimmied.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

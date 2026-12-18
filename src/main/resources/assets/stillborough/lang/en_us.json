@@ -15,5 +15,10 @@
   "advancements.stillborough.mind_your_step.title": "Mind Your Step",
   "advancements.stillborough.mind_your_step.description": "Fall through Rotten Planks",
   "advancements.stillborough.salvage_rights.title": "Salvage Rights",
-  "advancements.stillborough.salvage_rights.description": "Carry both a Machete and a Hatchet"
+  "advancements.stillborough.salvage_rights.description": "Carry both a Machete and a Hatchet",
+  "item.stillborough.crowbar": "Crowbar",
+  "block.stillborough.strongbox": "Strongbox",
+  "block.stillborough.strongbox.locked": "It is locked. Something to pry it open would help.",
+  "advancements.stillborough.jimmied.title": "Jimmied",
+  "advancements.stillborough.jimmied.description": "Pry open a Strongbox with a Crowbar"
 }

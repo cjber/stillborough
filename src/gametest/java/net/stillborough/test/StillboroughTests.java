@@ -14,7 +14,9 @@ import net.minecraft.block.LeavesBlock;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnGroup;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.ItemActionResult;
 import net.minecraft.item.ItemStack;
+import net.minecraft.loot.LootTable;
 import net.minecraft.item.Items;
 import net.minecraft.loot.context.LootContextParameterSet;
 import net.minecraft.loot.context.LootContextParameters;
@@ -32,7 +34,9 @@ import net.minecraft.test.GameTest;
 import net.minecraft.test.TestContext;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Identifier;
+import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Box;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.util.math.Direction;
 import net.minecraft.util.math.Vec3d;
@@ -41,6 +45,7 @@ import net.minecraft.world.gen.structure.Structure;
 import net.stillborough.Stillborough;
 import net.stillborough.StillboroughContent;
 import net.stillborough.block.RottenPlanksBlock;
+import net.stillborough.block.StrongboxBlock;
 import net.stillborough.config.StillboroughConfig;
 import net.stillborough.config.StructureSpread;
 import net.stillborough.item.TreeFeller;
@@ -348,10 +353,89 @@ public final class StillboroughTests implements FabricGameTest {
     }
 
     @GameTest(templateName = EMPTY_STRUCTURE)
+    public void crowbarPriesAStrongboxOpen(TestContext test) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        test.setBlockState(pos, StillboroughContent.STRONGBOX);
+        ServerWorld world = test.getWorld();
+        BlockPos absolute = test.getAbsolutePos(pos);
+        ServerPlayerEntity player = serverPlayer(test);
+        player.changeGameMode(GameMode.SURVIVAL);
+        ItemStack crowbar = new ItemStack(StillboroughContent.CROWBAR);
+        player.setStackInHand(Hand.MAIN_HAND, crowbar);
+        var hit = new BlockHitResult(Vec3d.ofCenter(absolute), Direction.UP, absolute, false);
+        world.getBlockState(absolute).onUseWithItem(crowbar, world, player, Hand.MAIN_HAND, hit);
+        test.assertTrue(world.getBlockState(absolute).get(StrongboxBlock.PRIED), "the strongbox stayed shut");
+        test.assertTrue(crowbar.getDamage() == StrongboxBlock.PRY_DAMAGE, "prying must cost the crowbar durability");
+        test.assertTrue(!world.getEntitiesByType(EntityType.ITEM, new Box(absolute).expand(2), item -> true).isEmpty(),
+                "an opened strongbox must spill loot");
+        var advancement = world.getServer().getAdvancementLoader().get(Stillborough.id("adventure/jimmied"));
+        test.assertTrue(player.getAdvancementTracker().getProgress(advancement).isDone(), "prying grants Jimmied");
+        world.getBlockState(absolute).onUseWithItem(crowbar, world, player, Hand.MAIN_HAND, hit);
+        test.assertTrue(crowbar.getDamage() == StrongboxBlock.PRY_DAMAGE, "an open strongbox cannot be pried again");
+        test.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void strongboxStaysLockedWithoutACrowbar(TestContext test) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        test.setBlockState(pos, StillboroughContent.STRONGBOX);
+        ServerWorld world = test.getWorld();
+        BlockPos absolute = test.getAbsolutePos(pos);
+        ServerPlayerEntity player = serverPlayer(test);
+        ItemStack hand = new ItemStack(Items.IRON_INGOT);
+        var hit = new BlockHitResult(Vec3d.ofCenter(absolute), Direction.UP, absolute, false);
+        var result = world.getBlockState(absolute).onUseWithItem(hand, world, player, Hand.MAIN_HAND, hit);
+        test.assertTrue(result == ItemActionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION, "other items must not pry");
+        test.assertTrue(world.getBlockState(absolute).onUse(world, player, hit).isAccepted(), "using it must answer");
+        test.assertTrue(!world.getBlockState(absolute).get(StrongboxBlock.PRIED), "the lock must hold");
+        test.assertTrue(world.getEntitiesByType(EntityType.ITEM, new Box(absolute).expand(2), item -> true).isEmpty(),
+                "a locked strongbox spills nothing");
+        test.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void strongboxAlwaysSpillsSeveralStacks(TestContext test) {
+        for (long seed = 0; seed < 16; seed++) {
+            List<ItemStack> loot = rollTable(test, StrongboxBlock.LOOT, seed);
+            test.assertTrue(loot.size() >= 2, "strongbox rolled " + loot.size() + " stacks with seed " + seed);
+        }
+        test.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void crowbarIsAnIronTool(TestContext test) {
+        ItemStack crowbar = new ItemStack(StillboroughContent.CROWBAR);
+        test.assertTrue(crowbar.getItem().canRepair(crowbar, new ItemStack(Items.IRON_INGOT)),
+                "the crowbar must repair with iron ingots");
+        var recipes = test.getWorld().getRecipeManager();
+        for (String recipe : List.of("crowbar", "crowbar_smelting", "crowbar_blasting")) {
+            test.assertTrue(recipes.get(Stillborough.id(recipe)).isPresent(), "missing recipe " + recipe);
+        }
+        boolean found = false;
+        for (long seed = 0; seed < 64 && !found; seed++) {
+            found = roll(test, "city_workshop", seed).stream().anyMatch(stack -> stack.isOf(StillboroughContent.CROWBAR));
+        }
+        test.assertTrue(found, "workshops must stock crowbars");
+        test.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
+    public void townsAndFarmsHoldStrongboxes(TestContext test) {
+        for (String palette : PALETTES) {
+            for (String template : List.of("city/" + palette + "/town_hall", "city/" + palette + "/shop",
+                    "city/" + palette + "/clinic", "farm/" + palette + "/farmstead")) {
+                test.assertTrue(!infos(test, template, StillboroughContent.STRONGBOX).isEmpty(),
+                        template + " has no strongbox");
+            }
+        }
+        test.complete();
+    }
+
+    @GameTest(templateName = EMPTY_STRUCTURE)
     public void advancementsLoad(TestContext test) {
         var loader = test.getWorld().getServer().getAdvancementLoader();
         for (String name : List.of("empty_streets", "gone_to_seed", "clearing_the_way", "timber", "mind_your_step",
-                "salvage_rights")) {
+                "salvage_rights", "jimmied")) {
             test.assertTrue(loader.get(Stillborough.id("adventure/" + name)) != null, "missing advancement " + name);
         }
         test.complete();
@@ -382,9 +466,12 @@ public final class StillboroughTests implements FabricGameTest {
     }
 
     private static List<ItemStack> roll(TestContext test, String table, long seed) {
+        return rollTable(test, RegistryKey.of(RegistryKeys.LOOT_TABLE, Stillborough.id("chests/" + table)), seed);
+    }
+
+    private static List<ItemStack> rollTable(TestContext test, RegistryKey<LootTable> table, long seed) {
         ServerWorld world = test.getWorld();
-        var loot = world.getServer().getReloadableRegistries().getLootTable(
-                RegistryKey.of(RegistryKeys.LOOT_TABLE, Stillborough.id("chests/" + table)));
+        var loot = world.getServer().getReloadableRegistries().getLootTable(table);
         var parameters = new LootContextParameterSet.Builder(world)
                 .add(LootContextParameters.ORIGIN, Vec3d.ofCenter(test.getAbsolutePos(BlockPos.ORIGIN)))
                 .build(LootContextTypes.CHEST);

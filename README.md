@@ -1,6 +1,6 @@
 # Stillborough
 
-Stillborough adds deserted towns and abandoned farms to new Overworld chunks in Minecraft Java Edition 1.21.1. Search them for loot, watch your step on the rotten floors and recover a Machete and a Hatchet that clear undergrowth and fell whole trees.
+Stillborough adds deserted towns and abandoned farms to new Overworld chunks in Minecraft Java Edition 1.21.1. Search them for loot, pry open locked Strongboxes with a Crowbar, watch your step on the rotten floors and recover a Machete and a Hatchet that clear undergrowth and fell whole trees.
 
 [![CI](https://github.com/cjber/stillborough/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/stillborough/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/stillborough)](https://github.com/cjber/stillborough/releases/latest)
@@ -35,6 +35,8 @@ Each biome builds its towns from its own materials:
 
 ![A sandstone and terracotta town around an empty market, climbing a desert hill](docs/screenshots/town-desert.png)
 
+A sandstone and terracotta town around an empty market, climbing a desert hill.
+
 ![The town hall chest, holding a map, golden carrots, emeralds and a book](docs/screenshots/town-hall-chest.png)
 
 ## Signs of what happened
@@ -42,6 +44,8 @@ Each biome builds its towns from its own materials:
 Carts lie tipped in the road, lamp posts have fallen, barricades block streets and some roads have dropped into flooded cellars. Roofs have holes, windows are broken and vines grow up the walls. The local undead still walk the streets at night: zombies, husks in the desert and strays in the snow. A clinic cellar holds a spawner.
 
 ![A town square at street level: a dry well, a fallen lamp post and a tipped hay cart](docs/screenshots/street-plains.png)
+
+A town square at street level: a dry well, a fallen lamp post and a tipped hay cart.
 
 ![Zombies, a zombie villager and a skeleton in a town square at dusk](docs/screenshots/undead-dusk.png)
 
@@ -64,11 +68,25 @@ Every town has a Machete to find and every farm a Hatchet. Both are iron tools: 
 
 ![One swing of the Machete clearing a patch of grass](docs/screenshots/machete.png)
 
+One swing of the Machete clearing a patch of grass.
+
 ![The Hatchet felling a whole acacia from its bottom log](docs/screenshots/hatchet.png)
+
+## Strongboxes
+
+Some town halls, shops, clinic cellars and farm silos hold a Strongbox: an iron-bound box that will not open by hand and gives nothing if you smash it. Pry it open with a Crowbar and it spills better loot than any chest: emeralds, gold, enchanted books, saddles, name tags and now and then a diamond or an ender pearl. Each pry costs the Crowbar some durability, so you choose which boxes are worth it.
+
+The Crowbar is found in workshops and crafted from three iron ingots. Like the other tools it repairs with iron ingots and smelts down to iron nuggets.
+
+![A player prying a Strongbox open with a Crowbar in a town hall](docs/screenshots/strongbox-pry.png)
+
+A player prying a Strongbox open with a Crowbar in a town hall.
+
+![A locked Strongbox against the wall of a shop](docs/screenshots/strongbox-locked.png)
 
 ## Advancements
 
-Six advancements follow the mod: walk into a town, find a farm, clear undergrowth with the Machete, fell a tree with the Hatchet, fall through Rotten Planks and carry both tools.
+Seven advancements follow the mod: walk into a town, find a farm, clear undergrowth with the Machete, fell a tree with the Hatchet, fall through Rotten Planks, carry both tools and pry open a Strongbox.
 
 ![The Empty Streets advancement, earned by walking into a town](docs/screenshots/advancement.png)
 
@@ -109,6 +127,14 @@ Stillborough needs Fabric API and runs on both the server and the client, since 
 ## Development
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). `./gradlew build runGametest` builds the jar and runs the gametests, and `scripts/capture.sh` remakes the screenshots on a virtual display.
+
+## Support
+
+Free, with nothing locked behind it. If it saves you time, you can [sponsor me on GitHub](https://github.com/sponsors/cjber), which takes no fees, or [buy me a coffee on Ko-fi](https://ko-fi.com/cjber). For help or bug reports, [join me on Discord](https://discord.gg/FpHugGxRJY) or [open an issue](https://github.com/cjber/stillborough/issues).
+
+[![Join me on Discord](https://raw.githubusercontent.com/cjber/forever-core/main/docs/discord-button.png)](https://discord.gg/FpHugGxRJY) [![Sponsor me on GitHub](https://raw.githubusercontent.com/cjber/forever-core/main/docs/github-sponsors-button.png)](https://github.com/sponsors/cjber) [![Support me on Ko-fi](https://raw.githubusercontent.com/cjber/forever-core/main/docs/kofi-button.png)](https://ko-fi.com/cjber)
+
+Made by Cillian Berragan · [cillian.dev](https://cillian.dev/) · [GitHub](https://github.com/cjber)
 
 ## Licence
 

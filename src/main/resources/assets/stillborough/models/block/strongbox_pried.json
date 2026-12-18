@@ -1,0 +1,157 @@
+{
+  "texture_size": [
+    32,
+    16
+  ],
+  "textures": {
+    "all": "stillborough:block/strongbox_pried",
+    "particle": "stillborough:block/strongbox_pried"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        5
+      ],
+      "to": [
+        13,
+        5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            3,
+            10,
+            8
+          ],
+          "texture": "#all"
+        },
+        "south": {
+          "uv": [
+            10,
+            3,
+            20,
+            8
+          ],
+          "texture": "#all"
+        },
+        "west": {
+          "uv": [
+            20,
+            3,
+            26,
+            8
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            26,
+            3,
+            32,
+            8
+          ],
+          "texture": "#all"
+        },
+        "up": {
+          "uv": [
+            10,
+            8,
+            20,
+            14
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            10,
+            8,
+            20,
+            14
+          ],
+          "texture": "#all"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        5,
+        5
+      ],
+      "to": [
+        13,
+        8,
+        11
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          5,
+          11
+        ],
+        "axis": "x",
+        "angle": -45
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            10,
+            3
+          ],
+          "texture": "#all"
+        },
+        "south": {
+          "uv": [
+            10,
+            0,
+            20,
+            3
+          ],
+          "texture": "#all"
+        },
+        "west": {
+          "uv": [
+            20,
+            0,
+            26,
+            3
+          ],
+          "texture": "#all"
+        },
+        "east": {
+          "uv": [
+            26,
+            0,
+            32,
+            3
+          ],
+          "texture": "#all"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            10,
+            14
+          ],
+          "texture": "#all"
+        },
+        "down": {
+          "uv": [
+            10,
+            8,
+            20,
+            14
+          ],
+          "texture": "#all"
+        }
+      }
+    }
+  ]
+}
