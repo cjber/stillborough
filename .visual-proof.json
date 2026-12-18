@@ -1,16 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "ebb475424acce107627444fdb8f8ce588f736a4900944b85e9735628a394e6c2",
-  "source_commit": "78d6b392670c0c6562516c4440b8f0940fc9f219",
+  "input_digest": "e5e4c6a0f7377e7895d634850054a5ecb09ed4187289b953a906dc5f38f141d5",
+  "digest_scheme": 3,
+  "source_commit": "40d2e7d4616889b689e9e6e73dfa4ca301c25202",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/stillborough/actions/runs/50312304803",
-    "finished_at": "2026-12-18T14:22:16Z"
+    "where": "https://github.com/cjber/stillborough/actions/runs/50402808037",
+    "finished_at": "2026-12-18T22:49:14Z"
   },
   "review": {
-    "reviewer": "model:claude-sonnet-5-5",
-    "reviewed_at": "2026-12-18T14:22:44Z",
+    "reviewer": "model:claude-opus-5-5",
+    "reviewed_at": "2026-12-18T22:50:21Z",
     "coverage": {
       "verdict": "pass",
       "note": "Towns in five biomes, a dusk street, night undead, loot, Rotten Planks, both farm looks, both tools, the pried and locked Strongbox and an advancement are shown. Forest, taiga and swamp towns are described only."
@@ -20,7 +21,7 @@
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "1cd241d6d105d94b5090882ba1149814a788591b00932bf3cba0ae9ab53c3759",
+      "sha256": "8e9e3a9b64f645487455f6d37f1878b90a041c83887b14ca7b4ed61fea2f271b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -36,7 +37,7 @@
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "9ff1cadeade20f91da867423e6bf55c7979bd59f603e2aa30532288cde36cdef",
+      "sha256": "e4d99de2e576766a07859b20d7669bfa79abbef5d85155c44f727f49f5576704",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -52,7 +53,7 @@
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "61b8718164942ac2e109a328fe72d9890ace27c5ac0e544f669d998389341bf3",
+      "sha256": "46789b287431dee08f332b03fd37ccb0147717fe56196a19e09db7215f8e16fd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -68,7 +69,7 @@
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "a950c8dc29730d10236b6b0316045631ed6fd62d76f34a14cdf8d4cd91f9fcc6",
+      "sha256": "e17048ef6ee765b169850584f45391b5048c152e6b13d56867cb85ec22d0d1fb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -84,7 +85,7 @@
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "e6353af7bd8475adedf47146b92ddfb4411d1b9f4d0f296cb47b10ef66a64457",
+      "sha256": "885dd39e118553e3b2bf772fa9c2b441174ce5b4fad7daadf0ad9054d5449966",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -100,7 +101,7 @@
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "95621c22c1e71d5f241bf747799b58facc4ca0df462cccc247981e6a7fd1c8c8",
+      "sha256": "b86340ed9a86be39b412c73f36172383de5a2deefa90f6c5fcb9320971dc7e76",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -116,7 +117,7 @@
     {
       "path": "docs/screenshots/street-dusk.png",
       "kind": "capture",
-      "sha256": "2fe036694601417807d4f5e5b5c157a0a92a63d4eb759ce7a0ce3da66d535e48",
+      "sha256": "9325474882b8c328ba2e58ab3e4e35cae3888260fa028058ff5a28a3f97ed1d7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -132,7 +133,7 @@
     {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "dc846b2ba5c49b46c8bced6f2272a0410314c39433dad97eae68a28296d20baa",
+      "sha256": "542f9d2722bf0c9f6a0b989d3ccb4e6fc4fa48462fdda34853294425ec55b442",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -148,7 +149,7 @@
     {
       "path": "docs/screenshots/strongbox-locked.png",
       "kind": "capture",
-      "sha256": "9aa317cad02c05fb6a1b8fe5e3b40f0a969d1f4a6a177ff48a9770fdc894876c",
+      "sha256": "e1629c210d50e4972161b02db11f449161ac0ff9dd519ee1e6a9f43ef8329800",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -164,7 +165,7 @@
     {
       "path": "docs/screenshots/strongbox-pry.png",
       "kind": "capture",
-      "sha256": "405a0f2e2aa1af17f071350b7cb801bc34ee8eb2b6f748607b3253f915e7dd9e",
+      "sha256": "d3071e8975c95dcb9784786455cee4dc377e18d40c65fb0b53441124536f5770",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -180,7 +181,7 @@
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "a86158b14075c90acb9cdd52e789b63386564579048ed5cf864f0350bddd5b88",
+      "sha256": "c02ffa4f1344db472f18586d0173ef45c9ca51a2c244d96e26a2ed7ca431bb84",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -196,7 +197,7 @@
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "95d0b39e9a523cdfac48a935fcfc23623d6a7bd5435b64ce225d5f320e33918f",
+      "sha256": "9b5956b16411d85594bc40e7b18618cc117e4b2e8fbd62e2ffeb0ac6a52434c4",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -212,7 +213,7 @@
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "1407fd070fe8116b3645de488dd8dedcd40dab8dae435939edea0c89054d35c9",
+      "sha256": "13a279dccf592e1abe3fab2afd4747d224affd0b8c88f0a650e9b2f5f60f6bf6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -228,7 +229,7 @@
     {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "73f864d1e8e12c92d144218309e441fdd8e9468577853f8e2a892548ad54e969",
+      "sha256": "d15a22da04571c448a9258b5830ee141d414ca02e8e69ae34fb9ca7ff71e89a0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -244,7 +245,7 @@
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "8b84cd4ce5c7792e9bc6b8064e7d700c11e51cf21cdb0b038533115ac9fd8fbf",
+      "sha256": "5a2b4828e2f91272726fa5e3d615c6f62a1cec415d1c840e9aab644dad5144da",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -260,7 +261,7 @@
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "34df6a889b11ab7ea5b786c9f25917563efdf09d0f88625b7dd08e1c5a6aee46",
+      "sha256": "aed80c891521ab1134aedb87ca8452abe6967e78cf2aa5dc22b434882b068390",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
