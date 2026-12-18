@@ -114,15 +114,15 @@ public final class CaptureMode implements ClientModInitializer {
             near("hatchet", SAVANNA, new Vec3d(2740.6, 65.7, -4215.1), new Vec3d(2740.6, 64.9, -4220.5))
                     .doing(Action.FELL),
             orbit("advancement", SAVANNA, "square_", 180, 13, 6).doing(Action.ADVANCEMENT),
-            inside("strongbox-pry-a", TOWN_HALL, "town_hall", new Vec3d(6.0, 2.2, 9.8), new Vec3d(6.0, 1.2, 12.5))
+            inside("strongbox-pry-a", TOWN_HALL, "town_hall", new Vec3d(6.5, 2.5, 10.8), new Vec3d(6.5, 1.3, 12.5))
                     .doing(Action.PRY),
-            inside("strongbox-pry-b", TOWN_HALL, "town_hall", new Vec3d(6.6, 2.0, 10.6), new Vec3d(5.8, 1.2, 12.5))
+            inside("strongbox-pry-b", TOWN_HALL, "town_hall", new Vec3d(5.6, 2.2, 10.6), new Vec3d(5.9, 1.2, 12.5))
                     .doing(Action.PRY),
-            inside("strongbox-pry-c", TOWN_HALL, "town_hall", new Vec3d(5.2, 1.9, 10.4), new Vec3d(5.6, 1.2, 12.5))
+            inside("strongbox-pry-c", TOWN_HALL, "town_hall", new Vec3d(7.2, 2.3, 10.8), new Vec3d(6.0, 1.3, 12.5))
                     .doing(Action.PRY),
-            inside("strongbox-locked-a", TOWN_HALL, "shop", new Vec3d(6.5, 2.2, 6.2), new Vec3d(6.5, 1.2, 8.5)),
-            inside("strongbox-locked-b", TOWN_HALL, "shop", new Vec3d(5.2, 2.3, 6.4), new Vec3d(6.5, 1.1, 8.5)),
-            inside("strongbox-locked-c", TOWN_HALL, "shop", new Vec3d(7.6, 2.0, 6.8), new Vec3d(6.5, 1.2, 8.5)));
+            inside("strongbox-locked-a", TOWN_HALL, "shop", new Vec3d(5.5, 2.1, 6.4), new Vec3d(5.5, 1.2, 8.5)),
+            inside("strongbox-locked-b", TOWN_HALL, "shop", new Vec3d(4.6, 2.2, 6.5), new Vec3d(5.5, 1.2, 8.5)),
+            inside("strongbox-locked-c", TOWN_HALL, "shop", new Vec3d(6.4, 2.0, 6.5), new Vec3d(5.5, 1.2, 8.5)));
 
     /** All shots, or only the ones named one per line in run/capture/only.txt while a shot is being staged. */
     private static final List<Shot> SHOTS = chosen();
