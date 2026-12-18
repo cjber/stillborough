@@ -63,6 +63,8 @@ public final class CaptureMode implements ClientModInitializer {
     private static final Logger LOGGER = LoggerFactory.getLogger("stillborough-capture");
     private static final String SEED = System.getProperty("stillborough.capture.seed", "stillborough");
     private static final int SITE_RADIUS_CHUNKS = 8;
+    private static final int SEARCH_RINGS = 4;
+    private static final int RING_BLOCKS = 256;
     private static final int LOADED_CHUNKS = 12;
     private static final int MIN_RENDER_TICKS = 200;
     private static final int MAX_RENDER_TICKS = 2400;
@@ -112,7 +114,7 @@ public final class CaptureMode implements ClientModInitializer {
 
     private static volatile @Nullable Scene scene;
 
-    private final Map<Site, StructureStart> starts = new HashMap<>();
+    private final Map<String, StructureStart> starts = new HashMap<>();
     private Stage stage = Stage.TITLE;
     private int ticks;
     private int actedAt;
@@ -298,7 +300,8 @@ public final class CaptureMode implements ClientModInitializer {
     /** Finds the shot's place in the world, sets the scene up and moves the player there. */
     private Scene frame(MinecraftServer server, Shot shot) {
         ServerWorld world = server.getOverworld();
-        StructureStart start = starts.computeIfAbsent(shot.site(), site -> locate(world, site));
+        StructureStart start = starts.computeIfAbsent(shot.site() + shot.piece(),
+                key -> locate(world, shot.site(), shot.piece()));
         PoolStructurePiece piece = found(piece(start, shot.piece()), shot.piece());
         Scene framed = switch (shot.action()) {
             case CLEAR -> Scene.of(shot.eye(), shot.look(), UNDERGROWTH, UNDERGROWTH.add(2.2, 0, 0));
@@ -406,14 +409,36 @@ public final class CaptureMode implements ClientModInitializer {
                 .add(Vec3d.of(piece.getPos()));
     }
 
-    private static StructureStart locate(ServerWorld world, Site site) {
+    /**
+     * The start nearest the site that holds the piece. A farm picks one of several buildings at random,
+     * so the nearest start may be another building; the search then widens ring by ring around the site.
+     */
+    private static StructureStart locate(ServerWorld world, Site site, String piece) {
         RegistryEntry<Structure> structure = world.getRegistryManager().get(RegistryKeys.STRUCTURE)
                 .getEntry(Identifier.of("stillborough", site.structure())).orElseThrow();
-        Pair<BlockPos, RegistryEntry<Structure>> nearest = found(world.getChunkManager().getChunkGenerator()
-                .locateStructure(world, RegistryEntryList.of(structure), new BlockPos(site.x(), 0, site.z()),
-                        SITE_RADIUS_CHUNKS, false), site.toString());
-        ChunkPos chunk = new ChunkPos(nearest.getFirst());
-        return world.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS).getStructureStart(structure.value());
+        for (int ring = 0; ring <= SEARCH_RINGS; ring++) {
+            for (int dx = -ring; dx <= ring; dx++) {
+                for (int dz = -ring; dz <= ring; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) {
+                        continue;
+                    }
+                    Pair<BlockPos, RegistryEntry<Structure>> nearest = world.getChunkManager().getChunkGenerator()
+                            .locateStructure(world, RegistryEntryList.of(structure),
+                                    new BlockPos(site.x() + dx * RING_BLOCKS, 0, site.z() + dz * RING_BLOCKS),
+                                    SITE_RADIUS_CHUNKS, false);
+                    if (nearest == null) {
+                        continue;
+                    }
+                    ChunkPos chunk = new ChunkPos(nearest.getFirst());
+                    StructureStart start = world.getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS)
+                            .getStructureStart(structure.value());
+                    if (start != null && piece(start, piece) != null) {
+                        return start;
+                    }
+                }
+            }
+        }
+        return found(null, piece);
     }
 
     private static float yaw(Vec3d direction) {
