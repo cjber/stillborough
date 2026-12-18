@@ -394,7 +394,7 @@ public final class StillboroughTests implements FabricGameTest {
     }
 
     @GameTest(templateName = EMPTY_STRUCTURE)
-    public void strongboxLootIsBetterThanChestLoot(TestContext test) {
+    public void strongboxAlwaysSpillsSeveralStacks(TestContext test) {
         for (long seed = 0; seed < 16; seed++) {
             List<ItemStack> loot = rollTable(test, StrongboxBlock.LOOT, seed);
             test.assertTrue(loot.size() >= 2, "strongbox rolled " + loot.size() + " stacks with seed " + seed);
