@@ -9,7 +9,11 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.MapColor;
 import net.minecraft.block.enums.NoteBlockInstrument;
 import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.AttributeModifierSlot;
+import net.minecraft.component.type.AttributeModifiersComponent;
 import net.minecraft.component.type.ToolComponent;
+import net.minecraft.entity.attribute.EntityAttributeModifier;
+import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.item.AxeItem;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
@@ -24,6 +28,8 @@ import net.minecraft.registry.tag.BlockTags;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.sound.BlockSoundGroup;
 import net.stillborough.block.RottenPlanksBlock;
+import net.stillborough.block.StrongboxBlock;
+import net.stillborough.item.CrowbarItem;
 import net.stillborough.item.HatchetItem;
 import net.stillborough.item.MacheteItem;
 
@@ -53,6 +59,27 @@ public final class StillboroughContent {
             new HatchetItem(ToolMaterials.IRON, new Item.Settings()
                     .attributeModifiers(AxeItem.createAttributeModifiers(ToolMaterials.IRON, 4, -2.7F))));
 
+    public static final Block STRONGBOX = Registry.register(Registries.BLOCK, Stillborough.id("strongbox"),
+            new StrongboxBlock(AbstractBlock.Settings.create()
+                    .mapColor(MapColor.IRON_GRAY)
+                    .instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                    .strength(4.0F, 1200.0F)
+                    .sounds(BlockSoundGroup.METAL)
+                    .nonOpaque()));
+
+    public static final Item STRONGBOX_ITEM = Registry.register(Registries.ITEM, Stillborough.id("strongbox"),
+            new BlockItem(STRONGBOX, new Item.Settings()));
+
+    public static final Item CROWBAR = Registry.register(Registries.ITEM, Stillborough.id("crowbar"),
+            new CrowbarItem(new Item.Settings().maxDamage(250).attributeModifiers(AttributeModifiersComponent.builder()
+                    .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, new EntityAttributeModifier(
+                            Item.BASE_ATTACK_DAMAGE_MODIFIER_ID, 3.0, EntityAttributeModifier.Operation.ADD_VALUE),
+                            AttributeModifierSlot.MAINHAND)
+                    .add(EntityAttributes.GENERIC_ATTACK_SPEED, new EntityAttributeModifier(
+                            Item.BASE_ATTACK_SPEED_MODIFIER_ID, -2.6, EntityAttributeModifier.Operation.ADD_VALUE),
+                            AttributeModifierSlot.MAINHAND)
+                    .build())));
+
     private StillboroughContent() {
     }
 
@@ -70,5 +97,9 @@ public final class StillboroughContent {
                 .register(entries -> entries.addAfter(Items.IRON_AXE, HATCHET));
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS)
                 .register(entries -> entries.addAfter(Items.DARK_OAK_PLANKS, ROTTEN_PLANKS_ITEM));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
+                .register(entries -> entries.addAfter(HATCHET, CROWBAR));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL)
+                .register(entries -> entries.addAfter(Items.CHEST, STRONGBOX_ITEM));
     }
 }

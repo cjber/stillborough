@@ -283,6 +283,9 @@ class Template:
             **props,
         )
 
+    def strongbox(self, x, y, z, facing):
+        self.put(x, y, z, f"{NS}:strongbox", facing=facing, pried=False)
+
     def jigsaw(self, x, y, z, facing, name, target, pool, final_state):
         self.put(
             x,
@@ -761,6 +764,7 @@ def shop(pal, rng):
             x, 1, 5, "city_shop"
         )
     t.container(2, 1, 8, "city_shop", facing="north")
+    t.strongbox(5, 1, 8, "north")
     t.container(8, 1, 8, "city_shop", facing="north")
     for x in (3, 4, 6, 7):
         t.put(x, 1, 8, "bookshelf" if rng.random() < 0.5 else "barrel", facing="north")
@@ -894,6 +898,7 @@ def clinic(pal, rng):
         },
     )
     t.container(6, -4, 6, "city_clinic", block="chest", facing="west")
+    t.strongbox(6, -4, 3, "west")
     t.put(2, -4, 6, "cobweb")
     b.overgrow(0.4)
     return t
@@ -957,6 +962,8 @@ def town_hall(pal, rng):
                     shape="straight",
                 )
     t.container(9, 1, 12, "city_town_hall", facing="north")
+    t.strongbox(4, 1, 12, "north")
+    t.strongbox(6, 1, 12, "north")
     t.container(2, 5, 12, "city_town_hall", block="chest", facing="north")
     t.put(5, 1, 12, "bell", attachment="floor", facing="north", powered=False)
     for x in (3, 7):
@@ -1517,6 +1524,7 @@ def silo(t, pal, rng, x0, z0):
                         else "smooth_sandstone",
                     )
     t.container(x0 + 2, 1, z0 + 1, "farm_cellar")
+    t.strongbox(x0 + 3, 1, z0 + 1, "south")
     t.put(x0 + 1, 1, z0 + 2, "composter", level=3)
     t.put(x0 + 3, 1, z0 + 2, "hay_block", axis="y")
 

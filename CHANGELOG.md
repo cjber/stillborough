@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- Strongboxes in town halls, shops, clinic cellars and farm silos: iron-bound boxes that open only when pried, and hold emeralds, gold, enchanted books and the odd diamond.
+- The Crowbar, found in workshops or crafted from three iron ingots, pries Strongboxes open. It repairs with iron ingots.
+- The Jimmied advancement.
+
 ### Fixed
 
 - Shop barrels and the town hall chest face into the room instead of the wall.

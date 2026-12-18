@@ -8,6 +8,7 @@ public final class Advancements {
     public static final String CLEARING_THE_WAY = "clearing_the_way";
     public static final String TIMBER = "timber";
     public static final String MIND_YOUR_STEP = "mind_your_step";
+    public static final String JIMMIED = "jimmied";
 
     private Advancements() {
     }

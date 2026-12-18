@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,pried=false": {
+      "model": "stillborough:block/strongbox"
+    },
+    "facing=north,pried=true": {
+      "model": "stillborough:block/strongbox_pried"
+    },
+    "facing=east,pried=false": {
+      "model": "stillborough:block/strongbox",
+      "y": 90
+    },
+    "facing=east,pried=true": {
+      "model": "stillborough:block/strongbox_pried",
+      "y": 90
+    },
+    "facing=south,pried=false": {
+      "model": "stillborough:block/strongbox",
+      "y": 180
+    },
+    "facing=south,pried=true": {
+      "model": "stillborough:block/strongbox_pried",
+      "y": 180
+    },
+    "facing=west,pried=false": {
+      "model": "stillborough:block/strongbox",
+      "y": 270
+    },
+    "facing=west,pried=true": {
+      "model": "stillborough:block/strongbox_pried",
+      "y": 270
+    }
+  }
+}
