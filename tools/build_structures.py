@@ -1726,11 +1726,12 @@ CITY_SIZE = {
 }
 
 
-def structure(name, p, pal, start_pool, size, max_distance):
+def structure(name, p, pal, start_pool, size, max_distance, dry=False):
     write_json(
         f"worldgen/structure/{name}.json",
         {
-            "type": "minecraft:jigsaw",
+            # A dry structure only starts where its whole plot stands on level ground out of water.
+            "type": f"{NS}:dry_jigsaw" if dry else "minecraft:jigsaw",
             "biomes": f"#{NS}:has_structure/{p}",
             "step": "surface_structures",
             "spawn_overrides": {
@@ -1813,7 +1814,7 @@ def worldgen():
             builder(pal, Random(f"{p}-{name}"), p).save(f"farm/{p}/{name}")
             farms.append((f"farm/{p}/{name}", weight))
         pool(f"farm/{p}/start", farms, processors=f"{NS}:weathering")
-        structure(f"farm_{p}", p, pal, f"{NS}:farm/{p}/start", 1, 48)
+        structure(f"farm_{p}", p, pal, f"{NS}:farm/{p}/start", 1, 48, dry=True)
         write_json(
             f"tags/worldgen/biome/has_structure/{p}.json", {"values": pal["biomes"]}
         )

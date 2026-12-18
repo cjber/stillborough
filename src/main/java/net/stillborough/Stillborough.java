@@ -11,6 +11,7 @@ import net.minecraft.util.Identifier;
 import net.stillborough.config.StillboroughConfig;
 import net.stillborough.item.TreeFeller;
 import net.stillborough.world.ConfiguredSpreadPlacement;
+import net.stillborough.world.DryJigsawStructure;
 
 public final class Stillborough implements ModInitializer {
     public static final String MOD_ID = "stillborough";
@@ -23,6 +24,7 @@ public final class Stillborough implements ModInitializer {
     public void onInitialize() {
         StillboroughConfig.load(FabricLoader.getInstance().getConfigDir().resolve("stillborough.json"));
         Registry.register(Registries.STRUCTURE_PLACEMENT, id("configured_spread"), ConfiguredSpreadPlacement.TYPE);
+        Registry.register(Registries.STRUCTURE_TYPE, id("dry_jigsaw"), DryJigsawStructure.TYPE);
         StillboroughContent.register();
         PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
             if (world instanceof ServerWorld serverWorld && player instanceof ServerPlayerEntity serverPlayer) {
