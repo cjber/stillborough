@@ -1,10 +1,6 @@
 package net.stillborough.capture;
 
 import com.mojang.datafixers.util.Pair;
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -94,7 +90,7 @@ public final class CaptureMode implements ClientModInitializer {
     private static final Site FARM_PLAINS = new Site("farm_plains", 2516, 1585);
     private static final Site FARM_DESERT = new Site("farm_desert", -366, 3780);
 
-    private static final List<Shot> ALL_SHOTS = List.of(
+    private static final List<Shot> SHOTS = List.of(
             near("street-dusk", JUNGLE_STREET, new Vec3d(5262, 111.6, -3689.1), new Vec3d(5229.5, 113.6, -3689.5))
                     .at(SUNSET).doing(Action.SURVIVOR),
             orbit("street-plains", PLAINS, "square_well", 300, 13, 6),
@@ -114,31 +110,9 @@ public final class CaptureMode implements ClientModInitializer {
             near("hatchet", SAVANNA, new Vec3d(2740.6, 65.7, -4215.1), new Vec3d(2740.6, 64.9, -4220.5))
                     .doing(Action.FELL),
             orbit("advancement", SAVANNA, "square_", 180, 13, 6).doing(Action.ADVANCEMENT),
-            inside("strongbox-pry-a", TOWN_HALL, "town_hall", new Vec3d(6.5, 2.5, 10.8), new Vec3d(6.5, 1.3, 12.5))
+            inside("strongbox-pry", TOWN_HALL, "town_hall", new Vec3d(6.5, 2.5, 10.8), new Vec3d(6.5, 1.3, 12.5))
                     .doing(Action.PRY),
-            inside("strongbox-pry-b", TOWN_HALL, "town_hall", new Vec3d(5.6, 2.2, 10.6), new Vec3d(5.9, 1.2, 12.5))
-                    .doing(Action.PRY),
-            inside("strongbox-pry-c", TOWN_HALL, "town_hall", new Vec3d(7.2, 2.3, 10.8), new Vec3d(6.0, 1.3, 12.5))
-                    .doing(Action.PRY),
-            inside("strongbox-locked-a", TOWN_HALL, "shop", new Vec3d(5.5, 2.1, 6.4), new Vec3d(5.5, 1.2, 8.5)),
-            inside("strongbox-locked-b", TOWN_HALL, "shop", new Vec3d(4.6, 2.2, 6.5), new Vec3d(5.5, 1.2, 8.5)),
-            inside("strongbox-locked-c", TOWN_HALL, "shop", new Vec3d(6.4, 2.0, 6.5), new Vec3d(5.5, 1.2, 8.5)));
-
-    /** All shots, or only the ones named one per line in run/capture/only.txt while a shot is being staged. */
-    private static final List<Shot> SHOTS = chosen();
-
-    private static List<Shot> chosen() {
-        Path only = Path.of("only.txt");
-        if (!Files.exists(only)) {
-            return ALL_SHOTS;
-        }
-        try {
-            List<String> names = Files.readAllLines(only).stream().map(String::strip).filter(n -> !n.isEmpty()).toList();
-            return ALL_SHOTS.stream().filter(shot -> names.contains(shot.name())).toList();
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
+            inside("strongbox-locked", TOWN_HALL, "shop", new Vec3d(5.5, 2.1, 6.4), new Vec3d(5.5, 1.2, 8.5)));
 
     private static volatile @Nullable Scene scene;
 
