@@ -1,7 +1,7 @@
 {
   "name": "Stillborough",
   "modrinth_project_id": "XTVMiHuX",
-  "summary": "Adds deserted towns and abandoned farms to search, with rotten floors, a Machete and a Hatchet.",
+  "summary": "Adds deserted towns and abandoned farms to search, with locked Strongboxes, rotten floors and three iron tools.",
   "curseforge_project_id": 1879301,
   "categories": [
     "adventure",
@@ -62,6 +62,14 @@
     {
       "file": "docs/screenshots/town-hall-chest.png",
       "title": "The town hall chest, holding a map, golden carrots, emeralds and a book"
+    },
+    {
+      "file": "docs/screenshots/strongbox-pry.png",
+      "title": "A player prying a Strongbox open with a Crowbar in a town hall"
+    },
+    {
+      "file": "docs/screenshots/strongbox-locked.png",
+      "title": "A locked Strongbox against the wall of a shop"
     },
     {
       "file": "docs/screenshots/rotten-planks.png",

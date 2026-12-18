@@ -114,9 +114,9 @@ public final class CaptureMode implements ClientModInitializer {
             near("hatchet", SAVANNA, new Vec3d(2740.6, 65.7, -4215.1), new Vec3d(2740.6, 64.9, -4220.5))
                     .doing(Action.FELL),
             orbit("advancement", SAVANNA, "square_", 180, 13, 6).doing(Action.ADVANCEMENT),
-            inside("strongbox-pry", TOWN_HALL, "town_hall", new Vec3d(7.4, 2.7, 8.6), new Vec3d(5.4, 1.4, 12.4))
+            inside("strongbox-pry", TOWN_HALL, "town_hall", new Vec3d(7.9, 2.7, 8.6), new Vec3d(5.9, 1.4, 12.4))
                     .doing(Action.PRY),
-            inside("strongbox-locked", TOWN_HALL, "shop", new Vec3d(5.2, 2.6, 3.4), new Vec3d(5.5, 1.2, 8.5)));
+            inside("strongbox-locked", TOWN_HALL, "shop", new Vec3d(6.2, 2.6, 3.4), new Vec3d(6.5, 1.2, 8.5)));
 
     /** All shots, or only the ones named one per line in run/capture/only.txt while a shot is being staged. */
     private static final List<Shot> SHOTS = chosen();
@@ -334,7 +334,7 @@ public final class CaptureMode implements ClientModInitializer {
             case LOOT -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
                     local(piece, new Vec3d(3.5, 5.5, 12.5)), local(piece, new Vec3d(5.5, 5, 11.5)));
             case PRY -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
-                    local(piece, new Vec3d(4.5, 1.5, 12.5)), local(piece, shot.eye().subtract(0, 1.62, 0)));
+                    local(piece, new Vec3d(5.5, 1.5, 12.5)), local(piece, shot.eye().subtract(0, 1.62, 0)));
             case ADVANCEMENT -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
                     local(piece, shot.look()), local(piece, new Vec3d(3.5, 2, 8.5)));
             case VIEW, UNDEAD -> {
