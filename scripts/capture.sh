@@ -28,7 +28,7 @@ soundCategory_master:0.0
 narrator:0
 EOF
 
-nice xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew --console=plain runCapture
+nice xvfb-run -n "$((400 + RANDOM % 400))" -a -s "-screen 0 1920x1080x24" ./gradlew --console=plain runCapture
 
 mkdir -p docs/screenshots
 shopt -s nullglob
