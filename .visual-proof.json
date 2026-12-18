@@ -1,16 +1,16 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "fb25d1b13317a60e40d4d5ace67362f1cf8f4791d713df990b0978cf4fee402c",
-  "source_commit": "2aaae05c542f850767931296963d2bcac44b6c2b",
+  "input_digest": "514dfc52e6451649d2c126fcde900560609a102a9ef9c91bb1806ee2c0c43c6f",
+  "source_commit": "2589ce8d285bfe684c41d7dc56ce63f0014b7681",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/stillborough/actions/runs/50169674704",
-    "finished_at": "2026-12-17T22:23:15Z"
+    "where": "https://github.com/cjber/stillborough/actions/runs/50298770271",
+    "finished_at": "2026-12-18T13:06:45Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-17T22:24:30Z",
+    "reviewer": "model:claude-sonnet-5-5",
+    "reviewed_at": "2026-12-18T13:08:09Z",
     "coverage": {
       "verdict": "pass",
       "note": "Towns in five biomes, a jungle street at dusk from street level, night undead, loot, Rotten Planks, both farm looks, both tools and an advancement are shown. Forest, taiga and swamp towns are only described in text; forest is seen in the dusk undead shot."
@@ -20,7 +20,7 @@
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "14edb3d200f41d4ee8df8997181e10246d3895f7308fab71b6b8bb2e240cf88a",
+      "sha256": "594910a964ab1e116235cb5e47f01998f6952b8e76cc83b17e19e31ceed4c3ad",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -36,7 +36,7 @@
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "17f0a657faac8ce51854edd61ed3abb093794b5258446ebd107c2d4224bc508b",
+      "sha256": "920aac717c8956942020528047405249df11128edaffd4701ee8dce108f5a26c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -47,12 +47,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Barn, ruined house, cart, dry beds and cactus patch, with badlands spires behind."
+      "note": "A desert farm on dry sand: house, well, camel pen, scarecrow and dry beds, with a river and dunes behind; none of it stands in water."
     },
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "9971b3c772aea803f0f45d8fef1e9f20340bf821e07b3b4eb0e30a787e85a2c2",
+      "sha256": "45ee7d38178e250ceae12515340c910e236942a8e63dd8a066d2d054203d7a0d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -63,12 +63,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Farmhouse, large timber outbuilding, stone silo, well, paddock with animals, crops and scarecrow on dry ground. Sky about a fifth."
+      "note": "A plains farm on level ground: barn, ruined house, irrigated crop rows and an orchard, with a hillside and forest behind."
     },
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "9341dafa1854df4ac50316d96b326537d683af5fc5f752e8219fbd1072b59ba9",
+      "sha256": "64ca2a5e7c50d4aca5042550a01d46e33da46a8fb2b7c04089c4fab6c87d10dc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -84,7 +84,7 @@
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "7c7051f8876363f8436aed8d5bccc97aaa297018f4cf62912881aa353b89ee52",
+      "sha256": "305e689faf5f09e537c2f5293db86c05fe44cc87d26648968263dc9d077f1e48",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -100,7 +100,7 @@
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "0439343502cfeccbdc6babb20fe83381a38b0a73657b0dcf40bf42ead4415c8e",
+      "sha256": "1e653f4c1088799fe078af1e6e6f43962ada646e744a2b6eb1dfc62a6277ff98",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -116,7 +116,7 @@
     {
       "path": "docs/screenshots/street-dusk.png",
       "kind": "capture",
-      "sha256": "493a4c10b5bed2503440bc93215a2d28ae3701c55d89d004dfbf5d0871314335",
+      "sha256": "c86851b9deadc5a396bff7a3fd2b78af0de59bba96685b66bcff0c86ed737ac2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -132,7 +132,7 @@
     {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "8823c7e8704c151f0ad6f151f9f249b438cf68e53e2abca13db8b78229439648",
+      "sha256": "6698db86b11eb0a54453f69e37c1942efa90b6e1ccff4b29f71d3b5b9a5057e0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -148,7 +148,7 @@
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "d358110c34872e2b871fc3a27acfc36aea709d6cd472022f1006eca3f516b10a",
+      "sha256": "59d8880fb191ebba0b6e49ca0c9b53c461a9a45ee4db52af9f5da7954c968ed9",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -164,7 +164,7 @@
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "12f161cf7172dd3aed136592ce8215ab0cf717a370fce5761fe5df4e44fb962a",
+      "sha256": "85fa24c2e704255141c04098646cbed3d93880029a4e8924c6516656228cd4ea",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -180,7 +180,7 @@
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "c34ef45fb78674eda8adde7c681fe127abd2e4b2311a51acae138e08ea61ae57",
+      "sha256": "b988ec008af461a5003941813c2ceec3f68f1a8cb8024a495edda1567ec5166d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -196,7 +196,7 @@
     {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "bf10f1e9e46fc0da918d14c8b16c83a030db3da7154a0cc36910d7dff364dc1c",
+      "sha256": "57322c4d61669f060e2d8aa3ddd960d46376115429ae22782dded6fe572d211a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -212,7 +212,7 @@
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "7f1151c788cb2d2417eedb0952d820341ba0d020344f18c1027d938bebcc2a7d",
+      "sha256": "4c30fbdd0e53531c68518070928139c7a6564d6a30f598edb6f6687dd482db4a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -228,7 +228,7 @@
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "a631b8dbb47816c08efa563c9036c0ca64464c4fad2e737fc14f9496e9a49c93",
+      "sha256": "73ab7a51b6e6a024860211baecc6f99b5bd58f752835eb03729e5a8d27e111c1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
