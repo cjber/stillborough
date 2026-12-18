@@ -10,6 +10,7 @@
 
 ### Fixed
 
+- Farms no longer generate with part of their plot over water or on steep ground; a start that would is skipped.
 - Shop barrels and the town hall chest face into the room instead of the wall.
 
 ## [1.2.0] - 2026-12-17

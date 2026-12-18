@@ -50,6 +50,7 @@ import net.stillborough.config.StillboroughConfig;
 import net.stillborough.config.StructureSpread;
 import net.stillborough.item.TreeFeller;
 import net.stillborough.world.ConfiguredSpreadPlacement;
+import net.stillborough.world.DryJigsawStructure;
 
 public final class StillboroughTests implements FabricGameTest {
     private static final List<String> PALETTES = List.of("plains", "savanna", "taiga", "desert", "snowy",
@@ -68,6 +69,11 @@ public final class StillboroughTests implements FabricGameTest {
             for (String kind : List.of("city", "farm")) {
                 StructureStart start = startAt(test, kind + "_" + palette, chunk);
                 test.assertTrue(start.hasChildren(), kind + "_" + palette + " assembled no pieces");
+                if (kind.equals("farm")) {
+                    var farm = test.getWorld().getRegistryManager().get(RegistryKeys.STRUCTURE)
+                            .get(Stillborough.id("farm_" + palette));
+                    test.assertTrue(farm instanceof DryJigsawStructure, "farm_" + palette + " does not check for water");
+                }
                 if (kind.equals("city")) {
                     expectFullTown(test, palette, chunk);
                 }
