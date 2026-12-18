@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-18
+
 ### Added
 
 - Strongboxes in town halls, shops, clinic cellars and farm silos: iron-bound boxes that open only when pried, and hold emeralds, gold, enchanted books and the odd diamond.
