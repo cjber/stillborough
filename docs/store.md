@@ -90,6 +90,10 @@ Jungle towns:
 
 ![A jungle town of jungle wood and mossy stone, hung with vines](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-jungle.png)
 
+A desert homestead:
+
+![A desert homestead with a cactus patch and dry beds](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-desert.png)
+
 ## Compatibility
 
 Minecraft Java Edition 1.21.1 on Fabric Loader 0.20.1 or later with Fabric API 0.116.19 or later and Java 21. Install it on the server and on every client. Towns and farms only appear in chunks generated after it is installed. Towns stay clear of villages and farms stay clear of towns.

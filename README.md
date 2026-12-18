@@ -104,6 +104,10 @@ Jungle towns:
 
 ![A jungle town of jungle wood and mossy stone, hung with vines](docs/screenshots/town-jungle.png)
 
+A desert homestead:
+
+![A desert homestead with a cactus patch and dry beds](docs/screenshots/farm-desert.png)
+
 ## Configuration
 
 `config/stillborough.json` is written on first launch. Each of `cities` and `farms` has `enabled` (set it to false to stop that kind spawning), `spacing` (the size in chunks of the grid cell each one may spawn in) and `separation` (the minimum gap, which must be smaller than `spacing`). `hatchetMaxLogs` is the most logs one swing of the Hatchet fells, from 1 to 512. Numbers must be whole. A file that fails to parse is reported in the log and the defaults are used. Changes apply after a restart, and worlds keep the towns they already have.

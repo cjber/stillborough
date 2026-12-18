@@ -87,6 +87,7 @@ public final class CaptureMode implements ClientModInitializer {
     private static final Site JUNGLE = new Site("city_jungle", -1016, -3756);
     private static final Site JUNGLE_STREET = new Site("city_jungle", 5225, -3687);
     private static final Site FOREST = new Site("city_forest", 1032, -2504);
+    private static final Site FARM_DESERT = new Site("farm_desert", -366, 3780);
     private static final Site FARM_PLAINS = new Site("farm_plains", 2516, 1585);
 
     private static final List<Shot> SHOTS = List.of(
@@ -99,6 +100,7 @@ public final class CaptureMode implements ClientModInitializer {
             orbit("town-jungle", JUNGLE, "square_", 0, 27, 18),
             orbit("undead-dusk", FOREST, "square_", 60, 9, 5.5).at(DUSK).doing(Action.UNDEAD),
             orbit("farm-plains", FARM_PLAINS, "farm/plains/", 60, 28, 19),
+            orbit("farm-desert", FARM_DESERT, "farm/desert/", 45, 18, 12),
             inside("rotten-planks", TOWN_HALL, "town_hall", new Vec3d(3.2, 6.7, 10.2), new Vec3d(5.6, 4.6, 5))
                     .doing(Action.FALL),
             inside("town-hall-chest", TOWN_HALL, "town_hall", new Vec3d(6.2, 6.6, 9.6), new Vec3d(5.8, 5.4, 12.5))

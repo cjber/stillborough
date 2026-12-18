@@ -37,7 +37,12 @@ class PlotSiteTest {
     }
 
     @Test
+    void waterBetweenTheEdgesIsRefused() {
+        assertFalse(PlotSite.suitable(0, 0, 40, 34, (x, z) -> x == 12 && z == 8 ? 72 : 70, (x, z) -> 70));
+    }
+
+    @Test
     void waterOverTheCentreIsRefused() {
-        assertFalse(PlotSite.suitable(0, 0, 40, 34, (x, z) -> x == 20 && z == 17 ? 72 : 70, (x, z) -> 70));
+        assertFalse(PlotSite.suitable(0, 0, 40, 34, (x, z) -> x == 20 && z == 16 ? 72 : 70, (x, z) -> 70));
     }
 }
