@@ -103,7 +103,7 @@ public final class CaptureMode implements ClientModInitializer {
             orbit("town-savanna", SAVANNA, "square_", 0, 28, 18),
             orbit("town-jungle", JUNGLE, "square_", 0, 27, 18),
             orbit("undead-dusk", FOREST, "square_", 60, 9, 5.5).at(DUSK).doing(Action.UNDEAD),
-            orbit("farm-plains", FARM_PLAINS, "farm/plains/farmstead", 60, 28, 19),
+            orbit("farm-plains", FARM_PLAINS, "farm/plains/", 60, 28, 19),
             orbit("farm-desert", FARM_DESERT, "farm/desert/", 45, 18, 12),
             inside("rotten-planks", TOWN_HALL, "town_hall", new Vec3d(3.2, 6.7, 10.2), new Vec3d(5.6, 4.6, 5))
                     .doing(Action.FALL),
