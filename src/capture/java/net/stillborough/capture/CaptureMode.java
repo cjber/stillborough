@@ -1,6 +1,10 @@
 package net.stillborough.capture;
 
 import com.mojang.datafixers.util.Pair;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -50,6 +54,7 @@ import net.minecraft.world.GameMode;
 import net.minecraft.world.chunk.ChunkStatus;
 import net.minecraft.world.gen.structure.Structure;
 import net.stillborough.StillboroughContent;
+import net.stillborough.block.StrongboxBlock;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -89,7 +94,7 @@ public final class CaptureMode implements ClientModInitializer {
     private static final Site FARM_PLAINS = new Site("farm_plains", 2516, 1585);
     private static final Site FARM_DESERT = new Site("farm_desert", -366, 3780);
 
-    private static final List<Shot> SHOTS = List.of(
+    private static final List<Shot> ALL_SHOTS = List.of(
             near("street-dusk", JUNGLE_STREET, new Vec3d(5262, 111.6, -3689.1), new Vec3d(5229.5, 113.6, -3689.5))
                     .at(SUNSET).doing(Action.SURVIVOR),
             orbit("street-plains", PLAINS, "square_well", 300, 13, 6),
@@ -108,7 +113,26 @@ public final class CaptureMode implements ClientModInitializer {
                     .doing(Action.CLEAR),
             near("hatchet", SAVANNA, new Vec3d(2740.6, 65.7, -4215.1), new Vec3d(2740.6, 64.9, -4220.5))
                     .doing(Action.FELL),
-            orbit("advancement", SAVANNA, "square_", 180, 13, 6).doing(Action.ADVANCEMENT));
+            orbit("advancement", SAVANNA, "square_", 180, 13, 6).doing(Action.ADVANCEMENT),
+            inside("strongbox-pry", TOWN_HALL, "town_hall", new Vec3d(7.4, 2.7, 8.6), new Vec3d(5.4, 1.4, 12.4))
+                    .doing(Action.PRY),
+            inside("strongbox-locked", TOWN_HALL, "shop", new Vec3d(5.2, 2.6, 3.4), new Vec3d(5.5, 1.2, 8.5)));
+
+    /** All shots, or only the ones named one per line in run/capture/only.txt while a shot is being staged. */
+    private static final List<Shot> SHOTS = chosen();
+
+    private static List<Shot> chosen() {
+        Path only = Path.of("only.txt");
+        if (!Files.exists(only)) {
+            return ALL_SHOTS;
+        }
+        try {
+            List<String> names = Files.readAllLines(only).stream().map(String::strip).filter(n -> !n.isEmpty()).toList();
+            return ALL_SHOTS.stream().filter(shot -> names.contains(shot.name())).toList();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
 
     private static volatile @Nullable Scene scene;
 
@@ -255,7 +279,7 @@ public final class CaptureMode implements ClientModInitializer {
     private static void act(MinecraftClient client, Action action, Scene scene) {
         MinecraftServer server = client.getServer();
         switch (action) {
-            case CLEAR, LOOT ->
+            case CLEAR, LOOT, PRY ->
                 client.interactionManager.interactBlock(client.player, Hand.MAIN_HAND,
                         new BlockHitResult(scene.subject().toCenterPos(), Direction.UP, scene.subject(), false));
             case FELL -> server.execute(() -> player(server).interactionManager.tryBreakBlock(scene.subject()));
@@ -289,6 +313,7 @@ public final class CaptureMode implements ClientModInitializer {
     private static boolean happened(MinecraftClient client, Action action, Scene scene) {
         return switch (action) {
             case CLEAR, FELL, FALL -> client.world.getBlockState(scene.subject()).isAir();
+            case PRY -> client.world.getBlockState(scene.subject()).get(StrongboxBlock.PRIED);
             case LOOT -> client.currentScreen != null;
             case ADVANCEMENT -> client.getToastManager().getToast(AdvancementToast.class, Toast.TYPE) != null;
             case VIEW, UNDEAD, SURVIVOR -> true;
@@ -308,6 +333,8 @@ public final class CaptureMode implements ClientModInitializer {
                     local(piece, new Vec3d(5.5, 4.5, 4.5)), local(piece, new Vec3d(5.5, 5, 2.5)));
             case LOOT -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
                     local(piece, new Vec3d(3.5, 5.5, 12.5)), local(piece, new Vec3d(5.5, 5, 11.5)));
+            case PRY -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
+                    local(piece, new Vec3d(4.5, 1.5, 12.5)), local(piece, shot.eye().subtract(0, 1.62, 0)));
             case ADVANCEMENT -> Scene.of(local(piece, shot.eye()), local(piece, shot.look()),
                     local(piece, shot.look()), local(piece, new Vec3d(3.5, 2, 8.5)));
             case VIEW, UNDEAD -> {
@@ -324,6 +351,7 @@ public final class CaptureMode implements ClientModInitializer {
         switch (shot.action()) {
             case CLEAR -> hold(player, StillboroughContent.MACHETE);
             case FELL -> hold(player, StillboroughContent.HATCHET);
+            case PRY -> hold(player, StillboroughContent.CROWBAR);
             case UNDEAD -> undead(world, piece, framed.eye());
             case SURVIVOR -> survivor(server, world, player);
             default -> {
@@ -448,6 +476,7 @@ public final class CaptureMode implements ClientModInitializer {
         FELL(true, 5, 50),
         FALL(true, 4, 70),
         LOOT(false, 10, 70),
+        PRY(false, 16, 70),
         ADVANCEMENT(false, 25, 70);
 
         private final boolean showsPlayer;
@@ -461,11 +490,11 @@ public final class CaptureMode implements ClientModInitializer {
         }
 
         private boolean usesTool() {
-            return this == CLEAR || this == FELL;
+            return this == CLEAR || this == FELL || this == PRY;
         }
 
         private boolean playsAsSurvivor() {
-            return showsPlayer || this == LOOT;
+            return showsPlayer || this == LOOT || this == PRY;
         }
     }
 
