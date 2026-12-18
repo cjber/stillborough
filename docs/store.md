@@ -76,7 +76,7 @@ Seven advancements follow the mod: walk into a town, find a farm, clear undergro
 
 ![The Empty Streets advancement, earned by walking into a town](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/advancement.png)
 
-## More places
+## Towns in other biomes
 
 Snowy towns:
 
@@ -89,10 +89,6 @@ Savanna towns:
 Jungle towns:
 
 ![A jungle town of jungle wood and mossy stone, hung with vines](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-jungle.png)
-
-A desert homestead:
-
-![A desert homestead with a cactus patch and dry beds](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-desert.png)
 
 ## Compatibility
 
