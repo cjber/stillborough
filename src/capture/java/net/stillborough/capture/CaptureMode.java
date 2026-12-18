@@ -122,7 +122,7 @@ public final class CaptureMode implements ClientModInitializer {
                     .doing(Action.PRY),
             inside("strongbox-locked-a", TOWN_HALL, "shop", new Vec3d(6.5, 2.2, 6.2), new Vec3d(6.5, 1.2, 8.5)),
             inside("strongbox-locked-b", TOWN_HALL, "shop", new Vec3d(5.2, 2.3, 6.4), new Vec3d(6.5, 1.1, 8.5)),
-            inside("strongbox-locked-c", TOWN_HALL, "shop", new Vec3d(7.6, 2.0, 6.8), new Vec3d(6.5, 1.2, 8.5));
+            inside("strongbox-locked-c", TOWN_HALL, "shop", new Vec3d(7.6, 2.0, 6.8), new Vec3d(6.5, 1.2, 8.5)));
 
     /** All shots, or only the ones named one per line in run/capture/only.txt while a shot is being staged. */
     private static final List<Shot> SHOTS = chosen();
