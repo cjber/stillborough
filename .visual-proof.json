@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "1c2e61a90e0ece64fac7db8de33229b58e15ce4c45fde54e8375ae6b0d3d6202",
+  "input_digest": "05e322057e5b69d34ba5a5150781c45feaefffcd4e81fca33440f962baa21341",
   "digest_scheme": 3,
-  "source_commit": "58601bcdaead0c3c5eb111a2793c8879c2baa725",
+  "source_commit": "721a7d60350a4da17728a9372f0bdd5f126a9e60",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T10:13:21Z"
+    "finished_at": "2026-12-21T10:44:31Z"
   },
   "review": {
     "reviewer": "model:deepseek-v4.1-flash",
-    "reviewed_at": "2026-12-21T10:18:26Z",
+    "reviewed_at": "2026-12-21T10:45:54Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Covers every mod mechanic with distinct shots: town generation across six biomes, street-level squares, dusk undead, the town hall chest and Rotten Planks floor, locked and pried Strongboxes, Machete and Hatchet in use, desert and plains farms, the Empty Streets advancement and the mod icon. No two captures are near-duplicates."
+      "note": "Covers every mod mechanic with distinct shots: town generation across six biomes with full terrain, street-level squares, dusk undead, the town hall chest and Rotten Planks floor, locked and pried Strongboxes, Machete and Hatchet in use, desert and plains farms, the Empty Streets advancement and the mod icon. No two captures are near-duplicates."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "d97b6bdc13efb36e86324ef27d59dd2c6d23afdd1cdb4c695a79e03b25aec405",
+      "sha256": "1be0c42e415cbe9b5772d7ace5de441295f85c540e624ef1aff111835779a35f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "70c1a4c477beee8aabbd68355f71e05935d6a7a0a387f3459a6d478274112ec8",
+      "sha256": "04ffeb1eb689a3b1c0eeeeb5ab986e28b926ab5169105728632ab10f10269527",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Desert homestead from above: sandstone farmhouse, cactus patch, dry crop beds, scarecrow, camel and fences in bright daylight."
+      "note": "Desert homestead from above: sandstone farmhouse, green cactus, dry crop beds, scarecrow, hay bales, fences, a chicken and water beyond in bright daylight."
     },
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "79d833282357878f80f9d0079dc773a6a4ea953fad673ff1adedc8bbae5d5f31",
+      "sha256": "9898686bae21493b31bbc6c57618a32646c11c18c8271309f47396901e09679a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Plains farm from the air: farmhouse, stone silo, irrigated crop beds, scarecrow and stray animals in midday light."
+      "note": "Plains farm from the air: timber barn, damaged white farmhouse, irrigated crop beds, a scarecrow, oak trees and stray cows, with forest behind."
     },
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "ad34c789a238bcf0a8b12d2f4773c30e374d45183db3c3b99bc21481c5d4a238",
+      "sha256": "d7ecc2b6fb860e78db97c0070be8133424e3c43819d193ca007dfd2dd4e59956",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "a10015d6ed1a4523ba24d590c2b8696b7a1f93b172576cc73dd423677ff1ee67",
+      "sha256": "5188e8451c4bb3718b10ac9a72fd589153971de6c2c9a8faeccf67d7ed45eebc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "399d92d51b04c55cb7b7e6152ddee98fcfb3d738750274f9b6cc0a47b01366a7",
+      "sha256": "843386c4e26c40dfd1253301581806dcd52499ab519657ce81d49500fbf8473b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,7 +117,7 @@
     {
       "path": "docs/screenshots/street-dusk.png",
       "kind": "capture",
-      "sha256": "586f5353701d7eeb6ff04d40ed2688cca407453405e76c41628f3d40cbfaa3d7",
+      "sha256": "1aa5f06388358d67d266c44bcc1598ab93bdcb8c1df092d8850672d5c2d5b7b8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -133,7 +133,7 @@
     {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "31c4fb567acf41f0a819490507335e2ea5f1f4cc7680e1735657c437ceea611c",
+      "sha256": "13e104e2f17a54297cba4a1ce1814592ab08fff6e4c7aab1d77897ebf7f8fd02",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -149,7 +149,7 @@
     {
       "path": "docs/screenshots/strongbox-locked.png",
       "kind": "capture",
-      "sha256": "381f932c75c63f85916b109c065adca01e312ca6edaf72fd4c9167b9a091d406",
+      "sha256": "a77f8c86a262d7f300ba19e80de882a59de2a75a3c6e2844c360179e2dbe5c7f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -165,7 +165,7 @@
     {
       "path": "docs/screenshots/strongbox-pry.png",
       "kind": "capture",
-      "sha256": "8baa8932bd41c2fc92fd59a375b61dd62d573a6429f016f82c1d955b59782149",
+      "sha256": "5a5188ae0e2c5c6646dea5f72814b43cd3ab84386390a53f5c6a6e05dd5b56db",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -176,12 +176,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "A Strongbox pried open on the right of the town hall bell beside a still-locked one, its raised lid visible under warm lantern light."
+      "note": "A pried-open Strongbox to the right of the town hall bell beside a locked one on the left, with a golden apple and iron ingot floating as loot in warm lantern light."
     },
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "57c3ebd2974c24601abac4919b65901ad6cdb20173e9becff6f1e97d979bcbb8",
+      "sha256": "a06307a83263b9c56d91d2aa80c73d00fe42721409592b1e96e71ae1cc30e8db",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -192,12 +192,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Sandstone and terracotta town around an empty market on a desert hill, seen from above with flat roofs, awnings and a tower."
+      "note": "A sandstone and terracotta town around an empty market climbing a desert hill, with flat roofs, awnings, a tower and surrounding dunes and terrain filling the background."
     },
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "3a3fa48f4ef5f575c481f8bb1007436bd17b6d03973514440ec4feff60975e3e",
+      "sha256": "6612b84b27f4209dc839ab6bd8fc92477499260c5385a39dfd9b77e41eb160fa",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -213,7 +213,7 @@
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "545a42e8e2e8581d96b6231d41c421388c6ab242dcea48d000fc6d144e8dca50",
+      "sha256": "3081ad72b4539b82b828cf7a1e4841ead4b8ac4b0fbd343385ac53e576d04249",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -229,7 +229,7 @@
     {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "b9cd10cfdc57f4507440fda65a043c80f6a0609a6cdfa708854386af5c351680",
+      "sha256": "69abe39cc8eaaae9a660a59d48350a3a9e6b040639e368340d042a722aa7c579",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -245,7 +245,7 @@
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "73c7500740e6b5be4be2ddda1092168318c50c50241404189bfd49d5f2655c87",
+      "sha256": "79da52856e583e1f5ec1325730b2842fd0dc7e41a41a165a0897e0f63f0c1965",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -261,7 +261,7 @@
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "e81317cb50a01e79b46574d5e7ee1705536001e25069e99fc8b63de136823dff",
+      "sha256": "5db9a32eefbdd68ea7e107dabdab9d7364a95192f93a82b077bb7cdc8770ddd5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
