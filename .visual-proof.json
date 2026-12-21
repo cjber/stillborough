@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "e5e4c6a0f7377e7895d634850054a5ecb09ed4187289b953a906dc5f38f141d5",
+  "input_digest": "1c2e61a90e0ece64fac7db8de33229b58e15ce4c45fde54e8375ae6b0d3d6202",
   "digest_scheme": 3,
-  "source_commit": "40d2e7d4616889b689e9e6e73dfa4ca301c25202",
+  "source_commit": "58601bcdaead0c3c5eb111a2793c8879c2baa725",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/stillborough/actions/runs/50402808037",
-    "finished_at": "2026-12-18T22:49:14Z"
+    "where": "local",
+    "finished_at": "2026-12-21T10:13:21Z"
   },
   "review": {
-    "reviewer": "model:claude-opus-5-5",
-    "reviewed_at": "2026-12-18T22:50:21Z",
+    "reviewer": "model:deepseek-v4.1-flash",
+    "reviewed_at": "2026-12-21T10:18:26Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Towns in five biomes, a dusk street, night undead, loot, Rotten Planks, both farm looks, both tools, the pried and locked Strongbox and an advancement are shown. Forest, taiga and swamp towns are described only."
+      "note": "Covers every mod mechanic with distinct shots: town generation across six biomes, street-level squares, dusk undead, the town hall chest and Rotten Planks floor, locked and pried Strongboxes, Machete and Hatchet in use, desert and plains farms, the Empty Streets advancement and the mod icon. No two captures are near-duplicates."
     }
   },
   "images": [
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "8e9e3a9b64f645487455f6d37f1878b90a041c83887b14ca7b4ed61fea2f271b",
+      "sha256": "d97b6bdc13efb36e86324ef27d59dd2c6d23afdd1cdb4c695a79e03b25aec405",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Toast readable over a savanna square with lanterns and a well; no chat or hand in the way."
+      "note": "The Empty Streets advancement toast sits fully readable over a savanna town square with lanterns, a dry well and stalls; no HUD or chat."
     },
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "e4d99de2e576766a07859b20d7669bfa79abbef5d85155c44f727f49f5576704",
+      "sha256": "70c1a4c477beee8aabbd68355f71e05935d6a7a0a387f3459a6d478274112ec8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Desert homestead on dry sand with fences, beds, a cactus patch and a house; water only in the distance."
+      "note": "Desert homestead from above: sandstone farmhouse, cactus patch, dry crop beds, scarecrow, camel and fences in bright daylight."
     },
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "46789b287431dee08f332b03fd37ccb0147717fe56196a19e09db7215f8e16fd",
+      "sha256": "79d833282357878f80f9d0079dc773a6a4ea953fad673ff1adedc8bbae5d5f31",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Plains farm from the air: house, silo, crop beds with water channels, stray animals; midday light, wide view."
+      "note": "Plains farm from the air: farmhouse, stone silo, irrigated crop beds, scarecrow and stray animals in midday light."
     },
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "e17048ef6ee765b169850584f45391b5048c152e6b13d56867cb85ec22d0d1fb",
+      "sha256": "ad34c789a238bcf0a8b12d2f4773c30e374d45183db3c3b99bc21481c5d4a238",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Player felling an acacia, logs flying, savanna town behind; subject large and lit."
+      "note": "A player swings the Hatchet at the bottom of an acacia; dark logs break away with the savanna town behind."
     },
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "885dd39e118553e3b2bf772fa9c2b441174ce5b4fad7daadf0ad9054d5449966",
+      "sha256": "a10015d6ed1a4523ba24d590c2b8696b7a1f93b172576cc73dd423677ff1ee67",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Player with Machete in the grass beside a terracotta wall; subject lit and centred."
+      "note": "A player swings the Machete in the grass beside a terracotta building, with cut grass particles on the ground."
     },
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "b86340ed9a86be39b412c73f36172383de5a2deefa90f6c5fcb9320971dc7e76",
+      "sha256": "399d92d51b04c55cb7b7e6152ddee98fcfb3d738750274f9b6cc0a47b01366a7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Rotten Planks giving way in a town hall floor, lit room, readable pattern."
+      "note": "A player drops through broken Rotten Planks on the upper floor of a town hall, the dark mossy plank pattern clear around the hole."
     },
     {
       "path": "docs/screenshots/street-dusk.png",
       "kind": "capture",
-      "sha256": "9325474882b8c328ba2e58ab3e4e35cae3888260fa028058ff5a28a3f97ed1d7",
+      "sha256": "586f5353701d7eeb6ff04d40ed2688cca407453405e76c41628f3d40cbfaa3d7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lead: dusk jungle street, survivor and zombies against a low sun, mossy stone, lit lanterns."
+      "note": "Lead: a survivor with a Machete faces zombies on an overgrown jungle street at sunset, with vines, mossy stone and a lit lantern framing the low sun."
     },
     {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "542f9d2722bf0c9f6a0b989d3ccb4e6fc4fa48462fdda34853294425ec55b442",
+      "sha256": "31c4fb567acf41f0a819490507335e2ea5f1f4cc7680e1735657c437ceea611c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,12 +144,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Street-level square with well, fallen lamp post and hay cart; lit, not a line-up."
+      "note": "Street-level plains square with the dry stone well, fallen lantern post, tipped hay cart and surrounding timber houses."
     },
     {
       "path": "docs/screenshots/strongbox-locked.png",
       "kind": "capture",
-      "sha256": "e1629c210d50e4972161b02db11f449161ac0ff9dd519ee1e6a9f43ef8329800",
+      "sha256": "381f932c75c63f85916b109c065adca01e312ca6edaf72fd4c9167b9a091d406",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,12 +160,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "A locked Strongbox in an alcove between shelves in a shop, centred and legible."
+      "note": "A locked iron-bound Strongbox with its keyhole sits centred in a book-lined shop alcove, clearly lit."
     },
     {
       "path": "docs/screenshots/strongbox-pry.png",
       "kind": "capture",
-      "sha256": "d3071e8975c95dcb9784786455cee4dc377e18d40c65fb0b53441124536f5770",
+      "sha256": "8baa8932bd41c2fc92fd59a375b61dd62d573a6429f016f82c1d955b59782149",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -176,12 +176,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "One Strongbox pried open beside a closed one, either side of the bell, in a lit town hall."
+      "note": "A Strongbox pried open on the right of the town hall bell beside a still-locked one, its raised lid visible under warm lantern light."
     },
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "c02ffa4f1344db472f18586d0173ef45c9ca51a2c244d96e26a2ed7ca431bb84",
+      "sha256": "57c3ebd2974c24601abac4919b65901ad6cdb20173e9becff6f1e97d979bcbb8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -192,12 +192,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Desert town from above climbing a hill, with animals in the square."
+      "note": "Sandstone and terracotta town around an empty market on a desert hill, seen from above with flat roofs, awnings and a tower."
     },
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "9b5956b16411d85594bc40e7b18618cc117e4b2e8fbd62e2ffeb0ac6a52434c4",
+      "sha256": "3a3fa48f4ef5f575c481f8bb1007436bd17b6d03973514440ec4feff60975e3e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -208,12 +208,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Chest screen with map, carrots, emeralds and a book over a dark interior."
+      "note": "The town hall Chest screen showing the map, golden carrots, emeralds and a book over a dim wood interior."
     },
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "13a279dccf592e1abe3fab2afd4747d224affd0b8c88f0a650e9b2f5f60f6bf6",
+      "sha256": "545a42e8e2e8581d96b6231d41c421388c6ab242dcea48d000fc6d144e8dca50",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -224,12 +224,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Jungle town roofs and street under canopy, mossy stone edges."
+      "note": "A jungle town of mossy stone and jungle wood roofs under tall canopy and hanging vines, with the street and stalls below."
     },
     {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "d15a22da04571c448a9258b5830ee141d414ca02e8e69ae34fb9ca7ff71e89a0",
+      "sha256": "b9cd10cfdc57f4507440fda65a043c80f6a0609a6cdfa708854386af5c351680",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -240,12 +240,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Acacia and terracotta town along a street to a river."
+      "note": "Acacia and terracotta town with broken roofs and a stone square, seen above a savanna river and trees."
     },
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "5a2b4828e2f91272726fa5e3d615c6f62a1cec415d1c840e9aab644dad5144da",
+      "sha256": "73c7500740e6b5be4be2ddda1092168318c50c50241404189bfd49d5f2655c87",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -256,12 +256,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Snowy town of spruce and stone, empty market in the street."
+      "note": "Snow-covered town of spruce houses and stone apartments around an empty market street, with evergreen woods behind."
     },
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "aed80c891521ab1134aedb87ca8452abe6967e78cf2aa5dc22b434882b068390",
+      "sha256": "e81317cb50a01e79b46574d5e7ee1705536001e25069e99fc8b63de136823dff",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -272,7 +272,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Zombies, a zombie villager and a skeleton in a plains square at dusk."
+      "note": "Zombies, a zombie villager and a skeleton stand in a town square around the well at dusk, lanterns and flowers lit."
     },
     {
       "path": "media/icon-400.png",
@@ -281,7 +281,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Two crossed tool sprites from the mod on a dark green field, hand-placed pixels, one subject."
+      "note": "Crossed mod tools with iron heads and orange-brown handles on a flat dark green field, hand-drawn pixels still clear at 64 px."
     }
   ]
 }
