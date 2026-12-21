@@ -344,11 +344,12 @@ public final class CaptureMode implements ClientModInitializer {
     }
   }
 
-  /** A client with no chunks yet reports its terrain as rendered, so check they have arrived. */
+  /** Every chunk in reach is a received full chunk; ClientLevel.hasChunk always returns true. */
   private static boolean surroundingsLoaded(Minecraft client) {
     ChunkPos centre = client.player.chunkPosition();
     return ChunkPos.rangeClosed(centre, LOADED_CHUNKS)
-        .allMatch(pos -> client.level.hasChunk(pos.x, pos.z));
+        .allMatch(
+            pos -> client.level.getChunkSource().getChunk(pos.x, pos.z, ChunkStatus.FULL, false) != null);
   }
 
   private static boolean happened(Minecraft client, Action action, Scene scene) {

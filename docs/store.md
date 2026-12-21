@@ -43,7 +43,7 @@ Some floors are Rotten Planks. They creak and give way a moment after a player o
 
 Abandoned farms sit away from the towns in three layouts, the homestead, the farmstead and the croft, with overgrown fields, orchards, scarecrows, barns and the odd animal that stayed. A tool cache holds the Hatchet, the cellar holds seeds and the farmhouse may have a map to the nearest town.
 
-![A plains farm with a farmhouse, a stone silo, a well, a scarecrow and stray animals](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-plains.png)
+![A plains farm with a timber barn, a damaged farmhouse, crop beds, a scarecrow and stray cows](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-plains.png)
 
 ## Tools
 
@@ -64,9 +64,9 @@ Some town halls, shops, clinic cellars and farm silos hold a Strongbox: an iron-
 
 The Crowbar is found in workshops and crafted from three iron ingots. Like the other tools it repairs with iron ingots and smelts down to iron nuggets.
 
-![A player prying a Strongbox open with a Crowbar in a town hall](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/strongbox-pry.png)
+![A pried-open Strongbox beside a locked one at the town hall bell](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/strongbox-pry.png)
 
-A player prying a Strongbox open with a Crowbar in a town hall.
+A pried-open Strongbox beside a locked one at the town hall bell.
 
 ![A locked Strongbox against the wall of a shop](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/strongbox-locked.png)
 
