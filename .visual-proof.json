@@ -3,15 +3,18 @@
   "standard": "mod-look/1",
   "input_digest": "405c8e961597678c60fed9f0f69b305ccbe28eca0891319feedc50d54c5fbdb1",
   "digest_scheme": 4,
-  "source_commit": "14fe2f9b33f9ccf0545262baadcf89fc1cdd454c",
+  "source_commit": "8d22055bb9620f8fa5a1c7b951fac551b7392fb2",
   "capture": {
     "script": "scripts/capture.sh",
     "where": "local",
-    "finished_at": "2026-12-21T12:01:33Z"
+    "finished_at": "2026-12-21T12:03:49Z",
+    "only": [
+      "docs/screenshots/street-dusk.png"
+    ]
   },
   "review": {
     "reviewer": "model:gemini-4-neon-high",
-    "reviewed_at": "2026-12-21T12:02:55Z",
+    "reviewed_at": "2026-12-21T12:03:49Z",
     "coverage": {
       "verdict": "pass",
       "note": "The 16 captures plus the 400 px icon cover every README and store feature: overgrown dusk and plains streets, desert/snowy/savanna/jungle towns, undead at dusk, plains and desert abandoned farms, Rotten Planks giving way, town hall loot chest, Machete clearing, Hatchet tree felling, Empty Streets advancement, and locked and pried Strongboxes, with no near-duplicates."
@@ -117,7 +120,7 @@
     {
       "path": "docs/screenshots/street-dusk.png",
       "kind": "capture",
-      "sha256": "2645f8ac1211e1b914fc4e7396d2e4894dca662b513cf881c445386a1579025d",
+      "sha256": "85094803736abdb4cbc53c1f8c11e4566c2ae030c7de1861b2b53e237a6ac0f3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,7 +131,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Sunset jungle street lined with mossy stone ruins and glowing lanterns; survivor with machete faces advancing zombies framed against the setting sun."
+      "note": "Retaken single shot via --only street-dusk: sunset jungle street lined with mossy stone ruins and glowing lanterns; survivor with machete faces advancing zombies framed against the setting sun."
     },
     {
       "path": "docs/screenshots/street-plains.png",
