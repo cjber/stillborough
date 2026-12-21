@@ -1,0 +1,133 @@
+// Rewrites the shared 1.21.1 data tree into the 1.20.1 layout and formats. Applied by the
+// 1.20.1 common and loader builds.
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+def plural = [
+    'loot_table': 'loot_tables', 'advancement': 'advancements', 'recipe': 'recipes', 'structure': 'structures'
+]
+def pluralTags = ['block': 'blocks', 'item': 'items', 'entity_type': 'entity_types']
+
+def legacyPath = { String path ->
+    // data/<namespace>/<registry>/...
+    def parts = path.split('/') as List
+    if (parts.size() > 3 && parts[0] == 'data') {
+        if (plural.containsKey(parts[2])) {
+            parts[2] = plural[parts[2]]
+        } else if (parts[2] == 'tags' && pluralTags.containsKey(parts[3])) {
+            parts[3] = pluralTags[parts[3]]
+        }
+    }
+    return parts.join('/')
+}
+
+// Blocks renamed after 1.20.1. The template stores each name as a length-prefixed string.
+def renamedBlocks = ['minecraft:short_grass': 'minecraft:grass', 'minecraft:iron_chain': 'minecraft:chain']
+
+def encodeString = { String name -> new String([0, name.length()] as byte[], 'ISO-8859-1') + name }
+
+def renameStrings = { File f ->
+    def bytes = new java.util.zip.GZIPInputStream(f.newInputStream()).bytes
+    def text = new String(bytes, 'ISO-8859-1')
+    def changed = text
+    renamedBlocks.each { from, to -> changed = changed.replace(encodeString(from), encodeString(to)) }
+    if (changed != text) {
+        f.withOutputStream { out ->
+            new java.util.zip.GZIPOutputStream(out).withCloseable { it.write(changed.getBytes('ISO-8859-1')) }
+        }
+    }
+}
+
+def renameId = { String value ->
+    return renamedBlocks.containsKey(value) ? renamedBlocks[value] : value
+}
+
+def oldIngredient = { value ->
+    if (value instanceof String) {
+        return value.startsWith('#') ? [tag: value.substring(1)] : [item: value]
+    }
+    return value
+}
+
+def upgrade
+upgrade = { node, String parentKey = '' ->
+    if (node instanceof Map) {
+        if (parentKey == 'key') {
+            node.replaceAll { k, v -> oldIngredient(upgrade(v, k.toString())) }
+            return node
+        }
+        node.entrySet().each { entry ->
+            entry.value = upgrade(entry.value, entry.key.toString())
+        }
+        if (node.function == 'minecraft:enchanted_count_increase') {
+            node.function = 'minecraft:looting_enchant'
+            node.remove('enchantment')
+        }
+        if (node.trigger == 'minecraft:inventory_changed') {
+            node.conditions.items = node.conditions.items.collect { predicate ->
+                predicate.items instanceof String ? predicate + [items: [predicate.items]] : predicate
+            }
+        }
+        if (node.containsKey('decoration') && node.decoration instanceof String) {
+            def decoration = node.decoration
+            if (decoration.startsWith('minecraft:')) {
+                decoration = decoration.substring('minecraft:'.length())
+            }
+            node.decoration = decoration.toUpperCase(java.util.Locale.ROOT)
+        }
+        if (node.result instanceof Map && node.result.id) {
+            def resultId = renameId(node.result.id)
+            if (node.type in ['minecraft:smelting', 'minecraft:blasting',
+                    'minecraft:smoking', 'minecraft:campfire_cooking', 'minecraft:stonecutting']) {
+                node.result = resultId
+            } else {
+                node.result = [item: resultId, count: node.result.count ?: 1]
+            }
+        }
+        if (node.display instanceof Map && node.display.icon instanceof Map && node.display.icon.id) {
+            node.display.icon = [item: renameId(node.display.icon.id)]
+        }
+    } else if (node instanceof List) {
+        if (parentKey == 'ingredients') {
+            node.replaceAll { oldIngredient(upgrade(it)) }
+        } else {
+            node.replaceAll { upgrade(it) }
+        }
+    } else if (node instanceof String) {
+        return renameId(node)
+    }
+    return node
+}
+
+def convertData = { String sourceSetName, String processTaskName ->
+    def converted = tasks.register("legacyData${sourceSetName.capitalize()}", Sync) {
+        from(rootProject.file("src/${sourceSetName}/resources")) { include 'data/**' }
+        into layout.buildDirectory.dir("legacy-resources/${sourceSetName}")
+        inputs.file(rootProject.file('gradle/legacy_data.gradle'))
+        eachFile { details -> details.path = legacyPath(details.path) }
+        doLast {
+            def slurper = new JsonSlurper()
+            destinationDir.eachFileRecurse { f ->
+                if (f.name.endsWith('.nbt')) {
+                    renameStrings(f)
+                } else if (f.name.endsWith('.json')) {
+                    def json = upgrade(slurper.parse(f))
+                    f.text = JsonOutput.prettyPrint(JsonOutput.toJson(json)) + '\n'
+                }
+            }
+        }
+    }
+    tasks.named(processTaskName) {
+        exclude 'data/*/loot_table/**', 'data/*/advancement/**', 'data/*/recipe/**', 'data/*/structure/**'
+        exclude 'data/*/tags/block/**', 'data/*/tags/item/**', 'data/*/tags/entity_type/**'
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        from(converted)
+    }
+}
+
+convertData('main', 'processResources')
+afterEvaluate {
+    if (tasks.findByName('processGametestResources') != null) {
+        convertData('gametest', 'processGametestResources')
+    }
+}

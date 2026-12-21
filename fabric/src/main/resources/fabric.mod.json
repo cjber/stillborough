@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "stillborough",
+  "version": "${version}",
+  "name": "Stillborough",
+  "description": "Desert towns and abandoned farms to search, with rotten floors, a Strongbox, a Machete that clears undergrowth and a Hatchet that fells whole trees.",
+  "authors": ["cjber"],
+  "license": "MIT",
+  "icon": "assets/stillborough/icon.png",
+  "contact": {
+    "sources": "https://github.com/cjber/stillborough",
+    "issues": "https://github.com/cjber/stillborough/issues"
+  },
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.stillborough.fabric.FabricEntrypoint"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "java": ">=${java_version}"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "stillborough_test",
+  "version": "1.0.0",
+  "name": "Stillborough Game Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "net.stillborough.gametest.fabric.FabricGameTests"
+    ]
+  },
+  "depends": {
+    "stillborough": "*",
+    "fabricloader": "*",
+    "minecraft": "*",
+    "fabric-api": "*"
+  }
+}

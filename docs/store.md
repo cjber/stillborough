@@ -96,7 +96,14 @@ A desert homestead:
 
 ## Compatibility
 
-Minecraft Java Edition 1.21.1 on Fabric Loader 0.20.1 or later with Fabric API 0.116.19 or later and Java 21. Install it on the server and on every client. Towns and farms only appear in chunks generated after it is installed. Towns stay clear of villages and farms stay clear of towns.
+Stillborough is built for Minecraft Java Edition 1.20.1, 1.21.1, 1.21.11 and 26.4.1 on Fabric, Forge and NeoForge.
+
+- 1.20.1: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or Forge 47.4.29 or later, on Java 17.
+- 1.21.1: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or NeoForge 21.1.268 or later, on Java 21.
+- 1.21.11: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or NeoForge 21.11.48 or later, on Java 21.
+- 26.4.1: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or NeoForge 26.4.1.1-beta or later, on Java 25.
+
+Choose the jar for your Minecraft version and loader. Install it on the server and on every client. Towns and farms only appear in chunks generated after it is installed. Towns stay clear of villages and farms stay clear of towns.
 
 Server owners can change how far apart towns and farms are, switch either off, and limit how many logs the Hatchet fells in `config/stillborough.json`.
 

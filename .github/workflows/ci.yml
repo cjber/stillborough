@@ -13,30 +13,66 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
+  cells:
+    name: test ${{ matrix.minecraft }} ${{ matrix.loader }}
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { minecraft: '1.20.1', loader: 'fabric', project: ':fabric:1.20.1', java: '21' }
+          - { minecraft: '1.20.1', loader: 'forge', project: ':forge:1.20.1', java: '21' }
+          - { minecraft: '1.21.1', loader: 'fabric', project: ':fabric:1.21.1', java: '21' }
+          - { minecraft: '1.21.1', loader: 'neoforge', project: ':neoforge:1.21.1', java: '21' }
+          - { minecraft: '1.21.11', loader: 'fabric', project: ':fabric:1.21.11', java: '21' }
+          - { minecraft: '1.21.11', loader: 'neoforge', project: ':neoforge:1.21.11', java: '21' }
+          - { minecraft: '26.4.1', loader: 'fabric', project: ':fabric:26.4.1', java: '25' }
+          - { minecraft: '26.4.1', loader: 'neoforge', project: ':neoforge:26.4.1', java: '25' }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: ${{ matrix.java }}
           cache: gradle
           cache-dependency-path: |
             *.gradle
             gradle.properties
+            versions/*/gradle.properties
             gradle/wrapper/gradle-wrapper.properties
-      - run: ./gradlew --no-daemon build runGametest --console=plain
-
+      - run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :${{ matrix.minecraft }}:test ${{ matrix.project }}:build ${{ matrix.project }}:runGameTest
+      - name: Collect the tested mod
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for jar in ${{ matrix.loader }}/versions/${{ matrix.minecraft }}/build/libs/stillborough-*.jar; do
+            case "$jar" in
+              *-dev.jar|*-dev-shadow.jar|*-sources.jar) continue ;;
+            esac
+            cp "$jar" dist/
+          done
+          test "$(find dist -name '*.jar' | wc -l)" -eq 1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: stillborough-minecraft-1.21.1
-          path: build/libs/stillborough-*.jar
+          name: stillborough-${{ matrix.loader }}-${{ matrix.minecraft }}
+          path: dist/*.jar
           if-no-files-found: error
+
+  # The ruleset requires one check named build: it passes when every cell built and every check passed.
+  build:
+    if: always() && (github.event_name != 'pull_request' || !github.event.pull_request.draft)
+    needs: [cells]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          CELLS: ${{ needs.cells.result }}
+        run: test "$CELLS" = success
 
   workflows:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft

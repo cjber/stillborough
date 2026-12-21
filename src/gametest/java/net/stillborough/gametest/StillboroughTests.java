@@ -1,0 +1,538 @@
+package net.stillborough.gametest;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.stillborough.Stillborough;
+import net.stillborough.StillboroughContent;
+import net.stillborough.block.RottenPlanksBlock;
+import net.stillborough.block.StrongboxBlock;
+import net.stillborough.compat.Compat;
+import net.stillborough.config.StillboroughConfig;
+import net.stillborough.config.StructureSpread;
+import net.stillborough.item.TreeFeller;
+import net.stillborough.world.ConfiguredSpreadPlacement;
+import net.stillborough.world.DryJigsawStructure;
+
+/** Shared game tests: one per README promise, run on every loader and Minecraft version. */
+public final class StillboroughTests {
+  private static final List<String> PALETTES =
+      List.of("plains", "savanna", "taiga", "desert", "snowy", "forest", "jungle", "swamp");
+  private static final Map<String, String> UNDEAD =
+      Map.of(
+          "plains", "zombie", "savanna", "zombie", "taiga", "zombie", "desert", "husk", "snowy",
+          "stray", "forest", "zombie", "jungle", "zombie", "swamp", "zombie");
+  private static final List<String> LOOT_TABLES =
+      List.of(
+          "city_house",
+          "city_shop",
+          "city_workshop",
+          "city_tool_cache",
+          "city_clinic",
+          "city_town_hall",
+          "farm_house",
+          "farm_barn",
+          "farm_tool_cache",
+          "farm_cellar");
+
+  public void everyCityAndFarmAssembles(GameTestHelper test) {
+    ServerLevel level = test.getLevel();
+    BlockPos origin = test.absolutePos(BlockPos.ZERO);
+    int chunkX = origin.getX() >> 4;
+    int chunkZ = origin.getZ() >> 4;
+    for (String palette : PALETTES) {
+      for (String kind : List.of("city", "farm")) {
+        var start =
+            TestCompat.startAt(level, Stillborough.id(kind + "_" + palette), chunkX, chunkZ);
+        test.assertTrue(
+            TestCompat.structureValid(start), kind + "_" + palette + " assembled no pieces");
+        if (kind.equals("farm")) {
+          var farm = TestCompat.structure(level, Stillborough.id("farm_" + palette));
+          test.assertTrue(
+              farm instanceof DryJigsawStructure, "farm_" + palette + " does not check for water");
+        }
+        if (kind.equals("city")) {
+          expectFullTown(test, palette, chunkX, chunkZ);
+        }
+      }
+    }
+    test.succeed();
+  }
+
+  private static void expectFullTown(GameTestHelper test, String palette, int chunkX, int chunkZ) {
+    var start =
+        TestCompat.startAt(test.getLevel(), Stillborough.id("city_" + palette), chunkX, chunkZ);
+    long buildings =
+        start.getPieces().stream()
+            .map(Object::toString)
+            .filter(piece ->
+                !piece.contains("street")
+                    && !piece.contains("square")
+                    && !piece.contains("crossroads"))
+            .count();
+    test.assertTrue(
+        start.getPieces().size() >= 6 && buildings >= 2,
+        "city_"
+            + palette
+            + " at "
+            + chunkX
+            + ","
+            + chunkZ
+            + " is too small: "
+            + start.getPieces().size()
+            + " pieces, "
+            + buildings
+            + " buildings");
+  }
+
+  public void squaresNeverOpenOntoDeadEnds(GameTestHelper test) {
+    for (String palette : PALETTES) {
+      for (int[] chunk :
+          new int[][] {{397509, -599999}, {74, -106}, {4144, -5936}, {5624, -8056}}) {
+        expectFullTown(test, palette, chunk[0], chunk[1]);
+      }
+    }
+    test.succeed();
+  }
+
+  public void toolCachesHoldTheirTools(GameTestHelper test) {
+    ServerLevel level = test.getLevel();
+    for (String palette : PALETTES) {
+      expectContainer(
+          level, test, "city/" + palette + "/workshop", Blocks.BARREL, "city_tool_cache");
+      expectContainer(
+          level, test, "farm/" + palette + "/farmstead", Blocks.BARREL, "farm_tool_cache");
+      expectContainer(level, test, "farm/" + palette + "/croft", Blocks.BARREL, "farm_tool_cache");
+    }
+    for (long seed = 0; seed < 8; seed++) {
+      test.assertTrue(
+          TestCompat.rollChest(level, "city_tool_cache", seed).stream()
+              .anyMatch(stack -> stack.is(StillboroughContent.MACHETE.get())),
+          "city tool cache lacks a machete");
+      test.assertTrue(
+          TestCompat.rollChest(level, "farm_tool_cache", seed).stream()
+              .anyMatch(stack -> stack.is(StillboroughContent.HATCHET.get())),
+          "farm tool cache lacks a hatchet");
+    }
+    test.succeed();
+  }
+
+  public void everyLootTableRollsItems(GameTestHelper test) {
+    ServerLevel level = test.getLevel();
+    for (String table : LOOT_TABLES) {
+      for (long seed = 0; seed < 4; seed++) {
+        test.assertTrue(
+            !TestCompat.rollChest(level, table, seed).isEmpty(),
+            table + " rolled nothing with seed " + seed);
+      }
+    }
+    test.succeed();
+  }
+
+  public void clinicCellarsSpawnTheLocalUndead(GameTestHelper test) {
+    ServerLevel level = test.getLevel();
+    for (String palette : PALETTES) {
+      var spawners = TestCompat.infos(level, "city/" + palette + "/clinic", Blocks.SPAWNER);
+      test.assertTrue(
+          spawners.size() == 1, "clinic in " + palette + " has " + spawners.size() + " spawners");
+      CompoundTag nbt = spawners.get(0).nbt();
+      String mob =
+          TestCompat.string(
+              TestCompat.compound(TestCompat.compound(nbt, "SpawnData"), "entity"), "id");
+      test.assertTrue(
+          mob.equals("minecraft:" + UNDEAD.get(palette)), palette + " clinic spawns " + mob);
+
+      var structure = TestCompat.structure(level, Stillborough.id("city_" + palette));
+      var type =
+          TestCompat.entityType(
+              net.stillborough.compat.Compat.id("minecraft", UNDEAD.get(palette)));
+      test.assertTrue(
+          TestCompat.spawnsUndead(structure, type),
+          "city_" + palette + " does not spawn its undead");
+    }
+    test.succeed();
+  }
+
+  public void spawnSpacingComesFromTheConfig(GameTestHelper test) {
+    ServerLevel level = test.getLevel();
+    var config = StillboroughConfig.get();
+    for (var setting : ConfiguredSpreadPlacement.Setting.values()) {
+      var set =
+          TestCompat.structureSet(
+              level,
+              Stillborough.id(
+                  setting == ConfiguredSpreadPlacement.Setting.CITY ? "cities" : "farms"));
+      test.assertTrue(
+          set != null && set.structures().size() == PALETTES.size(),
+          setting.name() + " structure set must list every palette");
+      test.assertTrue(
+          set.placement() instanceof ConfiguredSpreadPlacement placement
+              && placement.setting() == setting
+              && placement.spacing() == setting.spread(config).spacing()
+              && placement.separation() == setting.spread(config).separation()
+              && placement.enabled() == setting.spread(config).enabled(),
+          setting.name() + " placement does not use the configured spacing");
+    }
+    test.succeed();
+  }
+
+  public void switchedOffStructuresNeverStart(GameTestHelper test) {
+    var calculator = test.getLevel().getChunkSource().getGeneratorState();
+    for (var setting : ConfiguredSpreadPlacement.Setting.values()) {
+      var on = ConfiguredSpreadPlacement.of(setting, new StructureSpread(true, 8, 2), 1234);
+      var off = ConfiguredSpreadPlacement.of(setting, new StructureSpread(false, 8, 2), 1234);
+      int starts = 0;
+      for (int x = 0; x < 64; x++) {
+        for (int z = 0; z < 64; z++) {
+          test.assertTrue(
+              !off.isStructureChunk(calculator, x, z), setting.name() + " started while off");
+          starts += on.isStructureChunk(calculator, x, z) ? 1 : 0;
+        }
+      }
+      test.assertTrue(starts >= 32, setting.name() + " placement found only " + starts + " starts");
+    }
+    test.succeed();
+  }
+
+  public void macheteClearsUndergrowth(GameTestHelper test) {
+    for (int x = 0; x < 3; x++) {
+      for (int z = 0; z < 3; z++) {
+        test.setBlock(x, 1, z, Blocks.GRASS_BLOCK);
+        test.setBlock(x, 2, z, TestCompat.shortGrass());
+      }
+    }
+    test.setBlock(0, 2, 0, Blocks.OAK_FENCE);
+    Player player = TestCompat.survivalPlayer(test);
+    ItemStack machete = new ItemStack(StillboroughContent.MACHETE.get());
+    TestCompat.setItemInHand(player, InteractionHand.MAIN_HAND, machete);
+    TestCompat.useMacheteOn(player, machete, test.absolutePos(new BlockPos(1, 2, 1)));
+    for (int x = 0; x < 3; x++) {
+      for (int z = 0; z < 3; z++) {
+        if (x != 0 || z != 0) {
+          TestCompat.expectBlock(test, Blocks.AIR, x, 2, z);
+        }
+        TestCompat.expectBlock(test, Blocks.GRASS_BLOCK, x, 1, z);
+      }
+    }
+    TestCompat.expectBlock(test, Blocks.OAK_FENCE, 0, 2, 0);
+    test.assertTrue(
+        machete.getDamageValue() == 8,
+        "machete took " + machete.getDamageValue() + " damage, expected 8");
+    test.assertTrue(
+        TestCompat.onCooldown(player, StillboroughContent.MACHETE.get()),
+        "machete has no cooldown after a swing");
+    test.succeed();
+  }
+
+  public void toolsBehaveLikeIronTools(GameTestHelper test) {
+    ItemStack machete = new ItemStack(StillboroughContent.MACHETE.get());
+    ItemStack hatchet = new ItemStack(StillboroughContent.HATCHET.get());
+    test.assertTrue(
+        machete.is(ItemTags.SWORDS) && hatchet.is(ItemTags.AXES), "tools must be enchantable");
+    test.assertTrue(
+        TestCompat.destroySpeed(machete, Blocks.VINE.defaultBlockState()) >= 12
+            && TestCompat.destroySpeed(machete, Blocks.BAMBOO.defaultBlockState()) >= 12
+            && TestCompat.isCorrectToolForDrops(machete, Blocks.COBWEB),
+        "machete must cut plants and webs fast");
+    test.assertTrue(
+        TestCompat.destroySpeed(hatchet, Blocks.OAK_LOG.defaultBlockState()) > 1,
+        "hatchet must chop logs");
+    for (ItemStack tool : List.of(machete, hatchet)) {
+      test.assertTrue(TestCompat.canRepair(tool), tool + " must repair with iron ingots");
+    }
+    for (String recipe :
+        List.of("machete_smelting", "machete_blasting", "hatchet_smelting", "hatchet_blasting")) {
+      test.assertTrue(
+          TestCompat.recipePresent(test.getLevel(), Stillborough.id(recipe)),
+          "missing recipe " + recipe);
+    }
+    test.succeed();
+  }
+
+  public void hatchetFellsATree(GameTestHelper test) {
+    plantTree(test, true);
+    ServerPlayer player = TestCompat.serverPlayer(test);
+    TestCompat.setGameMode(player, GameType.CREATIVE);
+    TestCompat.setItemInHand(
+        player, InteractionHand.MAIN_HAND, new ItemStack(StillboroughContent.HATCHET.get()));
+    player.gameMode.destroyBlock(test.absolutePos(new BlockPos(2, 1, 2)));
+    for (int y = 1; y <= 5; y++) {
+      TestCompat.expectBlock(test, Blocks.AIR, 2, y, 2);
+    }
+    test.assertTrue(
+        TestCompat.countItemEntities(test, Items.OAK_LOG, new BlockPos(2, 1, 2), 1.5) >= 4,
+        "the felled tree did not drop its logs");
+    test.succeed();
+  }
+
+  public void sneakingCutsOneLog(GameTestHelper test) {
+    plantTree(test, true);
+    ServerPlayer player = TestCompat.serverPlayer(test);
+    TestCompat.setGameMode(player, GameType.CREATIVE);
+    TestCompat.setSneaking(player, true);
+    TestCompat.setItemInHand(
+        player, InteractionHand.MAIN_HAND, new ItemStack(StillboroughContent.HATCHET.get()));
+    player.gameMode.destroyBlock(test.absolutePos(new BlockPos(2, 1, 2)));
+    TestCompat.expectBlock(test, Blocks.AIR, 2, 1, 2);
+    TestCompat.expectBlock(test, Blocks.OAK_LOG, 2, 2, 2);
+    test.succeed();
+  }
+
+  public void hatchetFellsNoMoreThanTheConfiguredLogs(GameTestHelper test) {
+    try {
+      runLogLimitTest(test);
+    } catch (IOException e) {
+      throw new java.io.UncheckedIOException(e);
+    }
+  }
+
+  private static void runLogLimitTest(GameTestHelper test) throws IOException {
+    plantTree(test, true);
+    for (int y = 6; y <= 9; y++) {
+      test.setBlock(2, y, 2, Blocks.OAK_LOG);
+    }
+    int limit = StillboroughConfig.get().hatchetMaxLogs();
+    test.assertTrue(limit == 64, "the default log limit is " + limit);
+    var original = StillboroughConfig.get();
+    Path file = Files.createTempFile("stillborough", ".json");
+    try {
+      Files.writeString(file, "{\"hatchetMaxLogs\": 6}");
+      StillboroughConfig.load(file);
+      ItemStack hatchet = new ItemStack(StillboroughContent.HATCHET.get());
+      BlockPos base = new BlockPos(2, 1, 2);
+      BlockState log = test.getBlockState(base);
+      test.setBlock(base, Blocks.AIR);
+      int felled = TreeFeller.fell(test.getLevel(), test.absolutePos(base), log, null, hatchet);
+      test.assertTrue(felled == 6, "felled " + felled + " logs with a limit of 6");
+      TestCompat.expectBlock(test, Blocks.OAK_LOG, 2, 8, 2);
+    } finally {
+      Files.writeString(file, original.toJson());
+      StillboroughConfig.load(file);
+      Files.delete(file);
+    }
+    test.succeed();
+  }
+
+  public void hatchetSparesBuildings(GameTestHelper test) {
+    plantTree(test, false);
+    ItemStack hatchet = new ItemStack(StillboroughContent.HATCHET.get());
+    BlockPos base = new BlockPos(2, 1, 2);
+    BlockState log = test.getBlockState(base);
+    test.setBlock(base, Blocks.AIR);
+    int felled = TreeFeller.fell(test.getLevel(), test.absolutePos(base), log, null, hatchet);
+    test.assertTrue(felled == 0, "a pillar with placed leaves lost " + felled + " logs");
+    TestCompat.expectBlock(test, Blocks.OAK_LOG, 2, 2, 2);
+    test.succeed();
+  }
+
+  public void hatchetStopsBeforeBreaking(GameTestHelper test) {
+    plantTree(test, true);
+    ItemStack hatchet = new ItemStack(StillboroughContent.HATCHET.get());
+    hatchet.setDamageValue(hatchet.getMaxDamage() - 3);
+    BlockPos base = new BlockPos(2, 1, 2);
+    BlockState log = test.getBlockState(base);
+    test.setBlock(base, Blocks.AIR);
+    int felled = TreeFeller.fell(test.getLevel(), test.absolutePos(base), log, null, hatchet);
+    test.assertTrue(
+        felled == 2 && !hatchet.isEmpty() && hatchet.getDamageValue() == hatchet.getMaxDamage() - 1,
+        "felled " + felled + " logs, damage " + hatchet.getDamageValue());
+    test.succeed();
+  }
+
+  public void rottenPlanksGiveWayUnderAZombie(GameTestHelper test) {
+    test.setBlock(1, 1, 1, StillboroughContent.ROTTEN_PLANKS.get());
+    test.spawn(TestCompat.entityType(Compat.id("minecraft", "zombie")), new Vec3(1.5, 2, 1.5));
+    test.runAfterDelay(
+        RottenPlanksBlock.COLLAPSE_DELAY + 20,
+        () -> {
+          TestCompat.expectBlock(test, Blocks.AIR, 1, 1, 1);
+          test.succeed();
+        });
+  }
+
+  public void rottenPlanksHoldASneakingPlayer(GameTestHelper test) {
+    BlockPos pos = new BlockPos(1, 1, 1);
+    test.setBlock(pos, StillboroughContent.ROTTEN_PLANKS.get());
+    ServerLevel level = test.getLevel();
+    BlockPos absolute = test.absolutePos(pos);
+    Block planks = StillboroughContent.ROTTEN_PLANKS.get();
+    ServerPlayer player = TestCompat.serverPlayer(test);
+    TestCompat.setSneaking(player, true);
+    planks.stepOn(level, absolute, level.getBlockState(absolute), player);
+    test.assertTrue(
+        !TestCompat.blockTicksQueued(level, absolute, planks), "planks broke under a sneak");
+    TestCompat.setSneaking(player, false);
+    planks.stepOn(level, absolute, level.getBlockState(absolute), player);
+    test.assertTrue(
+        TestCompat.blockTicksQueued(level, absolute, planks), "planks held a walking player");
+    test.succeed();
+  }
+
+  public void crowbarPriesAStrongboxOpen(GameTestHelper test) {
+    BlockPos pos = new BlockPos(1, 1, 1);
+    test.setBlock(pos, StillboroughContent.STRONGBOX.get());
+    ServerLevel level = test.getLevel();
+    BlockPos absolute = test.absolutePos(pos);
+    ServerPlayer player = TestCompat.serverPlayer(test);
+    TestCompat.setGameMode(player, GameType.SURVIVAL);
+    ItemStack crowbar = new ItemStack(StillboroughContent.CROWBAR.get());
+    TestCompat.setItemInHand(player, InteractionHand.MAIN_HAND, crowbar);
+    TestCompat.useItemOn(
+        level.getBlockState(absolute), crowbar, level, player, InteractionHand.MAIN_HAND, absolute);
+    test.assertTrue(
+        level.getBlockState(absolute).getValue(StrongboxBlock.PRIED), "the strongbox stayed shut");
+    test.assertTrue(
+        crowbar.getDamageValue() == StrongboxBlock.PRY_DAMAGE,
+        "prying must cost the crowbar durability");
+    test.assertTrue(
+        !level
+            .getEntitiesOfClass(ItemEntity.class, new AABB(absolute).inflate(2), entity -> true)
+            .isEmpty(),
+        "an opened strongbox must spill loot");
+    test.assertTrue(
+        TestCompat.advancementDone(player, Stillborough.id("adventure/jimmied")),
+        "prying grants Jimmied");
+    TestCompat.useItemOn(
+        level.getBlockState(absolute), crowbar, level, player, InteractionHand.MAIN_HAND, absolute);
+    test.assertTrue(
+        crowbar.getDamageValue() == StrongboxBlock.PRY_DAMAGE,
+        "an open strongbox cannot be pried again");
+    test.succeed();
+  }
+
+  public void strongboxStaysLockedWithoutACrowbar(GameTestHelper test) {
+    BlockPos pos = new BlockPos(1, 1, 1);
+    test.setBlock(pos, StillboroughContent.STRONGBOX.get());
+    ServerLevel level = test.getLevel();
+    BlockPos absolute = test.absolutePos(pos);
+    ServerPlayer player = TestCompat.serverPlayer(test);
+    ItemStack hand = new ItemStack(Items.IRON_INGOT);
+    TestCompat.setItemInHand(player, InteractionHand.MAIN_HAND, hand);
+    TestCompat.useItemOn(
+        level.getBlockState(absolute), hand, level, player, InteractionHand.MAIN_HAND, absolute);
+    test.assertTrue(
+        !level.getBlockState(absolute).getValue(StrongboxBlock.PRIED), "the lock must hold");
+    test.assertTrue(
+        level
+            .getEntitiesOfClass(ItemEntity.class, new AABB(absolute).inflate(2), entity -> true)
+            .isEmpty(),
+        "a locked strongbox spills nothing");
+    TestCompat.useWithoutItem(level.getBlockState(absolute), level, player, absolute);
+    test.assertTrue(
+        !level.getBlockState(absolute).getValue(StrongboxBlock.PRIED),
+        "using it must not open the lock");
+    test.succeed();
+  }
+
+  public void strongboxAlwaysSpillsSeveralStacks(GameTestHelper test) {
+    ServerLevel level = test.getLevel();
+    for (long seed = 0; seed < 16; seed++) {
+      List<ItemStack> loot = TestCompat.rollTable(level, StrongboxBlock.LOOT_ID, seed);
+      test.assertTrue(
+          loot.size() >= 2, "strongbox rolled " + loot.size() + " stacks with seed " + seed);
+    }
+    test.succeed();
+  }
+
+  public void crowbarIsAnIronTool(GameTestHelper test) {
+    ItemStack crowbar = new ItemStack(StillboroughContent.CROWBAR.get());
+    test.assertTrue(TestCompat.canRepair(crowbar), "the crowbar must repair with iron ingots");
+    for (String recipe : List.of("crowbar", "crowbar_smelting", "crowbar_blasting")) {
+      test.assertTrue(
+          TestCompat.recipePresent(test.getLevel(), Stillborough.id(recipe)),
+          "missing recipe " + recipe);
+    }
+    boolean found = false;
+    for (long seed = 0; seed < 64 && !found; seed++) {
+      found =
+          TestCompat.rollChest(test.getLevel(), "city_workshop", seed).stream()
+              .anyMatch(stack -> stack.is(StillboroughContent.CROWBAR.get()));
+    }
+    test.assertTrue(found, "workshops must stock crowbars");
+    test.succeed();
+  }
+
+  public void townsAndFarmsHoldStrongboxes(GameTestHelper test) {
+    ServerLevel level = test.getLevel();
+    for (String palette : PALETTES) {
+      for (String template :
+          List.of(
+              "city/" + palette + "/town_hall",
+              "city/" + palette + "/shop",
+              "city/" + palette + "/clinic",
+              "farm/" + palette + "/farmstead")) {
+        test.assertTrue(
+            !TestCompat.infos(level, template, StillboroughContent.STRONGBOX.get()).isEmpty(),
+            template + " has no strongbox");
+      }
+    }
+    test.succeed();
+  }
+
+  public void advancementsLoad(GameTestHelper test) {
+    var server = test.getLevel().getServer();
+    for (String name :
+        List.of(
+            "empty_streets",
+            "gone_to_seed",
+            "clearing_the_way",
+            "timber",
+            "mind_your_step",
+            "salvage_rights",
+            "jimmied")) {
+      test.assertTrue(
+          TestCompat.advancementLoaded(server, Stillborough.id("adventure/" + name)),
+          "missing advancement " + name);
+    }
+    test.succeed();
+  }
+
+  private static void expectContainer(
+      ServerLevel level, GameTestHelper test, String template, Block block, String table) {
+    String wanted = Stillborough.MOD_ID + ":chests/" + table;
+    test.assertTrue(
+        TestCompat.infos(level, template, block).stream()
+            .anyMatch(info ->
+                info.nbt() != null && wanted.equals(TestCompat.string(info.nbt(), "LootTable"))),
+        template + " has no " + table + " container");
+  }
+
+  /** A five-log oak with a crown of leaves, grown ({@code natural}) or placed by a builder. */
+  private static void plantTree(GameTestHelper test, boolean natural) {
+    BlockState leaves =
+        Blocks.OAK_LEAVES
+            .defaultBlockState()
+            .setValue(LeavesBlock.PERSISTENT, !natural)
+            .setValue(LeavesBlock.DISTANCE, 1);
+    for (int x = 1; x <= 3; x++) {
+      for (int z = 1; z <= 3; z++) {
+        for (int y = 4; y <= 6; y++) {
+          test.setBlock(x, y, z, leaves);
+        }
+      }
+    }
+    for (int y = 1; y <= 5; y++) {
+      test.setBlock(2, y, 2, Blocks.OAK_LOG);
+    }
+  }
+}

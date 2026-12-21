@@ -1,105 +1,181 @@
 package net.stillborough;
 
-import java.util.List;
-import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.MapColor;
-import net.minecraft.block.enums.NoteBlockInstrument;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.AttributeModifierSlot;
-import net.minecraft.component.type.AttributeModifiersComponent;
-import net.minecraft.component.type.ToolComponent;
-import net.minecraft.entity.attribute.EntityAttributeModifier;
-import net.minecraft.entity.attribute.EntityAttributes;
-import net.minecraft.item.AxeItem;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.item.Items;
-import net.minecraft.item.SwordItem;
-import net.minecraft.item.ToolMaterials;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.registry.RegistryKeys;
-import net.minecraft.registry.tag.BlockTags;
-import net.minecraft.registry.tag.TagKey;
-import net.minecraft.sound.BlockSoundGroup;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+//? if >=1.21.11 {
+/*import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+*///?} else if >=1.21 {
+import net.minecraft.world.item.Tiers;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.DiggerItem;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+//?} else {
+/*import net.minecraft.world.item.Tiers;
+*///?}
 import net.stillborough.block.RottenPlanksBlock;
 import net.stillborough.block.StrongboxBlock;
+import net.stillborough.compat.Compat;
 import net.stillborough.item.CrowbarItem;
 import net.stillborough.item.HatchetItem;
 import net.stillborough.item.MacheteItem;
+import net.stillborough.platform.Platform;
 
 /** Every block, item and tag the mod adds. */
 public final class StillboroughContent {
     /** Undergrowth a machete clears in one swing. */
-    public static final TagKey<Block> MACHETE_CLEARABLE = TagKey.of(RegistryKeys.BLOCK, Stillborough.id("machete_clearable"));
+    public static final TagKey<Block> MACHETE_CLEARABLE =
+            TagKey.create(Registries.BLOCK, Stillborough.id("machete_clearable"));
     /** Soft plant blocks a machete cuts quickly. */
-    public static final TagKey<Block> MACHETE_MINEABLE = TagKey.of(RegistryKeys.BLOCK, Stillborough.id("machete_mineable"));
+    public static final TagKey<Block> MACHETE_MINEABLE =
+            TagKey.create(Registries.BLOCK, Stillborough.id("machete_mineable"));
 
-    public static final Block ROTTEN_PLANKS = Registry.register(Registries.BLOCK, Stillborough.id("rotten_planks"),
-            new RottenPlanksBlock(AbstractBlock.Settings.create()
-                    .mapColor(MapColor.BROWN)
-                    .instrument(NoteBlockInstrument.BASS)
-                    .strength(0.6F)
-                    .sounds(BlockSoundGroup.WOOD)
-                    .burnable()));
-
-    public static final Item ROTTEN_PLANKS_ITEM = Registry.register(Registries.ITEM, Stillborough.id("rotten_planks"),
-            new BlockItem(ROTTEN_PLANKS, new Item.Settings()));
-
-    public static final Item MACHETE = Registry.register(Registries.ITEM, Stillborough.id("machete"),
-            new MacheteItem(ToolMaterials.IRON, new Item.Settings()
-                    .attributeModifiers(SwordItem.createAttributeModifiers(ToolMaterials.IRON, 3, -2.2F))));
-
-    public static final Item HATCHET = Registry.register(Registries.ITEM, Stillborough.id("hatchet"),
-            new HatchetItem(ToolMaterials.IRON, new Item.Settings()
-                    .attributeModifiers(AxeItem.createAttributeModifiers(ToolMaterials.IRON, 4, -2.7F))));
-
-    public static final Block STRONGBOX = Registry.register(Registries.BLOCK, Stillborough.id("strongbox"),
-            new StrongboxBlock(AbstractBlock.Settings.create()
-                    .mapColor(MapColor.IRON_GRAY)
-                    .instrument(NoteBlockInstrument.IRON_XYLOPHONE)
-                    .strength(4.0F, 1200.0F)
-                    .sounds(BlockSoundGroup.METAL)
-                    .nonOpaque()));
-
-    public static final Item STRONGBOX_ITEM = Registry.register(Registries.ITEM, Stillborough.id("strongbox"),
-            new BlockItem(STRONGBOX, new Item.Settings()));
-
-    public static final Item CROWBAR = Registry.register(Registries.ITEM, Stillborough.id("crowbar"),
-            new CrowbarItem(new Item.Settings().maxDamage(250).attributeModifiers(AttributeModifiersComponent.builder()
-                    .add(EntityAttributes.GENERIC_ATTACK_DAMAGE, new EntityAttributeModifier(
-                            Item.BASE_ATTACK_DAMAGE_MODIFIER_ID, 3.0, EntityAttributeModifier.Operation.ADD_VALUE),
-                            AttributeModifierSlot.MAINHAND)
-                    .add(EntityAttributes.GENERIC_ATTACK_SPEED, new EntityAttributeModifier(
-                            Item.BASE_ATTACK_SPEED_MODIFIER_ID, -2.6, EntityAttributeModifier.Operation.ADD_VALUE),
-                            AttributeModifierSlot.MAINHAND)
-                    .build())));
+    public static Supplier<Block> ROTTEN_PLANKS;
+    public static Supplier<Item> ROTTEN_PLANKS_ITEM;
+    public static Supplier<Item> MACHETE;
+    public static Supplier<Item> HATCHET;
+    public static Supplier<Block> STRONGBOX;
+    public static Supplier<Item> STRONGBOX_ITEM;
+    public static Supplier<Item> CROWBAR;
 
     private StillboroughContent() {
     }
 
     static void register() {
-        // SwordItem writes its own cobweb-only tool rules in its constructor, so the machete's
-        // wider rules replace them once the default components are built.
-        DefaultItemComponentEvents.MODIFY.register(context -> context.modify(MACHETE, builder ->
-                builder.add(DataComponentTypes.TOOL, new ToolComponent(List.of(
-                        ToolComponent.Rule.ofAlwaysDropping(List.of(Blocks.COBWEB), 15.0F),
-                        ToolComponent.Rule.of(MACHETE_MINEABLE, 12.0F),
-                        ToolComponent.Rule.of(BlockTags.SWORD_EFFICIENT, 1.5F)), 1.0F, 1))));
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COMBAT)
-                .register(entries -> entries.addAfter(Items.IRON_SWORD, MACHETE));
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
-                .register(entries -> entries.addAfter(Items.IRON_AXE, HATCHET));
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.BUILDING_BLOCKS)
-                .register(entries -> entries.addAfter(Items.DARK_OAK_PLANKS, ROTTEN_PLANKS_ITEM));
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS)
-                .register(entries -> entries.addAfter(HATCHET, CROWBAR));
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL)
-                .register(entries -> entries.addAfter(Items.CHEST, STRONGBOX_ITEM));
+        Platform platform = Platform.get();
+
+        ROTTEN_PLANKS = platform.registerBlock(Stillborough.id("rotten_planks"),
+                () -> new RottenPlanksBlock(Compat.blockProperties(
+                        withSound(BlockBehaviour.Properties.of()
+                                .mapColor(MapColor.WOOD)
+                                .instrument(NoteBlockInstrument.BASS)
+                                .strength(0.6F)
+                                .ignitedByLava(), true),
+                        Stillborough.id("rotten_planks"))));
+        ROTTEN_PLANKS_ITEM = platform.registerItem(Stillborough.id("rotten_planks"),
+                () -> new BlockItem(ROTTEN_PLANKS.get(),
+                        Compat.itemProperties(new Item.Properties(),
+                                Stillborough.id("rotten_planks"))));
+
+        MACHETE = platform.registerItem(Stillborough.id("machete"),
+                () -> new MacheteItem(Compat.itemProperties(macheteProperties(),
+                        Stillborough.id("machete"))));
+
+        HATCHET = platform.registerItem(Stillborough.id("hatchet"),
+                () -> new HatchetItem(Compat.itemProperties(hatchetProperties(),
+                        Stillborough.id("hatchet"))));
+
+        STRONGBOX = platform.registerBlock(Stillborough.id("strongbox"),
+                () -> new StrongboxBlock(Compat.blockProperties(
+                        withSound(BlockBehaviour.Properties.of()
+                                .mapColor(MapColor.METAL)
+                                .instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                                .strength(4.0F, 1200.0F)
+                                .noOcclusion(), false),
+                        Stillborough.id("strongbox"))));
+        STRONGBOX_ITEM = platform.registerItem(Stillborough.id("strongbox"),
+                () -> new BlockItem(STRONGBOX.get(),
+                        Compat.itemProperties(new Item.Properties(),
+                                Stillborough.id("strongbox"))));
+
+        CROWBAR = platform.registerItem(Stillborough.id("crowbar"),
+                () -> new CrowbarItem(Compat.itemProperties(crowbarProperties(),
+                        Stillborough.id("crowbar"))));
     }
+
+    static void addToCreativeTab() {
+        Platform platform = Platform.get();
+        platform.modifyCreativeTab(tab("combat"),
+                output -> output.addAfter(Items.IRON_SWORD, MACHETE.get()));
+        platform.modifyCreativeTab(tab("tools_and_utilities"), output -> {
+            output.addAfter(Items.IRON_AXE, HATCHET.get());
+            output.addAfter(HATCHET.get(), CROWBAR.get());
+        });
+        platform.modifyCreativeTab(tab("building_blocks"),
+                output -> output.addAfter(Items.DARK_OAK_PLANKS, ROTTEN_PLANKS_ITEM.get()));
+        platform.modifyCreativeTab(tab("functional_blocks"),
+                output -> output.addAfter(Items.CHEST, STRONGBOX_ITEM.get()));
+    }
+
+    private static ResourceKey<CreativeModeTab> tab(String path) {
+        return ResourceKey.create(Registries.CREATIVE_MODE_TAB, Compat.id("minecraft", path));
+    }
+
+    private static BlockBehaviour.Properties withSound(BlockBehaviour.Properties properties,
+            boolean wood) {
+//? if >=26.4.1 {
+        /*return properties.sound(wood
+                ? net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD
+                : net.minecraft.world.level.block.sounds.BlockSoundSets.METAL);
+        *///?} else {
+        return properties.sound(wood
+                ? net.minecraft.world.level.block.SoundType.WOOD
+                : net.minecraft.world.level.block.SoundType.METAL);
+//?}
+    }
+
+    private static Item.Properties macheteProperties() {
+//? if >=1.21.11 {
+        /*return new Item.Properties()
+                .sword(ToolMaterial.IRON, 3.0F, -2.2F);
+        *///?} else if >=1.21 {
+        return new Item.Properties()
+                .durability(Tiers.IRON.getUses())
+                .attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.2F));
+//?} else {
+        /*return new Item.Properties();
+        *///?}
+    }
+
+    private static Item.Properties hatchetProperties() {
+//? if >=1.21.11 {
+        /*return new Item.Properties().axe(ToolMaterial.IRON, 4.0F, -2.7F);
+        *///?} else if >=1.21 {
+        return new Item.Properties()
+                .durability(Tiers.IRON.getUses())
+                .attributes(DiggerItem.createAttributes(Tiers.IRON, 4.0F, -2.7F));
+//?} else {
+        /*return new Item.Properties();
+        *///?}
+    }
+
+    private static Item.Properties crowbarProperties() {
+        Item.Properties properties = new Item.Properties().durability(250);
+//? if >=1.21.11 {
+        /*return properties.repairable(Items.IRON_INGOT).attributes(crowbarAttributes());
+        *///?} else if >=1.21 {
+        return properties.attributes(crowbarAttributes());
+//?} else {
+        /*return properties;
+        *///?}
+    }
+
+//? if >=1.21 {
+    private static ItemAttributeModifiers crowbarAttributes() {
+        return ItemAttributeModifiers.builder()
+                .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(
+                        net.minecraft.world.item.Item.BASE_ATTACK_DAMAGE_ID, 3.0,
+                        AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .add(Attributes.ATTACK_SPEED, new AttributeModifier(
+                        net.minecraft.world.item.Item.BASE_ATTACK_SPEED_ID, -2.6,
+                        AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                .build();
+    }
+//?}
 }

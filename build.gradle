@@ -1,79 +1,61 @@
 plugins {
-    id 'checkstyle'
-    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+    id 'dev.architectury.loom' apply false
+    id 'dev.architectury.loom-no-remap' apply false
+    id 'architectury-plugin' apply false
+}
+
+def minecraftVersion = stonecutter.current.version
+apply plugin: minecraftVersion == '26.4.1' ? 'dev.architectury.loom-no-remap' : 'dev.architectury.loom'
+apply plugin: 'architectury-plugin'
+def versionProps = new Properties()
+rootProject.file("versions/${minecraftVersion}/gradle.properties").withInputStream { versionProps.load(it) }
+
+group = 'net.stillborough.common'
+version = "${rootProject.mod_version}+${minecraftVersion}"
+base {
+    archivesName = "stillborough-common-${minecraftVersion}"
+}
+
+architectury {
+    common(versionProps.getProperty('platforms').split(',') as List)
+}
+
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output + configurations.compileClasspath
+        runtimeClasspath += output + compileClasspath + configurations.runtimeClasspath
+    }
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings "net.fabricmc:yarn:${minecraft_version}+build.3:v2"
-    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    minecraft "com.mojang:minecraft:${versionProps.minecraft_version}"
+    if (versionProps.getProperty('mappings', 'mojmap') != 'none') {
+        mappings loom.officialMojangMappings()
+    }
+    if (minecraftVersion == '26.4.1') {
+        implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    } else {
+        modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    }
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.1.3'
+}
 
-    testImplementation platform('org.junit:junit-bom:5.11.4')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+if (versionProps.getProperty('legacy_data') == 'true') {
+    apply from: rootProject.file('gradle/legacy_data.gradle')
+}
+
+if (minecraftVersion == '1.21.11' || minecraftVersion == '26.4.1') {
+    apply from: rootProject.file('gradle/modern_data.gradle')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = Integer.parseInt(versionProps.java_version)
+    options.compilerArgs += ['-Xlint:all,-classfile,-processing', '-Werror', '-Xmaxerrs', '300']
 }
 
 test {
     useJUnitPlatform()
 }
 
-sourceSets {
-    // Dev-only client mod that drives scripts/capture.sh; it never ships in the jar.
-    capture {
-        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
-        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
-    }
-}
-
-loom {
-    mods {
-        stillborough { sourceSet sourceSets.main }
-        stillborough_capture { sourceSet sourceSets.capture }
-    }
-    runs {
-        // Every game the build starts is silent, wherever it runs. Set here because the Gradle daemon can drop the caller's environment.
-        configureEach {
-            environmentVariable 'SDL_AUDIODRIVER', 'dummy'
-            environmentVariable 'ALSOFT_DRIVERS', 'null'
-        }
-        capture {
-            client()
-            name 'Capture'
-            source sourceSets.capture
-            runDir 'run/capture'
-            programArgs '--width', '1920', '--height', '1080', '--username', 'Salvager'
-        }
-    }
-}
-
-fabricApi.configureTests {
-    createSourceSet = true
-    modId = 'stillborough_test'
-    enableClientGameTests = false
-}
-
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.release = 21
-    options.compilerArgs += ['-Xlint:all', '-Werror']
-}
-
-processResources {
-    inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') {
-        expand version: project.version
-    }
-}
-
-jar {
-    from('LICENSE') { rename { 'LICENSE_stillborough' } }
-}
-
-checkstyle {
-    toolVersion = '10.26.1'
-    maxWarnings = 0
-}
+apply from: rootProject.file('gradle/modern.gradle')
