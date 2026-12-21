@@ -14,6 +14,9 @@ Desert towns and abandoned farms to search, with rotten floors, a Strongbox, a M
 logoFile = "assets/stillborough/icon.png"
 logoBlur = false
 
+[[mixins]]
+config = "stillborough.mixins.json"
+
 [[dependencies.stillborough]]
 modId = "neoforge"
 type = "required"

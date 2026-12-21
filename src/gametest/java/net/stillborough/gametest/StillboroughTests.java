@@ -289,6 +289,27 @@ public final class StillboroughTests {
         });
   }
 
+  public void hatchetFellsATreeInCreative(GameTestHelper test) {
+    plantTree(test, true);
+    ServerPlayer player = TestCompat.serverPlayer(test);
+    TestCompat.setGameMode(player, GameType.CREATIVE);
+    TestCompat.setItemInHand(
+        player, InteractionHand.MAIN_HAND, new ItemStack(StillboroughContent.HATCHET.get()));
+    BlockPos origin = new BlockPos(2, 1, 2);
+    player.gameMode.destroyBlock(test.absolutePos(origin));
+    test.runAfterDelay(
+        2,
+        () -> {
+          for (int y = 1; y <= 5; y++) {
+            TestCompat.expectBlock(test, Blocks.AIR, 2, y, 2);
+          }
+          test.assertTrue(
+              TestCompat.countItemEntities(test, Items.OAK_LOG, origin, 2.0) >= 4,
+              "the creative felled tree did not drop its logs");
+          test.succeed();
+        });
+  }
+
   public void sneakingCutsOneLog(GameTestHelper test) {
     plantTree(test, true);
     ServerPlayer player = TestCompat.serverPlayer(test);
@@ -407,6 +428,32 @@ public final class StillboroughTests {
           test.assertTrue(
               player.getMainHandItem().getDamageValue() == 0,
               "a refused break must not use the hatchet");
+          test.succeed();
+        });
+  }
+
+  public void cancelledHatchetBreakWithReplacementDoesNotFell(GameTestHelper test) {
+    plantTree(test, true);
+    ServerPlayer player = TestCompat.serverPlayer(test);
+    TestCompat.setGameMode(player, GameType.SURVIVAL);
+    TestCompat.setItemInHand(
+        player, InteractionHand.MAIN_HAND, new ItemStack(StillboroughContent.HATCHET.get()));
+    player.addTag("stillborough_cancel_break");
+    BlockPos origin = new BlockPos(2, 1, 2);
+    player.gameMode.destroyBlock(test.absolutePos(origin));
+    test.runAfterDelay(
+        2,
+        () -> {
+          TestCompat.expectBlock(test, Blocks.STRIPPED_OAK_LOG, 2, 1, 2);
+          for (int y = 2; y <= 5; y++) {
+            TestCompat.expectBlock(test, Blocks.OAK_LOG, 2, y, 2);
+          }
+          test.assertTrue(
+              TestCompat.countItemEntities(test, Items.OAK_LOG, origin, 2.0) == 0,
+              "a cancelled break must not drop logs");
+          test.assertTrue(
+              player.getMainHandItem().getDamageValue() == 0,
+              "a cancelled break must not use the hatchet");
           test.succeed();
         });
   }

@@ -26,9 +26,9 @@ public final class Stillborough {
     ConfiguredSpreadPlacement.register();
     DryJigsawStructure.register();
     StillboroughContent.register();
-    platform.onBlockBroken((level, player, pos, state) -> {
+    platform.onBlockBroken((level, player, pos, state, tool, sneaking) -> {
       if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
-        TreeFeller.afterBreak(serverLevel, serverPlayer, pos, state);
+        TreeFeller.afterBreak(serverLevel, serverPlayer, pos, state, tool, sneaking);
       }
     });
     platform.runAfterContentRegistered(StillboroughContent::addToCreativeTab);

@@ -10,16 +10,12 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.TickTask;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -96,30 +92,6 @@ public final class ForgePlatform implements Platform {
   public void modifyCreativeTab(
       ResourceKey<CreativeModeTab> tab, Consumer<CreativeTabOutput> modifier) {
     tabEntries.computeIfAbsent(tab, key -> new ArrayList<>()).add(modifier);
-  }
-
-  @Override
-  public void onBlockBroken(BlockBreakListener listener) {
-    MinecraftForge.EVENT_BUS.addListener(
-        (net.minecraftforge.event.level.BlockEvent.BreakEvent event) -> {
-          if (event.isCanceled()
-              || !(event.getLevel() instanceof ServerLevel level)
-              || !(event.getPlayer() instanceof ServerPlayer player)) {
-            return;
-          }
-          var pos = event.getPos();
-          var state = event.getState();
-          var server = level.getServer();
-          server.tell(
-              new TickTask(
-                  server.getTickCount() + 1,
-                  () -> {
-                    if (level.getBlockState(pos).is(state.getBlock())) {
-                      return;
-                    }
-                    listener.afterBlockBreak(level, player, pos, state);
-                  }));
-        });
   }
 
   @Override

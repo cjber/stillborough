@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,8 +33,22 @@ public interface Platform {
         State.instance = platform;
     }
 
+    static void fireBlockBroken(
+            Level level,
+            Player player,
+            BlockPos pos,
+            BlockState state,
+            ItemStack tool,
+            boolean sneaking) {
+        BlockBreakListener listener = State.breakListener;
+        if (listener != null) {
+            listener.afterBlockBreak(level, player, pos, state, tool, sneaking);
+        }
+    }
+
     final class State {
         private static Platform instance;
+        private static BlockBreakListener breakListener;
 
         private State() {
         }
@@ -55,7 +70,9 @@ public interface Platform {
 
     void modifyCreativeTab(ResourceKey<CreativeModeTab> tab, Consumer<CreativeTabOutput> modifier);
 
-    void onBlockBroken(BlockBreakListener listener);
+    default void onBlockBroken(BlockBreakListener listener) {
+        State.breakListener = listener;
+    }
 
     void runAfterContentRegistered(Runnable action);
 
@@ -69,6 +86,12 @@ public interface Platform {
 
     @FunctionalInterface
     interface BlockBreakListener {
-        void afterBlockBreak(Level level, Player player, BlockPos pos, BlockState state);
+        void afterBlockBreak(
+                Level level,
+                Player player,
+                BlockPos pos,
+                BlockState state,
+                ItemStack tool,
+                boolean sneaking);
     }
 }

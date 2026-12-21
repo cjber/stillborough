@@ -86,6 +86,13 @@ public final class NeoForgeGameTests {
     //? if <1.21.11 {
     @GameTest(template = "empty", timeoutTicks = 200)
     //?}
+    public void hatchetFellsATreeInCreative(GameTestHelper helper) {
+        test.hatchetFellsATreeInCreative(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
     public void sneakingCutsOneLog(GameTestHelper helper) {
         test.sneakingCutsOneLog(helper);
     }
@@ -116,6 +123,13 @@ public final class NeoForgeGameTests {
     //?}
     public void cancelledHatchetBreakDoesNotFell(GameTestHelper helper) {
         test.cancelledHatchetBreakDoesNotFell(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
+    public void cancelledHatchetBreakWithReplacementDoesNotFell(GameTestHelper helper) {
+        test.cancelledHatchetBreakWithReplacementDoesNotFell(helper);
     }
 
     //? if <1.21.11 {

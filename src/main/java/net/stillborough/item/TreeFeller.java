@@ -27,9 +27,13 @@ public final class TreeFeller {
 
   /** Runs after a player breaks a block; sneaking cuts a single log as usual. */
   public static void afterBreak(
-      ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state) {
-    ItemStack tool = player.getMainHandItem();
-    if (!tool.is(StillboroughContent.HATCHET.get()) || player.isShiftKeyDown()) {
+      ServerLevel world,
+      ServerPlayer player,
+      BlockPos pos,
+      BlockState state,
+      ItemStack tool,
+      boolean sneaking) {
+    if (!tool.is(StillboroughContent.HATCHET.get()) || sneaking) {
       return;
     }
     if (fell(world, pos, state, player, tool) > 0) {

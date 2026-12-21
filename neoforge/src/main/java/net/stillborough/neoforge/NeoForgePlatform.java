@@ -10,7 +10,6 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,9 +24,7 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.stillborough.Stillborough;
 import net.stillborough.platform.Platform;
@@ -110,16 +107,6 @@ public final class NeoForgePlatform implements Platform {
     public void modifyCreativeTab(ResourceKey<CreativeModeTab> tab,
             Consumer<CreativeTabOutput> modifier) {
         tabEntries.computeIfAbsent(tab, key -> new ArrayList<>()).add(modifier);
-    }
-
-    @Override
-    public void onBlockBroken(BlockBreakListener listener) {
-        NeoForge.EVENT_BUS.addListener(BlockDropsEvent.class, event -> {
-            if (event.isCanceled() || !(event.getBreaker() instanceof ServerPlayer player)) {
-                return;
-            }
-            listener.afterBlockBreak(event.getLevel(), player, event.getPos(), event.getState());
-        });
     }
 
     @Override

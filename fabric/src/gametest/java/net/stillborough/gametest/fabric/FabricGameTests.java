@@ -1,17 +1,32 @@
 package net.stillborough.gametest.fabric;
 
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Blocks;
 //? if <1.21.11 {
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.gametest.framework.GameTest;
 //?}
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.stillborough.gametest.StillboroughTests;
+import net.stillborough.gametest.TestCompat;
 
 //? if <1.21.11 {
 public final class FabricGameTests implements FabricGameTest {
 //?} else {
 /*public final class FabricGameTests {
 *///?}
+    static {
+        PlayerBlockBreakEvents.BEFORE.register(
+                (world, player, pos, state, blockEntity) -> {
+                    if (TestCompat.hasTag(player, "stillborough_cancel_break")
+                            && state.is(Blocks.OAK_LOG)) {
+                        world.setBlock(pos, Blocks.STRIPPED_OAK_LOG.defaultBlockState(), 3);
+                        return false;
+                    }
+                    return true;
+                });
+    }
+
     private final StillboroughTests test = new StillboroughTests();
 
     //? if <1.21.11 {
@@ -109,6 +124,15 @@ public final class FabricGameTests implements FabricGameTest {
     //?} else {
     /*@net.fabricmc.fabric.api.gametest.v1.GameTest(maxTicks = 200, environment = "stillborough_test:default")
     *///?}
+    public void hatchetFellsATreeInCreative(GameTestHelper helper) {
+        test.hatchetFellsATreeInCreative(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 200)
+    //?} else {
+    /*@net.fabricmc.fabric.api.gametest.v1.GameTest(maxTicks = 200, environment = "stillborough_test:default")
+    *///?}
     public void sneakingCutsOneLog(GameTestHelper helper) {
         test.sneakingCutsOneLog(helper);
     }
@@ -147,6 +171,15 @@ public final class FabricGameTests implements FabricGameTest {
     *///?}
     public void cancelledHatchetBreakDoesNotFell(GameTestHelper helper) {
         test.cancelledHatchetBreakDoesNotFell(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 200)
+    //?} else {
+    /*@net.fabricmc.fabric.api.gametest.v1.GameTest(maxTicks = 200, environment = "stillborough_test:default")
+    *///?}
+    public void cancelledHatchetBreakWithReplacementDoesNotFell(GameTestHelper helper) {
+        test.cancelledHatchetBreakWithReplacementDoesNotFell(helper);
     }
 
     //? if <1.21.11 {

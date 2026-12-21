@@ -94,6 +94,14 @@ public final class TestCompat {
         player.setShiftKeyDown(sneaking);
     }
 
+    public static boolean hasTag(Player player, String tag) {
+//? if >=26.4.1 {
+        /*return player.entityTags().contains(tag);
+        *///?} else {
+        return player.getTags().contains(tag);
+        //?}
+    }
+
     public static Block shortGrass() {
 //? if >=1.21 {
         return Blocks.SHORT_GRASS;

@@ -85,6 +85,8 @@ loom {
     }
 }
 
+loom.getForge().mixinConfigs('stillborough.mixins.json')
+
 tasks.withType(JavaExec).configureEach {
     if (name == 'runGameTest') {
         doFirst {
