@@ -2,6 +2,11 @@ name: Visual capture
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Comma-separated shot names to retake (empty for full gallery)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -20,6 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -29,9 +35,10 @@ jobs:
             *.gradle
             gradle.properties
             gradle/wrapper/gradle-wrapper.properties
-      - uses: cjber/forever-core/.github/actions/mod-visual-proof@0a5560df4f0a27473a20e74bc038625c9ddd40d3 # main
+      - uses: cjber/forever-core/.github/actions/mod-visual-proof@793099478a2f22daf820181283fddc19657c06c5 # main
         with:
           mode: capture
+          only: ${{ inputs.only }}
         env:
           ALSOFT_DRIVERS: "null"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

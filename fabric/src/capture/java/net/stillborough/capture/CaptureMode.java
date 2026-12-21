@@ -95,7 +95,7 @@ public final class CaptureMode implements ClientModInitializer {
   private static final Site FARM_DESERT = new Site("farm_desert", -366, 3780);
   private static final Site FARM_PLAINS = new Site("farm_plains", 2516, 1585);
 
-  private static final List<Shot> SHOTS =
+  private static final List<Shot> ALL_SHOTS =
       List.of(
           near(
                   "street-dusk",
@@ -148,6 +148,21 @@ public final class CaptureMode implements ClientModInitializer {
               "shop",
               new Vec3(5.5, 2.1, 6.4),
               new Vec3(5.5, 1.2, 8.5)));
+
+  private static final List<Shot> SHOTS = selectShots(ALL_SHOTS, captureOnly());
+
+  private static String captureOnly() {
+    String only = System.getenv("CAPTURE_ONLY");
+    if (only != null && !only.isEmpty()) {
+      return only;
+    }
+    return System.getProperty("stillborough.capture.only", "");
+  }
+
+  private static List<Shot> selectShots(List<Shot> shots, String only) {
+    List<String> selected = CaptureShots.select(only, shots.stream().map(Shot::name).toList());
+    return shots.stream().filter(shot -> selected.contains(shot.name())).toList();
+  }
 
   private static volatile @Nullable Scene scene;
 
@@ -348,8 +363,8 @@ public final class CaptureMode implements ClientModInitializer {
   private static boolean surroundingsLoaded(Minecraft client) {
     ChunkPos centre = client.player.chunkPosition();
     return ChunkPos.rangeClosed(centre, LOADED_CHUNKS)
-        .allMatch(
-            pos -> client.level.getChunkSource().getChunk(pos.x, pos.z, ChunkStatus.FULL, false) != null);
+        .allMatch(pos ->
+            client.level.getChunkSource().getChunk(pos.x, pos.z, ChunkStatus.FULL, false) != null);
   }
 
   private static boolean happened(Minecraft client, Action action, Scene scene) {
