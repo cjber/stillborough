@@ -1,7 +1,7 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "05e322057e5b69d34ba5a5150781c45feaefffcd4e81fca33440f962baa21341",
+  "input_digest": "b191cc1a45643915a335a41dc29e4352d097e120b78202e989b15052429f6c71",
   "digest_scheme": 3,
   "source_commit": "721a7d60350a4da17728a9372f0bdd5f126a9e60",
   "capture": {
@@ -11,7 +11,7 @@
   },
   "review": {
     "reviewer": "model:deepseek-v4.1-flash",
-    "reviewed_at": "2026-12-21T10:45:54Z",
+    "reviewed_at": "2026-12-21T10:51:47Z",
     "coverage": {
       "verdict": "pass",
       "note": "Covers every mod mechanic with distinct shots: town generation across six biomes with full terrain, street-level squares, dusk undead, the town hall chest and Rotten Planks floor, locked and pried Strongboxes, Machete and Hatchet in use, desert and plains farms, the Empty Streets advancement and the mod icon. No two captures are near-duplicates."
@@ -64,7 +64,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Plains farm from the air: timber barn, damaged white farmhouse, irrigated crop beds, a scarecrow, oak trees and stray cows, with forest behind."
+      "note": "Plains farm from the air: timber barn, damaged white farmhouse, irrigated crop beds, a scarecrow, oak trees and stray animals, with forest behind."
     },
     {
       "path": "docs/screenshots/hatchet.png",
@@ -176,7 +176,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "A pried-open Strongbox to the right of the town hall bell beside a locked one on the left, with a golden apple and iron ingot floating as loot in warm lantern light."
+      "note": "A pried-open Strongbox to the right of the town hall bell beside a locked one on the left, with gold and iron ingots floating as loot in warm lantern light."
     },
     {
       "path": "docs/screenshots/town-desert.png",
