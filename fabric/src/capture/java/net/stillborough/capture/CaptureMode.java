@@ -540,7 +540,7 @@ public final class CaptureMode implements ClientModInitializer {
             site.toString());
     ChunkPos chunk = new ChunkPos(nearest.getFirst());
     return world
-        .getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS, false)
+        .getChunk(chunk.x, chunk.z, ChunkStatus.STRUCTURE_STARTS, true)
         .getStartForStructure(structure.value());
   }
 
