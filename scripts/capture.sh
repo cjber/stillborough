@@ -8,10 +8,22 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 run=run/capture
-only="${CAPTURE_ONLY:-}"
+requested=()
+if [ -n "${CAPTURE_ONLY:-}" ]; then
+    while IFS= read -r token; do
+        token="${token#"${token%%[![:space:]]*}"}"
+        token="${token%"${token##*[![:space:]]}"}"
+        [ -n "$token" ] && requested+=("$token")
+    done < <(printf '%s\n' "$CAPTURE_ONLY" | tr ',' '\n')
+fi
+only=""
+if [ ${#requested[@]} -gt 0 ]; then
+    only="$(IFS=','; printf '%s' "${requested[*]}")"
+fi
+
 mkdir -p "$run"
 rm -rf "$run/saves/capture" "$run/screenshots"
-cat > "$run/options.txt" <<'EOF'
+cat > "$run/options.txt" <<'EOF_OPTS'
 version:3955
 onboardAccessibility:false
 skipMultiplayerWarning:true
@@ -28,9 +40,9 @@ guiScale:4
 entityShadows:true
 soundCategory_master:0.0
 narrator:0
-EOF
+EOF_OPTS
 
-env_args=(-u WAYLAND_DISPLAY -u XDG_SESSION_TYPE SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null)
+env_args=(-u WAYLAND_DISPLAY -u XDG_SESSION_TYPE -u CAPTURE_ONLY SDL_AUDIODRIVER=dummy ALSOFT_DRIVERS=null)
 if [ -n "$only" ]; then
     env_args+=("CAPTURE_ONLY=$only")
 fi
@@ -39,12 +51,9 @@ nice xvfb-run -n "$((400 + RANDOM % 400))" -a -s "-screen 0 1920x1080x24 -nolist
     ./gradlew --no-daemon --console=plain :fabric:1.21.1:runCapture
 
 mkdir -p docs/screenshots
-if [ -n "$only" ]; then
-    IFS=',' read -ra requested <<< "$only"
+if [ ${#requested[@]} -gt 0 ]; then
     shots=()
     for name in "${requested[@]}"; do
-        name="${name//[[:space:]]/}"
-        [ -n "$name" ] || continue
         shot="$run/screenshots/$name.png"
         if [ ! -f "$shot" ]; then
             echo "capture did not produce $name.png; see $run/logs/latest.log" >&2
@@ -52,10 +61,6 @@ if [ -n "$only" ]; then
         fi
         shots+=("$shot")
     done
-    if [ ${#shots[@]} -eq 0 ]; then
-        echo "CAPTURE_ONLY names no shots" >&2
-        exit 1
-    fi
 else
     shopt -s nullglob
     shots=("$run"/screenshots/*.png)
