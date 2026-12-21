@@ -43,7 +43,7 @@ Some floors are Rotten Planks. They creak and give way a moment after a player o
 
 Abandoned farms sit away from the towns in three layouts, the homestead, the farmstead and the croft, with overgrown fields, orchards, scarecrows, barns and the odd animal that stayed. A tool cache holds the Hatchet, the cellar holds seeds and the farmhouse may have a map to the nearest town.
 
-![A plains farm with a timber barn, a damaged farmhouse, crop beds, a scarecrow and stray cows](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-plains.png)
+![A plains farm with a timber barn, a damaged farmhouse, crop beds, a scarecrow and stray animals](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-plains.png)
 
 ## Tools
 
