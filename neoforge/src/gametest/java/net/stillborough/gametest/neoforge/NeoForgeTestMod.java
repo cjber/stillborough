@@ -49,6 +49,7 @@ public final class NeoForgeTestMod {
         register(event, environment, "hatchet_fells_no_more_than_the_configured_logs", 200, test::hatchetFellsNoMoreThanTheConfiguredLogs);
         register(event, environment, "hatchet_spares_buildings", 200, test::hatchetSparesBuildings);
         register(event, environment, "hatchet_stops_before_breaking", 200, test::hatchetStopsBeforeBreaking);
+        register(event, environment, "cancelled_hatchet_break_does_not_fell", 200, test::cancelledHatchetBreakDoesNotFell);
         register(event, environment, "rotten_planks_give_way_under_a_zombie", 200, test::rottenPlanksGiveWayUnderAZombie);
         register(event, environment, "rotten_planks_hold_a_sneaking_player", 200, test::rottenPlanksHoldASneakingPlayer);
         register(event, environment, "crowbar_pries_a_strongbox_open", 200, test::crowbarPriesAStrongboxOpen);

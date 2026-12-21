@@ -272,30 +272,40 @@ public final class StillboroughTests {
   public void hatchetFellsATree(GameTestHelper test) {
     plantTree(test, true);
     ServerPlayer player = TestCompat.serverPlayer(test);
-    TestCompat.setGameMode(player, GameType.CREATIVE);
+    TestCompat.setGameMode(player, GameType.SURVIVAL);
     TestCompat.setItemInHand(
         player, InteractionHand.MAIN_HAND, new ItemStack(StillboroughContent.HATCHET.get()));
     player.gameMode.destroyBlock(test.absolutePos(new BlockPos(2, 1, 2)));
-    for (int y = 1; y <= 5; y++) {
-      TestCompat.expectBlock(test, Blocks.AIR, 2, y, 2);
-    }
-    test.assertTrue(
-        TestCompat.countItemEntities(test, Items.OAK_LOG, new BlockPos(2, 1, 2), 1.5) >= 4,
-        "the felled tree did not drop its logs");
-    test.succeed();
+    test.runAfterDelay(
+        2,
+        () -> {
+          for (int y = 1; y <= 5; y++) {
+            TestCompat.expectBlock(test, Blocks.AIR, 2, y, 2);
+          }
+          test.assertTrue(
+              TestCompat.countItemEntities(test, Items.OAK_LOG, new BlockPos(2, 1, 2), 1.5) >= 4,
+              "the felled tree did not drop its logs");
+          test.succeed();
+        });
   }
 
   public void sneakingCutsOneLog(GameTestHelper test) {
     plantTree(test, true);
     ServerPlayer player = TestCompat.serverPlayer(test);
-    TestCompat.setGameMode(player, GameType.CREATIVE);
+    TestCompat.setGameMode(player, GameType.SURVIVAL);
     TestCompat.setSneaking(player, true);
     TestCompat.setItemInHand(
         player, InteractionHand.MAIN_HAND, new ItemStack(StillboroughContent.HATCHET.get()));
     player.gameMode.destroyBlock(test.absolutePos(new BlockPos(2, 1, 2)));
-    TestCompat.expectBlock(test, Blocks.AIR, 2, 1, 2);
-    TestCompat.expectBlock(test, Blocks.OAK_LOG, 2, 2, 2);
-    test.succeed();
+    test.runAfterDelay(
+        2,
+        () -> {
+          TestCompat.expectBlock(test, Blocks.AIR, 2, 1, 2);
+          for (int y = 2; y <= 5; y++) {
+            TestCompat.expectBlock(test, Blocks.OAK_LOG, 2, y, 2);
+          }
+          test.succeed();
+        });
   }
 
   public void hatchetFellsNoMoreThanTheConfiguredLogs(GameTestHelper test) {
@@ -347,16 +357,58 @@ public final class StillboroughTests {
 
   public void hatchetStopsBeforeBreaking(GameTestHelper test) {
     plantTree(test, true);
+    ServerPlayer player = TestCompat.serverPlayer(test);
+    TestCompat.setGameMode(player, GameType.SURVIVAL);
     ItemStack hatchet = new ItemStack(StillboroughContent.HATCHET.get());
-    hatchet.setDamageValue(hatchet.getMaxDamage() - 3);
-    BlockPos base = new BlockPos(2, 1, 2);
-    BlockState log = test.getBlockState(base);
-    test.setBlock(base, Blocks.AIR);
-    int felled = TreeFeller.fell(test.getLevel(), test.absolutePos(base), log, null, hatchet);
+    hatchet.setDamageValue(hatchet.getMaxDamage() - 2);
+    TestCompat.setItemInHand(player, InteractionHand.MAIN_HAND, hatchet);
+    BlockPos origin = new BlockPos(2, 1, 2);
+    player.gameMode.destroyBlock(test.absolutePos(origin));
+    test.runAfterDelay(
+        2,
+        () -> {
+          TestCompat.expectBlock(test, Blocks.AIR, 2, 1, 2);
+          for (int y = 2; y <= 5; y++) {
+            TestCompat.expectBlock(test, Blocks.OAK_LOG, 2, y, 2);
+          }
+          ItemStack held = player.getMainHandItem();
+          test.assertTrue(
+              !held.isEmpty() && held.getDamageValue() == held.getMaxDamage() - 1,
+              "hatchet broke or took the wrong damage: "
+                  + held.getDamageValue()
+                  + " of "
+                  + held.getMaxDamage());
+          test.assertTrue(
+              TestCompat.countItemEntities(test, Items.OAK_LOG, origin, 2.0) == 1,
+              "only the origin log should drop when the last use is spent");
+          test.succeed();
+        });
+  }
+
+  public void cancelledHatchetBreakDoesNotFell(GameTestHelper test) {
+    plantTree(test, true);
+    ServerPlayer player = TestCompat.serverPlayer(test);
+    TestCompat.setGameMode(player, GameType.ADVENTURE);
+    TestCompat.setItemInHand(
+        player, InteractionHand.MAIN_HAND, new ItemStack(StillboroughContent.HATCHET.get()));
+    BlockPos origin = new BlockPos(2, 1, 2);
     test.assertTrue(
-        felled == 2 && !hatchet.isEmpty() && hatchet.getDamageValue() == hatchet.getMaxDamage() - 1,
-        "felled " + felled + " logs, damage " + hatchet.getDamageValue());
-    test.succeed();
+        !player.gameMode.destroyBlock(test.absolutePos(origin)),
+        "an adventure-mode break must be refused");
+    test.runAfterDelay(
+        2,
+        () -> {
+          for (int y = 1; y <= 5; y++) {
+            TestCompat.expectBlock(test, Blocks.OAK_LOG, 2, y, 2);
+          }
+          test.assertTrue(
+              TestCompat.countItemEntities(test, Items.OAK_LOG, origin, 2.0) == 0,
+              "a refused break must not drop logs");
+          test.assertTrue(
+              player.getMainHandItem().getDamageValue() == 0,
+              "a refused break must not use the hatchet");
+          test.succeed();
+        });
   }
 
   public void rottenPlanksGiveWayUnderAZombie(GameTestHelper test) {

@@ -134,7 +134,7 @@ Choose the jar for your Minecraft version and loader. Install it on the server a
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). `./gradlew :fabric:1.21.1:test :fabric:1.21.1:build :fabric:1.21.1:runGameTest` runs one cell's unit tests, build and gametests, and `scripts/capture.sh` remakes the screenshots on a virtual display.
+See [CONTRIBUTING.md](CONTRIBUTING.md). `./gradlew :1.21.1:test :fabric:1.21.1:build :fabric:1.21.1:runGameTest` runs one cell's unit tests, build and gametests, and `scripts/capture.sh` remakes the screenshots on a virtual display.
 
 ## Support
 

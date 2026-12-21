@@ -80,6 +80,11 @@ public final class ForgeGameTests {
   }
 
   @GameTest(template = "empty", timeoutTicks = 200)
+  public void cancelledHatchetBreakDoesNotFell(GameTestHelper helper) {
+    test.cancelledHatchetBreakDoesNotFell(helper);
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 200)
   public void rottenPlanksGiveWayUnderAZombie(GameTestHelper helper) {
     test.rottenPlanksGiveWayUnderAZombie(helper);
   }

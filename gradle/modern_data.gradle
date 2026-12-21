@@ -154,6 +154,7 @@ def convertState = { state ->
 }
 
 def patterns = ['data/**']
+def clientItems = ['crowbar', 'hatchet', 'machete', 'rotten_planks', 'strongbox']
 
 def convertData = { String sourceSetName, String processTaskName ->
     def sourceSet = sourceSets.findByName(sourceSetName)
@@ -200,6 +201,15 @@ def convertData = { String sourceSetName, String processTaskName ->
                     }
                 }
                 f.text = JsonOutput.prettyPrint(JsonOutput.toJson(json)) + '\n'
+            }
+            if (sourceSetName == 'main') {
+                clientItems.each { id ->
+                    def itemFile = new File(destinationDir, "assets/stillborough/items/${id}.json")
+                    itemFile.parentFile.mkdirs()
+                    itemFile.text = JsonOutput.prettyPrint(JsonOutput.toJson([
+                        model: [type: 'minecraft:model', model: "stillborough:item/${id}".toString()]
+                    ])) + '\n'
+                }
             }
         }
     }

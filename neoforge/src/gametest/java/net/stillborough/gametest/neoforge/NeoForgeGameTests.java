@@ -114,6 +114,13 @@ public final class NeoForgeGameTests {
     //? if <1.21.11 {
     @GameTest(template = "empty", timeoutTicks = 200)
     //?}
+    public void cancelledHatchetBreakDoesNotFell(GameTestHelper helper) {
+        test.cancelledHatchetBreakDoesNotFell(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
     public void rottenPlanksGiveWayUnderAZombie(GameTestHelper helper) {
         test.rottenPlanksGiveWayUnderAZombie(helper);
     }

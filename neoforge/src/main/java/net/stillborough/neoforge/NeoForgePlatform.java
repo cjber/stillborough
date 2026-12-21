@@ -10,11 +10,10 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 //? if >=26.4.1 {
@@ -28,11 +27,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-//? if >=26.4.1 {
-/*import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
-*///?} else {
-import net.neoforged.neoforge.event.level.BlockEvent;
-//?}
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.stillborough.Stillborough;
 import net.stillborough.platform.Platform;
@@ -119,27 +114,12 @@ public final class NeoForgePlatform implements Platform {
 
     @Override
     public void onBlockBroken(BlockBreakListener listener) {
-//? if >=26.4.1 {
-        /*NeoForge.EVENT_BUS.addListener(BreakBlockEvent.class, event -> {
-            if (event.isCanceled()) {
+        NeoForge.EVENT_BUS.addListener(BlockDropsEvent.class, event -> {
+            if (event.isCanceled() || !(event.getBreaker() instanceof ServerPlayer player)) {
                 return;
             }
-            if (event.getLevel() instanceof Level level) {
-                listener.afterBlockBreak(level, event.getPlayer(), event.getPos(),
-                        event.getState());
-            }
+            listener.afterBlockBreak(event.getLevel(), player, event.getPos(), event.getState());
         });
-        *///?} else {
-        NeoForge.EVENT_BUS.addListener(BlockEvent.BreakEvent.class, event -> {
-            if (event.isCanceled()) {
-                return;
-            }
-            if (event.getLevel() instanceof Level level) {
-                listener.afterBlockBreak(level, event.getPlayer(), event.getPos(),
-                        event.getState());
-            }
-        });
-        //?}
     }
 
     @Override

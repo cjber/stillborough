@@ -14,13 +14,12 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.TickTask;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.stillborough.platform.Platform;
 
@@ -94,8 +93,20 @@ public final class FabricPlatform implements Platform {
     @Override
     public void onBlockBroken(BlockBreakListener listener) {
         net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register(
-                (world, player, pos, state, blockEntity) ->
-                        listener.afterBlockBreak(world, player, pos, state));
+                (world, player, pos, state, blockEntity) -> {
+                    if (!(world instanceof ServerLevel level)) {
+                        return;
+                    }
+                    var server = level.getServer();
+                    var task = new TickTask(
+                            server.getTickCount() + 1,
+                            () -> listener.afterBlockBreak(level, player, pos, state));
+//? if >=1.21.11 {
+                    /*server.schedule(task);
+                    *///?} else {
+                    server.tell(task);
+                    //?}
+                });
     }
 
     @Override

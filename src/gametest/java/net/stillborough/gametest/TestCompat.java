@@ -315,10 +315,6 @@ public final class TestCompat {
         //?}
     }
 
-    public static boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
-        return stack.isCorrectToolForDrops(state);
-    }
-
     public static boolean isCorrectToolForDrops(ItemStack stack, Block block) {
         return stack.isCorrectToolForDrops(block.defaultBlockState());
     }
@@ -333,12 +329,6 @@ public final class TestCompat {
 
     public static boolean blockTicksQueued(ServerLevel level, BlockPos pos, Block block) {
         return level.getBlockTicks().hasScheduledTick(pos, block);
-    }
-
-    public static void discardItems(GameTestHelper helper) {
-        helper.getLevel().getEntitiesOfClass(ItemEntity.class,
-                new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(8), entity -> true)
-                .forEach(ItemEntity::discard);
     }
 
     private static final class DirectionAccess {
