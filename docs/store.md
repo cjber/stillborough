@@ -43,7 +43,7 @@ Some floors are Rotten Planks. They creak and give way a moment after a player o
 
 Abandoned farms sit away from the towns in three layouts, the homestead, the farmstead and the croft, with overgrown fields, orchards, scarecrows, barns and the odd animal that stayed. A tool cache holds the Hatchet, the cellar holds seeds and the farmhouse may have a map to the nearest town.
 
-![A plains farm with a farmhouse, a stone silo, a well, a scarecrow and stray animals](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-plains.png)
+![A plains farm with a timber barn, a damaged farmhouse, crop beds, a scarecrow and stray animals](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-plains.png)
 
 ## Tools
 
@@ -64,9 +64,9 @@ Some town halls, shops, clinic cellars and farm silos hold a Strongbox: an iron-
 
 The Crowbar is found in workshops and crafted from three iron ingots. Like the other tools it repairs with iron ingots and smelts down to iron nuggets.
 
-![A player prying a Strongbox open with a Crowbar in a town hall](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/strongbox-pry.png)
+![A pried-open Strongbox beside a locked one at the town hall bell](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/strongbox-pry.png)
 
-A player prying a Strongbox open with a Crowbar in a town hall.
+A pried-open Strongbox beside a locked one at the town hall bell.
 
 ![A locked Strongbox against the wall of a shop](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/strongbox-locked.png)
 
@@ -96,7 +96,14 @@ A desert homestead:
 
 ## Compatibility
 
-Minecraft Java Edition 1.21.1 on Fabric Loader 0.20.1 or later with Fabric API 0.116.19 or later and Java 21. Install it on the server and on every client. Towns and farms only appear in chunks generated after it is installed. Towns stay clear of villages and farms stay clear of towns.
+Stillborough is built for Minecraft Java Edition 1.20.1, 1.21.1, 1.21.11 and 26.4.1 on Fabric, Forge and NeoForge.
+
+- 1.20.1: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or Forge 47.4.29 or later, on Java 17.
+- 1.21.1: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or NeoForge 21.1.268 or later, on Java 21.
+- 1.21.11: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or NeoForge 21.11.48 or later, on Java 21.
+- 26.4.1: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or NeoForge 26.4.1.1-beta or later, on Java 25.
+
+Choose the jar for your Minecraft version and loader. Install it on the server and on every client. Towns and farms only appear in chunks generated after it is installed. Towns stay clear of villages and farms stay clear of towns.
 
 Server owners can change how far apart towns and farms are, switch either off, and limit how many logs the Hatchet fells in `config/stillborough.json`.
 

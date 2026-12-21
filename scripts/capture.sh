@@ -2,7 +2,7 @@
 # Remakes the gallery in docs/screenshots from a real client running the mod.
 # The client runs on its own Xvfb display with the repo-local profile in run/capture,
 # creates a world from a fixed seed, and photographs towns, farms, tools, loot,
-# Rotten Planks, undead and an advancement where the world generator put them (see src/capture). Needs xvfb-run.
+# Rotten Planks, undead and an advancement where the world generator put them (see fabric/src/capture). Needs xvfb-run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -28,7 +28,7 @@ soundCategory_master:0.0
 narrator:0
 EOF
 
-nice xvfb-run -n "$((400 + RANDOM % 400))" -a -s "-screen 0 1920x1080x24" ./gradlew --console=plain runCapture
+nice xvfb-run -n "$((400 + RANDOM % 400))" -a -s "-screen 0 1920x1080x24" ./gradlew --console=plain :fabric:1.21.1:runCapture
 
 mkdir -p docs/screenshots
 shopt -s nullglob

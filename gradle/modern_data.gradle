@@ -1,0 +1,227 @@
+// Converts the shared 1.21.1 data files to the 1.21.11 ingredient format and, from 26.4.1 on,
+// the renamed advancement, loot modifier and processor state formats.
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+def minecraftVersion = stonecutter.current.version
+def renamedIds = ['minecraft:chain': 'minecraft:iron_chain']
+
+def encodeString = { String name -> new String([0, name.length()] as byte[], 'ISO-8859-1') + name }
+
+def renameNbt = { File f ->
+    def bytes = new java.util.zip.GZIPInputStream(f.newInputStream()).bytes
+    def text = new String(bytes, 'ISO-8859-1')
+    def changed = text
+    renamedIds.each { from, to -> changed = changed.replace(encodeString(from), encodeString(to)) }
+    if (changed != text) {
+        f.withOutputStream { out ->
+            new java.util.zip.GZIPOutputStream(out).withCloseable { it.write(changed.getBytes('ISO-8859-1')) }
+        }
+    }
+}
+
+def renameValue
+renameValue = { node ->
+    if (node instanceof Map) {
+        node.entrySet().each { entry -> entry.value = renameValue(entry.value) }
+        return node
+    } else if (node instanceof List) {
+        node.replaceAll { renameValue(it) }
+        return node
+    } else if (node instanceof String) {
+        return renamedIds.containsKey(node) ? renamedIds[node] : node
+    }
+    return node
+}
+
+def flattenIngredient = { value ->
+    if (value instanceof Map) {
+        if (value.size() == 1 && value.item instanceof String) {
+            return value.item
+        }
+        if (value.size() == 1 && value.tag instanceof String) {
+            return '#' + value.tag
+        }
+    }
+    return value
+}
+
+def convertRecipe
+convertRecipe = { node, String parentKey = '' ->
+    if (node instanceof Map) {
+        if (parentKey == 'key') {
+            node.replaceAll { k, v -> flattenIngredient(v) }
+        } else if (parentKey == 'ingredient' || node.containsKey('ingredient') && node.ingredient instanceof Map) {
+            if (node.containsKey('ingredient')) {
+                node.ingredient = flattenIngredient(node.ingredient)
+            }
+        }
+        node.each { k, v -> convertRecipe(v, k.toString()) }
+    } else if (node instanceof List) {
+        if (parentKey == 'ingredients') {
+            node.replaceAll { flattenIngredient(it) }
+        } else {
+            node.each { convertRecipe(it) }
+        }
+    }
+}
+
+def convertCondition = { condition ->
+    if (!(condition instanceof Map)) return condition
+    def converted = new LinkedHashMap(condition)
+    if (converted.containsKey('condition')) {
+        converted.put('type', converted.remove('condition'))
+    }
+    if (converted.predicate instanceof Map) {
+        def predicate = new LinkedHashMap(converted.predicate)
+        ['location', 'entity_type', 'type_specific', 'stepping_on', 'movement', 'effects', 'equipment', 'vehicle', 'passenger', 'targeted_entity', 'lightning_strike'].each { key ->
+            if (predicate.containsKey(key)) {
+                predicate.put('minecraft:' + key, predicate.remove(key))
+            }
+        }
+        converted.predicate = predicate
+    }
+    return converted
+}
+
+def convertAdvancement = { root ->
+    def criteria = root['criteria']
+    if (!(criteria instanceof Map)) return
+    criteria.values().each { criterion ->
+        def conditions = criterion instanceof Map ? criterion['conditions'] : null
+        if (!(conditions instanceof Map)) return
+        ['player', 'entity'].each { key ->
+            if (conditions[key] instanceof List && conditions[key].size() == 1) {
+                conditions[key] = convertCondition(conditions[key][0])
+            }
+        }
+    }
+}
+
+def convertLootFunctions
+convertLootFunctions = { node ->
+    if (node instanceof Map) {
+        if (node['functions'] instanceof List) {
+            def modifiers = node.remove('functions').collect { fn ->
+                def copy = new LinkedHashMap(fn)
+                if (copy.containsKey('function')) {
+                    copy.put('type', copy.remove('function'))
+                }
+                if (copy.type == 'minecraft:exploration_map' && copy.destination instanceof String
+                        && !copy.destination.startsWith('#')) {
+                    copy.destination = '#' + copy.destination
+                }
+                convertLootFunctions(copy)
+                copy
+            }
+            node['modifier'] = modifiers.size() == 1 ? modifiers[0] : modifiers
+        }
+        node.values().each { convertLootFunctions(it) }
+    } else if (node instanceof List) {
+        node.each { convertLootFunctions(it) }
+    }
+}
+
+def convertSpawnEntry
+convertSpawnEntry = { node ->
+    if (node instanceof Map) {
+        def converted = new LinkedHashMap()
+        node.each { key, value ->
+            if (key != 'minCount' && key != 'maxCount') {
+                converted[key] = convertSpawnEntry(value)
+            }
+        }
+        if (node.containsKey('minCount') || node.containsKey('maxCount')) {
+            int min = (node.minCount ?: 1) as int
+            int max = (node.maxCount ?: min) as int
+            converted.count = [type: 'minecraft:uniform', min_inclusive: min, max_inclusive: max]
+        }
+        return converted
+    } else if (node instanceof List) {
+        return node.collect { convertSpawnEntry(it) }
+    }
+    return node
+}
+
+def convertState = { state ->
+    if (state instanceof Map && state.Name) {
+        if (state.Properties) {
+            return [id: state.Name, properties: state.Properties]
+        }
+        return state.Name
+    }
+    return state
+}
+
+def patterns = ['data/**']
+def clientItems = ['crowbar', 'hatchet', 'machete', 'rotten_planks', 'strongbox']
+
+def convertData = { String sourceSetName, String processTaskName ->
+    def sourceSet = sourceSets.findByName(sourceSetName)
+    if (sourceSet != null) {
+        patterns.each { pattern -> sourceSet.resources.exclude pattern.replace('data/*/', 'data/*/') }
+    }
+    def converted = tasks.register("modernData${sourceSetName.capitalize()}", Sync) {
+        from(rootProject.file("src/${sourceSetName}/resources")) { include 'data/**' }
+        into layout.buildDirectory.dir("modern-resources/${sourceSetName}")
+        inputs.file(rootProject.file('gradle/modern_data.gradle'))
+        doLast {
+            def slurper = new JsonSlurper()
+            destinationDir.eachFileRecurse { f ->
+                if (f.name.endsWith('.nbt')) {
+                    renameNbt(f)
+                    return
+                }
+                if (!f.name.endsWith('.json')) return
+                def json = renameValue(slurper.parse(f))
+                def path = f.path.replace('\\', '/')
+                if (path.contains('/recipe/')) {
+                    convertRecipe(json)
+                }
+                if (minecraftVersion == '26.4.1') {
+                    if (path.contains('/worldgen/structure/')) {
+                        json = convertSpawnEntry(json)
+                    }
+                    if (path.contains('/advancement/')) convertAdvancement(json)
+                    if (path.contains('/loot_table/')) convertLootFunctions(json)
+                    if (path.contains('/processor_list/')) {
+                        def processors = json['processors']
+                        if (processors instanceof List) {
+                            processors.each { processor ->
+                                def rules = processor['rules']
+                                if (rules instanceof List) {
+                                    rules.each { rule ->
+                                        if (rule instanceof Map && rule.containsKey('output_state')) {
+                                            rule.output_state = convertState(rule.output_state)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                f.text = JsonOutput.prettyPrint(JsonOutput.toJson(json)) + '\n'
+            }
+            if (sourceSetName == 'main') {
+                clientItems.each { id ->
+                    def itemFile = new File(destinationDir, "assets/stillborough/items/${id}.json")
+                    itemFile.parentFile.mkdirs()
+                    itemFile.text = JsonOutput.prettyPrint(JsonOutput.toJson([
+                        model: [type: 'minecraft:model', model: "stillborough:item/${id}".toString()]
+                    ])) + '\n'
+                }
+            }
+        }
+    }
+    tasks.named(processTaskName) {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        from(converted)
+    }
+}
+
+convertData('main', 'processResources')
+afterEvaluate {
+    if (tasks.findByName('processGametestResources') != null) {
+        convertData('gametest', 'processGametestResources')
+    }
+}

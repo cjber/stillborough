@@ -1,6 +1,6 @@
 # Stillborough
 
-Stillborough adds deserted towns and abandoned farms to new Overworld chunks in Minecraft Java Edition 1.21.1. Search them for loot, pry open locked Strongboxes with a Crowbar, watch your step on the rotten floors and recover a Machete and a Hatchet that clear undergrowth and fell whole trees.
+Stillborough adds deserted towns and abandoned farms to new Overworld chunks in Minecraft Java Edition 1.20.1, 1.21.1, 1.21.11 and 26.4.1 on Fabric, Forge and NeoForge. Search them for loot, pry open locked Strongboxes with a Crowbar, watch your step on the rotten floors and recover a Machete and a Hatchet that clear undergrowth and fell whole trees.
 
 [![CI](https://github.com/cjber/stillborough/actions/workflows/ci.yml/badge.svg)](https://github.com/cjber/stillborough/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/cjber/stillborough)](https://github.com/cjber/stillborough/releases/latest)
@@ -11,8 +11,9 @@ Stillborough adds deserted towns and abandoned farms to new Overworld chunks in 
 
 ## Install
 
-1. Install Fabric Loader 0.20.1 or later for Minecraft 1.21.1 and Fabric API 0.116.19+1.21.1 or later.
-2. Download the Stillborough jar from the [latest release](https://github.com/cjber/stillborough/releases/latest) and put it with Fabric API in the instance's `mods` folder. For multiplayer, install both on the server and on every client.
+1. Download the jar for your Minecraft version and loader from the [latest release](https://github.com/cjber/stillborough/releases/latest).
+2. Put it in the instance's `mods` folder. On Fabric also install Fabric Loader 0.20.1 or later and Fabric API: 0.92.13+1.20.1 for 1.20.1, 0.116.19+1.21.1 for 1.21.1, 0.141.7+1.21.11 for 1.21.11, or 0.170.0+26.4.1 for 26.4.1. On Forge install 47.4.29 or later for 1.20.1. On NeoForge install 21.1.268 or later for 1.21.1, 21.11.48 or later for 1.21.11, or 26.4.1.1-beta or later for 26.4.1.
+3. Use Java 17 for 1.20.1, Java 21 for 1.21.1 and 1.21.11, or Java 25 for 26.4.1. For multiplayer, install the mod on the server and on every client.
 
 ## Quickstart
 
@@ -57,7 +58,7 @@ Some floors are Rotten Planks. They creak and give way a moment after a player o
 
 Abandoned homesteads, farmsteads and crofts sit away from the towns, with overgrown fields, orchards, scarecrows, barns and the odd animal that stayed. A tool cache holds the Hatchet, the cellar holds seeds and the farmhouse has a map to the nearest town.
 
-![A plains farm with a farmhouse, a stone silo, a well, a scarecrow and stray animals](docs/screenshots/farm-plains.png)
+![A plains farm with a timber barn, a damaged farmhouse, crop beds, a scarecrow and stray animals](docs/screenshots/farm-plains.png)
 
 ## Tools
 
@@ -78,9 +79,9 @@ Some town halls, shops, clinic cellars and farm silos hold a Strongbox: an iron-
 
 The Crowbar is found in workshops and crafted from three iron ingots. Like the other tools it repairs with iron ingots and smelts down to iron nuggets.
 
-![A player prying a Strongbox open with a Crowbar in a town hall](docs/screenshots/strongbox-pry.png)
+![A pried-open Strongbox beside a locked one at the town hall bell](docs/screenshots/strongbox-pry.png)
 
-A player prying a Strongbox open with a Crowbar in a town hall.
+A pried-open Strongbox beside a locked one at the town hall bell.
 
 ![A locked Strongbox against the wall of a shop](docs/screenshots/strongbox-locked.png)
 
@@ -122,11 +123,18 @@ A desert homestead:
 
 ## Compatibility
 
-Stillborough needs Fabric API and runs on both the server and the client, since it adds items and a block. Towns stay clear of villages and farms stay clear of towns. Datapacks can change where they spawn through the biome tags under `data/stillborough/tags/worldgen/biome/has_structure/`.
+Stillborough is built for Minecraft Java Edition 1.20.1, 1.21.1, 1.21.11 and 26.4.1 on Fabric, Forge and NeoForge:
+
+- 1.20.1: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or Forge 47.4.29 or later, on Java 17.
+- 1.21.1: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or NeoForge 21.1.268 or later, on Java 21.
+- 1.21.11: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or NeoForge 21.11.48 or later, on Java 21.
+- 26.4.1: Fabric with Fabric Loader 0.20.1 or later and Fabric API, or NeoForge 26.4.1.1-beta or later, on Java 25.
+
+Choose the jar for your Minecraft version and loader. Install it on the server and every client, since it adds items and a block. Towns stay clear of villages and farms stay clear of towns. Datapacks can change where they spawn through the biome tags under `data/stillborough/tags/worldgen/biome/has_structure/`.
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). `./gradlew build runGametest` builds the jar and runs the gametests, and `scripts/capture.sh` remakes the screenshots on a virtual display.
+See [CONTRIBUTING.md](CONTRIBUTING.md). `./gradlew :1.21.1:test :fabric:1.21.1:build :fabric:1.21.1:runGameTest` runs one cell's unit tests, build and gametests, and `scripts/capture.sh` remakes the screenshots on a virtual display.
 
 ## Support
 

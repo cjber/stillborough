@@ -14,10 +14,15 @@
     "Structures"
   ],
   "loaders": [
-    "fabric"
+    "fabric",
+    "forge",
+    "neoforge"
   ],
   "game_versions": [
-    "1.21.1"
+    "1.20.1",
+    "1.21.1",
+    "1.21.11",
+    "26.4.1"
   ],
   "license": "MIT",
   "client_side": "required",
@@ -65,7 +70,7 @@
     },
     {
       "file": "docs/screenshots/strongbox-pry.png",
-      "title": "A player prying a Strongbox open with a Crowbar in a town hall"
+      "title": "A pried-open Strongbox beside a locked one at the town hall bell"
     },
     {
       "file": "docs/screenshots/strongbox-locked.png",
@@ -85,7 +90,7 @@
     },
     {
       "file": "docs/screenshots/farm-plains.png",
-      "title": "A plains farm with a farmhouse, a stone silo, a well, a scarecrow and stray animals"
+      "title": "A plains farm with a timber barn, a damaged farmhouse, crop beds, a scarecrow and stray animals"
     },
     {
       "file": "docs/screenshots/farm-desert.png",

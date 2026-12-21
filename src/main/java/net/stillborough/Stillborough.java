@@ -1,35 +1,36 @@
 package net.stillborough;
 
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.server.network.ServerPlayerEntity;
-import net.minecraft.server.world.ServerWorld;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.stillborough.compat.Compat;
 import net.stillborough.config.StillboroughConfig;
 import net.stillborough.item.TreeFeller;
+import net.stillborough.platform.Platform;
 import net.stillborough.world.ConfiguredSpreadPlacement;
 import net.stillborough.world.DryJigsawStructure;
 
-public final class Stillborough implements ModInitializer {
-    public static final String MOD_ID = "stillborough";
+/** Shared mod entrypoint: config, registries and world generation hooks. */
+public final class Stillborough {
+  public static final String MOD_ID = "stillborough";
 
-    public static Identifier id(String path) {
-        return Identifier.of(MOD_ID, path);
-    }
+  private Stillborough() {}
 
-    @Override
-    public void onInitialize() {
-        StillboroughConfig.load(FabricLoader.getInstance().getConfigDir().resolve("stillborough.json"));
-        Registry.register(Registries.STRUCTURE_PLACEMENT, id("configured_spread"), ConfiguredSpreadPlacement.TYPE);
-        Registry.register(Registries.STRUCTURE_TYPE, id("dry_jigsaw"), DryJigsawStructure.TYPE);
-        StillboroughContent.register();
-        PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
-            if (world instanceof ServerWorld serverWorld && player instanceof ServerPlayerEntity serverPlayer) {
-                TreeFeller.afterBreak(serverWorld, serverPlayer, pos, state);
-            }
-        });
-    }
+  public static ResourceLocation id(String path) {
+    return Compat.id(MOD_ID, path);
+  }
+
+  public static void init(Platform platform) {
+    Platform.set(platform);
+    StillboroughConfig.load(platform.configDir().resolve("stillborough.json"));
+    ConfiguredSpreadPlacement.register();
+    DryJigsawStructure.register();
+    StillboroughContent.register();
+    platform.onBlockBroken((level, player, pos, state, tool, sneaking) -> {
+      if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer) {
+        TreeFeller.afterBreak(serverLevel, serverPlayer, pos, state, tool, sneaking);
+      }
+    });
+    platform.runAfterContentRegistered(StillboroughContent::addToCreativeTab);
+  }
 }

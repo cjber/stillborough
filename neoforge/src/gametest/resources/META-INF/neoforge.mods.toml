@@ -1,0 +1,17 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "stillborough_test"
+version = "1.0.0"
+displayName = "Stillborough Game Tests"
+authors = "cjber"
+description = "Game tests for Stillborough."
+
+[[dependencies.stillborough_test]]
+modId = "stillborough"
+type = "required"
+versionRange = "[1,)"
+ordering = "AFTER"
+side = "BOTH"

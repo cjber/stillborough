@@ -9,15 +9,14 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   release:
     permissions:
       contents: write
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 180
     env:
       CURSEFORGE_PROJECT_ID: '1879301'
     steps:
@@ -25,35 +24,90 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '21'
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        id: java25
+        with:
+          distribution: temurin
+          java-version: '25'
+          set-default: false
       - name: Verify release inputs
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test -n "$CURSEFORGE_PROJECT_ID"
-          version=$(sed -n 's/^version=//p' gradle.properties)
+          set -euo pipefail
+          version=$(sed -n 's/^mod_version=//p' gradle.properties)
+          test -n "$version"
           test "$GITHUB_REF_NAME" = "v$version"
-          test "$(jq -r .version src/main/resources/fabric.mod.json)" = "\${version}"
           git merge-base --is-ancestor HEAD origin/main
           tag_object=$(git rev-parse "refs/tags/$GITHUB_REF_NAME")
           test "$(git cat-file -t "$tag_object")" = tag
           verified=$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$tag_object" --jq '.verification.verified')
           test "$verified" = true
           awk -v version="$version" '
-            /^## / { if (found) exit; found = ($2 == "["version"]"); next }
+            /^## / { if (found) exit; found = ($2 == "[" version "]"); next }
             found { print }
           ' CHANGELOG.md > release-notes.md
           test -s release-notes.md
-      - run: ./gradlew --no-daemon build runGametest --console=plain
-      - name: Check the version in the built fabric.mod.json
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - name: Build and test every cell
+        env:
+          JAVA25_HOME: ${{ steps.java25.outputs.path }}
         run: |
-          version=$(sed -n 's/^version=//p' gradle.properties)
-          jar="build/libs/stillborough-$version.jar"
-          test -f "$jar"
-          test "$(unzip -p "$jar" fabric.mod.json | jq -r .version)" = "$version"
+          set -e
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.20.1:test :fabric:1.20.1:build :fabric:1.20.1:runGameTest
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.20.1:test :forge:1.20.1:build :forge:1.20.1:runGameTest
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.1:test :fabric:1.21.1:build :fabric:1.21.1:runGameTest
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.1:test :neoforge:1.21.1:build :neoforge:1.21.1:runGameTest
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.11:test :fabric:1.21.11:build :fabric:1.21.11:runGameTest
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.11:test :neoforge:1.21.11:build :neoforge:1.21.11:runGameTest
+          JAVA_HOME="$JAVA25_HOME" PATH="$JAVA25_HOME/bin:$PATH" ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :26.4.1:test :fabric:26.4.1:build :fabric:26.4.1:runGameTest
+          JAVA_HOME="$JAVA25_HOME" PATH="$JAVA25_HOME/bin:$PATH" ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :26.4.1:test :neoforge:26.4.1:build :neoforge:26.4.1:runGameTest
+      - name: Collect the release jars
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for jar in */versions/*/build/libs/stillborough-*.jar; do
+            case "$jar" in
+              *-dev.jar|*-dev-shadow.jar|*-sources.jar) continue ;;
+            esac
+            cp "$jar" dist/
+          done
+          test "$(find dist -name '*.jar' | wc -l)" -eq 8
+      - name: Verify the packaged versions
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          for cell in fabric:1.20.1 forge:1.20.1 fabric:1.21.1 neoforge:1.21.1 \
+              fabric:1.21.11 neoforge:1.21.11 fabric:26.4.1 neoforge:26.4.1; do
+            loader=${cell%%:*}
+            mc=${cell#*:}
+            jar="dist/stillborough-$loader-$VERSION+$mc.jar"
+            test -f "$jar"
+            expected="$VERSION+$mc"
+            case "$loader" in
+              fabric)
+                test "$(unzip -p "$jar" fabric.mod.json | jq -r .version)" = "$expected"
+                test "$(unzip -p "$jar" fabric.mod.json | jq -r .depends.minecraft)" = "$mc"
+                ;;
+              forge)
+                metadata=$(unzip -p "$jar" META-INF/mods.toml)
+                grep -Fq "version = \"$expected\"" <<< "$metadata"
+                grep -Fq "versionRange = \"[$mc]\"" <<< "$metadata"
+                ;;
+              neoforge)
+                metadata=$(unzip -p "$jar" META-INF/neoforge.mods.toml)
+                grep -Fq "version = \"$expected\"" <<< "$metadata"
+                grep -Fq "versionRange = \"[$mc]\"" <<< "$metadata"
+                ;;
+            esac
+          done
       - name: Check the CurseForge 2 h release gap
         if: ${{ !inputs.rollback }}
         env:
@@ -101,7 +155,7 @@ jobs:
               except (urllib.error.URLError, ValueError, KeyError) as error:
                   fail(f"Could not read CurseForge project {project} from the Core API: {error}")
               if status not in (1, 4):
-                  fail(f"The Core API lists no files for CurseForge project {project}, but the project has status {status}, neither new (1) nor approved (4), and the API hides the files of an unapproved project. Once the last upload is known to be over 2 h old, run this workflow on the tag with rollback=true.")
+                  fail(f"The Core API lists no files for CurseForge project {project}, but the project has status {status}, neither new (1) nor approved (4), and the API hides the files of an unapproved project. Once the last upload is known to be over 2 h old, run this workflow on the tag with rollback=true for a reported-regression fix.")
               print(f"CurseForge project {project} has no files yet.")
               sys.exit(0)
           age = datetime.now(timezone.utc) - newest
@@ -110,28 +164,197 @@ jobs:
               fail(f"CurseForge project {project} received a file at {newest:%Y-%m-%d %H:%M}Z, {age.total_seconds() / 3600:.1f} h ago. Releases of one project must be at least 2 h apart: re-run in {wait.total_seconds() / 3600:.1f} h, or run this workflow on the tag with rollback=true for a reported-regression fix.")
           print(f"The newest CurseForge file of project {project} is {age.total_seconds() / 3600:.1f} h old.")
           PY
-      - name: Create the GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "$GITHUB_REF_NAME" build/libs/stillborough-*.jar \
-            --verify-tag --title "Stillborough $GITHUB_REF_NAME" --notes-file release-notes.md
       - name: Check for the CurseForge token
         id: curseforge
         env:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
         run: |
           if [ -n "$CURSEFORGE_TOKEN" ]; then echo "present=true" >> "$GITHUB_OUTPUT"; fi
-      - if: steps.curseforge.outputs.present == 'true'
+      - name: Resolve the CurseForge game-version ids
+        if: steps.curseforge.outputs.present == 'true'
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.error, urllib.request
+
+          def fail(message):
+              print(f"::error::{message}")
+              sys.exit(1)
+
+          token = os.environ["CURSEFORGE_TOKEN"]
+          api = "https://minecraft.curseforge.com/api"
+
+          def read(path):
+              request = urllib.request.Request(
+                  f"{api}{path}",
+                  headers={"X-Api-Token": token, "Accept": "application/json"},
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      return json.load(response)
+              except (urllib.error.URLError, ValueError) as error:
+                  fail(f"Could not read CurseForge upload API {path}: {error}")
+
+          types = read("/game/version-types?cache=true")
+          versions = read("/game/versions?cache=true")
+          types_by_id = {item["id"]: item for item in types}
+
+          def versions_of(kind):
+              return [
+                  item for item in versions
+                  if (types_by_id.get(item.get("gameVersionTypeID"), {}).get("slug") or "")
+                  .lower().startswith(kind)
+              ]
+
+          def exact_ids(items, name):
+              return [item["id"] for item in items if item.get("name") == name]
+
+          def loader_ids(items, loader):
+              def words(value):
+                  return [word for word in re.split(r"\W+", value or "") if word]
+              wanted = {word.lower() for word in words(loader)}
+              return [
+                  item["id"] for item in items
+                  if any(word.lower() in wanted for word in words(item.get("name")))
+              ]
+
+          minecraft = versions_of("minecraft")
+          loaders = versions_of("modloader")
+          java = versions_of("java")
+          cells = [
+              ("1.20.1", "fabric", "Java 17"),
+              ("1.20.1", "forge", "Java 17"),
+              ("1.21.1", "fabric", "Java 21"),
+              ("1.21.1", "neoforge", "Java 21"),
+              ("1.21.11", "fabric", "Java 21"),
+              ("1.21.11", "neoforge", "Java 21"),
+              ("26.4.1", "fabric", "Java 25"),
+              ("26.4.1", "neoforge", "Java 25"),
+          ]
+          for minecraft_version, loader, java_version in cells:
+              resolved = {
+                  "minecraft": exact_ids(minecraft, minecraft_version),
+                  "loader": loader_ids(loaders, loader),
+                  "java": exact_ids(java, java_version),
+              }
+              missing = [f"{kind} {value}" for kind, value in (
+                  ("Minecraft", minecraft_version),
+                  ("loader", loader),
+                  ("Java", java_version),
+              ) if not resolved[kind]]
+              if missing:
+                  fail(
+                      f"CurseForge has no game-version id for "
+                      f"{minecraft_version} {loader}: " + ", ".join(missing)
+                  )
+              print(
+                  f"{minecraft_version} {loader}: "
+                  + ", ".join(f"{kind}={ids}" for kind, ids in resolved.items())
+              )
+          PY
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "GitHub release $GITHUB_REF_NAME already exists."
+          else
+            gh release create "$GITHUB_REF_NAME" dist/stillborough-*.jar \
+              --verify-tag --title "Stillborough $GITHUB_REF_NAME" --notes-file release-notes.md
+          fi
+      - name: Publish 1.20.1 fabric on CurseForge
+        if: steps.curseforge.outputs.present == 'true'
         uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
         with:
           curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
           curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
-          files: build/libs/stillborough-*.jar
+          files: dist/stillborough-fabric-${{ steps.release.outputs.version }}+1.20.1.jar
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 1.20.1
+          java: 17
+          dependencies: fabric-api(required){curseforge:306612}
+      - name: Publish 1.20.1 forge on CurseForge
+        if: steps.curseforge.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/stillborough-forge-${{ steps.release.outputs.version }}+1.20.1.jar
+          changelog-file: release-notes.md
+          loaders: forge
+          game-versions: 1.20.1
+          java: 17
+      - name: Publish 1.21.1 fabric on CurseForge
+        if: steps.curseforge.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/stillborough-fabric-${{ steps.release.outputs.version }}+1.21.1.jar
           changelog-file: release-notes.md
           loaders: fabric
           game-versions: 1.21.1
+          java: 21
           dependencies: fabric-api(required){curseforge:306612}
+      - name: Publish 1.21.1 neoforge on CurseForge
+        if: steps.curseforge.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/stillborough-neoforge-${{ steps.release.outputs.version }}+1.21.1.jar
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 1.21.1
+          java: 21
+      - name: Publish 1.21.11 fabric on CurseForge
+        if: steps.curseforge.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/stillborough-fabric-${{ steps.release.outputs.version }}+1.21.11.jar
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 1.21.11
+          java: 21
+          dependencies: fabric-api(required){curseforge:306612}
+      - name: Publish 1.21.11 neoforge on CurseForge
+        if: steps.curseforge.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/stillborough-neoforge-${{ steps.release.outputs.version }}+1.21.11.jar
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 1.21.11
+          java: 21
+      - name: Publish 26.4.1 fabric on CurseForge
+        if: steps.curseforge.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/stillborough-fabric-${{ steps.release.outputs.version }}+26.4.1.jar
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 26.4.1
+          java: 25
+          dependencies: fabric-api(required){curseforge:306612}
+      - name: Publish 26.4.1 neoforge on CurseForge
+        if: steps.curseforge.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/stillborough-neoforge-${{ steps.release.outputs.version }}+26.4.1.jar
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 26.4.1
+          java: 25
       - name: Check for the Modrinth project
         id: modrinth
         env:
@@ -141,19 +364,122 @@ jobs:
           if [ -n "$MODRINTH_TOKEN" ] && [ -n "$MODRINTH_PROJECT_ID" ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Publish on Modrinth
+      - name: Publish 1.20.1 fabric on Modrinth
         if: steps.modrinth.outputs.present == 'true'
         uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
         with:
           modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
-          files: build/libs/stillborough-*.jar
+          files: dist/stillborough-fabric-${{ steps.release.outputs.version }}+1.20.1.jar
+          name: Stillborough ${{ steps.release.outputs.version }} for Minecraft 1.20.1 (fabric)
+          version: ${{ steps.release.outputs.version }}+1.20.1-fabric
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 1.20.1
+          java: 17
+          dependencies: fabric-api(required)
+      - name: Publish 1.20.1 forge on Modrinth
+        if: steps.modrinth.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/stillborough-forge-${{ steps.release.outputs.version }}+1.20.1.jar
+          name: Stillborough ${{ steps.release.outputs.version }} for Minecraft 1.20.1 (forge)
+          version: ${{ steps.release.outputs.version }}+1.20.1-forge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: forge
+          game-versions: 1.20.1
+          java: 17
+      - name: Publish 1.21.1 fabric on Modrinth
+        if: steps.modrinth.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/stillborough-fabric-${{ steps.release.outputs.version }}+1.21.1.jar
+          name: Stillborough ${{ steps.release.outputs.version }} for Minecraft 1.21.1 (fabric)
+          version: ${{ steps.release.outputs.version }}+1.21.1-fabric
           version-type: release
           changelog-file: release-notes.md
           loaders: fabric
           game-versions: 1.21.1
           java: 21
           dependencies: fabric-api(required)
+      - name: Publish 1.21.1 neoforge on Modrinth
+        if: steps.modrinth.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/stillborough-neoforge-${{ steps.release.outputs.version }}+1.21.1.jar
+          name: Stillborough ${{ steps.release.outputs.version }} for Minecraft 1.21.1 (neoforge)
+          version: ${{ steps.release.outputs.version }}+1.21.1-neoforge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 1.21.1
+          java: 21
+      - name: Publish 1.21.11 fabric on Modrinth
+        if: steps.modrinth.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/stillborough-fabric-${{ steps.release.outputs.version }}+1.21.11.jar
+          name: Stillborough ${{ steps.release.outputs.version }} for Minecraft 1.21.11 (fabric)
+          version: ${{ steps.release.outputs.version }}+1.21.11-fabric
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 1.21.11
+          java: 21
+          dependencies: fabric-api(required)
+      - name: Publish 1.21.11 neoforge on Modrinth
+        if: steps.modrinth.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/stillborough-neoforge-${{ steps.release.outputs.version }}+1.21.11.jar
+          name: Stillborough ${{ steps.release.outputs.version }} for Minecraft 1.21.11 (neoforge)
+          version: ${{ steps.release.outputs.version }}+1.21.11-neoforge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 1.21.11
+          java: 21
+      - name: Publish 26.4.1 fabric on Modrinth
+        if: steps.modrinth.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/stillborough-fabric-${{ steps.release.outputs.version }}+26.4.1.jar
+          name: Stillborough ${{ steps.release.outputs.version }} for Minecraft 26.4.1 (fabric)
+          version: ${{ steps.release.outputs.version }}+26.4.1-fabric
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 26.4.1
+          java: 25
+          dependencies: fabric-api(required)
+      - name: Publish 26.4.1 neoforge on Modrinth
+        if: steps.modrinth.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          files: dist/stillborough-neoforge-${{ steps.release.outputs.version }}+26.4.1.jar
+          name: Stillborough ${{ steps.release.outputs.version }} for Minecraft 26.4.1 (neoforge)
+          version: ${{ steps.release.outputs.version }}+26.4.1-neoforge
+          version-type: release
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 26.4.1
+          java: 25
       - name: Submit the Modrinth project for review
         if: steps.modrinth.outputs.present == 'true'
         env:
