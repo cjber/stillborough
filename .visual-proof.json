@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "2a65758196770b26647e1ee095162dda34478911ea120e8047442b4cdf50fa69",
+  "input_digest": "ccbcc3af7bce546285508ed5bd172a968ad241822fdc12eb1245f6cd555af0ad",
   "digest_scheme": 4,
-  "source_commit": "2aedf159284e012e99dc3b67030cdd803e88a061",
+  "source_commit": "276b278294366ad9c8e94c77abd11286716c0b5e",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/stillborough/actions/runs/51004686487",
-    "finished_at": "2026-12-22T08:14:04Z"
+    "where": "https://github.com/cjber/stillborough/actions/runs/51021868118",
+    "finished_at": "2026-12-22T09:42:06Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-22T08:15:48Z",
+    "reviewed_at": "2026-12-22T10:01:00Z",
     "coverage": {
       "verdict": "pass",
       "note": "The 16 captures plus the 400 px icon cover every README and store feature: overgrown dusk and plains streets, desert/snowy/savanna/jungle towns, undead at dusk, plains and desert abandoned farms, Rotten Planks giving way, town hall loot chest, Machete clearing, Hatchet tree felling, Empty Streets advancement, and locked and pried Strongboxes, with no near-duplicates."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "5fb42a2c96614873d0c97b3c143be0dc5de876dc3b2772a6cf07f84f29499b7a",
+      "sha256": "e245d8261da99f374f2de8ce23f2f82799f1ac5e1baa2523f11ca9df6ef0ebac",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "7b1a659463298973d183b8efe26f17aff26f6b6e7dbf0305ea98775c180f2ecd",
+      "sha256": "3c2f989a383731a63e4ec3b6262f4aa251dec9c8930847a3d712f590506b3c5a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "469745d9165de1d63d98004b2663572119d8679acfbb530ecf5f11f9710f6ae6",
+      "sha256": "0e3ac84bf72303ba6fff610d9b98ed1b11ab2544ad0f1370c1cffec595706fc3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "857c9b0e3f98b7c8312febc2725616495e4b41dc740697b414be9d87af7aee1e",
+      "sha256": "ae585c24c541cfff113d8a9d155b9c14de89344f19b145a33b256ed82eee78de",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "e663c2ac43fd09a6c1072afe463c7922ba298c51176933448cefd1d43b674da0",
+      "sha256": "ae30a7d7a73f78cbcb4fa5a10ee4e46eebfb0a78ea19a3e89c02cbec1d06dbdf",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "ef0f6b4e713e5beb63c55a4f030214f187b0c72cd518a96a9d7ad2b1e8893a5a",
+      "sha256": "ab22cd81ae54b7a249685f2adc8eb0859dcdfef261e2631eb61e4125fb5dcdca",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,7 +117,7 @@
     {
       "path": "docs/screenshots/street-dusk.png",
       "kind": "capture",
-      "sha256": "862993bfad5acfcd987cba05c023a26bf9815247767362e8af20361bd48de71f",
+      "sha256": "636cf53b544b89a4f7bb6e6d60a6d916e04dc9430305f887dccab45f5bdf661d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -133,7 +133,7 @@
     {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "12712cb7f56d124c14f6139ad2ef2b9b996d68974213db025c4f515de73f156f",
+      "sha256": "a91fbe66170eba044f1c0d0658e7c8e6fbed39fd019efb6c5121238f66913b0e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -149,7 +149,7 @@
     {
       "path": "docs/screenshots/strongbox-locked.png",
       "kind": "capture",
-      "sha256": "9deb1f254f485884cacf042f60e06bdd173e347becc60e75765dd5029826ec67",
+      "sha256": "c80a228e1e46353e52c9b2223d70ee607fea70b68b3959540971b4cd84c8b034",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -165,7 +165,7 @@
     {
       "path": "docs/screenshots/strongbox-pry.png",
       "kind": "capture",
-      "sha256": "b4f6b4d845078da9a4a054b51378b1ff83154dbb9a5171d1eb57969e47edc147",
+      "sha256": "9d68acac793221abcebab5cf891250cb7ce72a40d93eb3c3ad6bfb02fbde1719",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -181,7 +181,7 @@
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "d5669965a2da2289f174158ebe2c36f6f42a4580e962878e1705405c53f30926",
+      "sha256": "8fb4db9970dcd7b53a3852c6455f8ff6d997feffc885b38dbe4786a5a7f26d00",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -197,7 +197,7 @@
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "a332422f08b7707d5bb4ff13c18ae54eea9c7878f762ec2ccf6d4026c4520181",
+      "sha256": "d681d88a4d9dbe33b0b7a52729cea56eb76e6e02c3d22cbcadc010603e86c84f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -213,7 +213,7 @@
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "397e7910732210d5ef636e3e42a8503b300b781cb3920051d2dc3ce1882d4c09",
+      "sha256": "a00ef74106f3eeec07553e0070576886c01337f865119d9774f33befa3337116",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -229,7 +229,7 @@
     {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "98ed283130096b1c2672c8844eb0b875d818eb71e6732a00dd95bdffd7fa5e24",
+      "sha256": "79f6cc75dc7958cecfad808f86504caa0d892a4e85142c13ddb884e7173b55ca",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -245,7 +245,7 @@
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "bc3cbdc5b768ad860ed539dfd3d1e249a89198761eea79e2be3d65aa05db847f",
+      "sha256": "db352e5ac39dd9cfc48bb8bd2ceb7bf8b526899744701a0c2fc6cf0468ce2e68",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -261,7 +261,7 @@
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "9d93d7156a6596b4beaf38475067c99001d7e7a2e9082bcfaf5a4a0f13395638",
+      "sha256": "1fee1cf42774c3cabcedf991de812232057bce69c714bab858f4a09af396715e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
