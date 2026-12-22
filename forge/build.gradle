@@ -40,6 +40,24 @@ dependencies {
     shadowCommon(project(path: ":${minecraftVersion}", configuration: 'transformProductionForge')) { transitive = false }
 }
 
+// Forge's POMs declare floating versions, so Gradle fetches maven-metadata.xml even from a restored cache.
+dependencies.components {
+    ['net.minecraftforge:accesstransformers', 'net.minecraftforge:unsafe'].each { module ->
+        withModule(module) {
+            allVariants {
+                withDependencies { dependencies ->
+                    dependencies.each { dependency ->
+                        if (dependency.group == 'org.apache.logging.log4j'
+                                && dependency.name in ['log4j-api', 'log4j-core']) {
+                            dependency.version { require '2.11.2' }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 if (versionProps.getProperty('legacy_data') == 'true') {
     apply from: rootProject.file('gradle/legacy_data.gradle')
 }
