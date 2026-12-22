@@ -123,6 +123,8 @@ public final class StillboroughTests {
       expectContainer(
           level, test, "farm/" + palette + "/farmstead", Blocks.BARREL, "farm_tool_cache");
       expectContainer(level, test, "farm/" + palette + "/croft", Blocks.BARREL, "farm_tool_cache");
+      expectContainer(
+          level, test, "farm/" + palette + "/homestead", Blocks.BARREL, "farm_tool_cache");
     }
     for (long seed = 0; seed < 8; seed++) {
       test.assertTrue(
