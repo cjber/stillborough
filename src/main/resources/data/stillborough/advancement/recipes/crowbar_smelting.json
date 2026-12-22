@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crowbar": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "stillborough:crowbar"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_crowbar"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stillborough:crowbar_smelting"
+    ]
+  }
+}

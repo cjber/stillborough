@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rotten_planks": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "stillborough:rotten_planks"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_rotten_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "stillborough:sticks_from_rotten_planks"
+    ]
+  }
+}
