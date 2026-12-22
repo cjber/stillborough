@@ -1,20 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "405c8e961597678c60fed9f0f69b305ccbe28eca0891319feedc50d54c5fbdb1",
+  "input_digest": "2a65758196770b26647e1ee095162dda34478911ea120e8047442b4cdf50fa69",
   "digest_scheme": 4,
-  "source_commit": "8d22055bb9620f8fa5a1c7b951fac551b7392fb2",
+  "source_commit": "2aedf159284e012e99dc3b67030cdd803e88a061",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "local",
-    "finished_at": "2026-12-21T12:03:49Z",
-    "only": [
-      "docs/screenshots/street-dusk.png"
-    ]
+    "where": "https://github.com/cjber/stillborough/actions/runs/51004686487",
+    "finished_at": "2026-12-22T08:14:04Z"
   },
   "review": {
-    "reviewer": "model:gemini-4-neon-high",
-    "reviewed_at": "2026-12-21T12:03:49Z",
+    "reviewer": "model:claude-sonnet-5-6",
+    "reviewed_at": "2026-12-22T08:15:48Z",
     "coverage": {
       "verdict": "pass",
       "note": "The 16 captures plus the 400 px icon cover every README and store feature: overgrown dusk and plains streets, desert/snowy/savanna/jungle towns, undead at dusk, plains and desert abandoned farms, Rotten Planks giving way, town hall loot chest, Machete clearing, Hatchet tree felling, Empty Streets advancement, and locked and pried Strongboxes, with no near-duplicates."
@@ -24,7 +21,7 @@
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "d8ee708fe9216cad60b45f60d343cf41826c13abb33033f2a95787e0eda765ce",
+      "sha256": "5fb42a2c96614873d0c97b3c143be0dc5de876dc3b2772a6cf07f84f29499b7a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -35,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Savanna town plaza with the Empty Streets advancement toast cleanly displayed in the top-right corner."
+      "note": "Savanna plaza with a fallen lamp post and the Empty Streets toast top right."
     },
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "9a28535d5f2103a679b7c744a66ffbdc7218578604bd428874b72f27ee3ed569",
+      "sha256": "7b1a659463298973d183b8efe26f17aff26f6b6e7dbf0305ea98775c180f2ecd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -51,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Deserted arid farmstead featuring sandstone shelter, dry well, scarecrow, camel, and dead bushes in fenced dry plots."
+      "note": "Desert homestead with dry beds, a cactus patch and dead bushes."
     },
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "4599500b7140ecc747ce91bc855fb4a81b9ad1fca2f8e78e8e81138526d1865b",
+      "sha256": "469745d9165de1d63d98004b2663572119d8679acfbb530ecf5f11f9710f6ae6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -67,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Abandoned plains farmstead with barn, collapsed cottage, irrigated crop patch, and pumpkin scarecrow on green hills."
+      "note": "Abandoned plains farm with barn, damaged farmhouse, crop beds and scarecrow."
     },
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "33263e1ed255bba81f6624d68fe643e5c79b3eef0aad2ca498f60b062c18028b",
+      "sha256": "857c9b0e3f98b7c8312febc2725616495e4b41dc740697b414be9d87af7aee1e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -83,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Third-person survivor swinging the Hatchet to fell an acacia trunk in a burst of breaking wood particles before savanna ruins."
+      "note": "Tree felling with logs and leaf particles around the Hatchet."
     },
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "9427025646eb9704588f2770da0ce25c0087f46e9994f9b7cc85d201ec351d4e",
+      "sha256": "e663c2ac43fd09a6c1072afe463c7922ba298c51176933448cefd1d43b674da0",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -99,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Third-person survivor wielding the Machete in dense savanna grass beside red-timber town ruins."
+      "note": "Machete cutting through undergrowth with grass particles."
     },
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "898109e064acff6bed1a5f6a03103aaef5672e13cc069221a79cde21b7881691",
+      "sha256": "ef0f6b4e713e5beb63c55a4f030214f187b0c72cd518a96a9d7ad2b1e8893a5a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -115,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Interior of a ruined oak upper story where dark mossy Rotten Planks break away underfoot, opening a drop to the floor below."
+      "note": "Hole in a plank floor with the player dropping through it."
     },
     {
       "path": "docs/screenshots/street-dusk.png",
       "kind": "capture",
-      "sha256": "85094803736abdb4cbc53c1f8c11e4566c2ae030c7de1861b2b53e237a6ac0f3",
+      "sha256": "862993bfad5acfcd987cba05c023a26bf9815247767362e8af20361bd48de71f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -131,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Retaken single shot via --only street-dusk: sunset jungle street lined with mossy stone ruins and glowing lanterns; survivor with machete faces advancing zombies framed against the setting sun."
+      "note": "Overgrown street at dusk with a Machete carrier and zombies."
     },
     {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "b83a71753e7d6fb01aa2511f0b3bba6a773d8bc88259ea25cad36f7e9f2bae5f",
+      "sha256": "12712cb7f56d124c14f6139ad2ef2b9b996d68974213db025c4f515de73f156f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -147,12 +144,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Daylit deserted plains town square showing ruined brick and timber buildings, dry well, supply cart, and standing lanterns."
+      "note": "Overgrown plains street with dry well, hay cart and lamp posts."
     },
     {
       "path": "docs/screenshots/strongbox-locked.png",
       "kind": "capture",
-      "sha256": "0af436a570bbe4fe105be86abfb317788fe3c45b7a8493d76c4331426d67a40b",
+      "sha256": "9deb1f254f485884cacf042f60e06bdd173e347becc60e75765dd5029826ec67",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -163,12 +160,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Locked iron-banded Strongbox tucked between bookshelves and a barrel inside a ruined oak shop."
+      "note": "Locked iron-bound Strongbox between bookshelves and a barrel."
     },
     {
       "path": "docs/screenshots/strongbox-pry.png",
       "kind": "capture",
-      "sha256": "642d49f9a5fba5cde04aa3010d7fd943ee071cd9e5964aee7a0d4c7e81ec8d0b",
+      "sha256": "b4f6b4d845078da9a4a054b51378b1ff83154dbb9a5171d1eb57969e47edc147",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -179,12 +176,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Two iron-banded Strongboxes flanking a gold bell in a ruined hall, with the right box pried open and loot spilling out."
+      "note": "Locked and pried Strongboxes either side of the town hall bell."
     },
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "54fff0576aeb7afc6aabb72c02927dd1ff238fb3edd858567c5d98a11504ce42",
+      "sha256": "d5669965a2da2289f174158ebe2c36f6f42a4580e962878e1705405c53f30926",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -195,12 +192,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Elevated overview of a deserted desert town with sandstone and terracotta ruins around a central market plaza."
+      "note": "Deserted desert town with market stalls and sandstone ruins."
     },
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "a97a923d6ce596e14e008c69db076c2d5cd7dcea96241616a0d51d8464a14632",
+      "sha256": "a332422f08b7707d5bb4ff13c18ae54eea9c7878f762ec2ccf6d4026c4520181",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -211,12 +208,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Open town hall loot chest UI showing explorer map, golden carrots, emeralds, and book and quill inside the ruined hall."
+      "note": "Open town hall chest showing emeralds, golden carrots and a book."
     },
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "6a78d2b050834b8d798b95cc493212339796e988b862cf51270233c1ab08bcef",
+      "sha256": "397e7910732210d5ef636e3e42a8503b300b781cb3920051d2dc3ce1882d4c09",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -227,12 +224,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Overgrown jungle town engulfed in vines, leaves, and bamboo canopy with mossy timber and stone roofs."
+      "note": "Jungle town with vines and overgrown stone streets."
     },
     {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "0103e9777a6d860bf21fab924e63fe51c4b84d4574a66d2dd11f2e5bc5cbde9a",
+      "sha256": "98ed283130096b1c2672c8844eb0b875d818eb71e6732a00dd95bdffd7fa5e24",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -243,12 +240,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Acacia-timber deserted savanna town with terracotta avenues leading through a central square well toward distant hills."
+      "note": "Savanna town street with a dry well and broken roofs."
     },
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "c6471bee20f11d365908289e8387da50726924303870b21a566729c3bd89ec73",
+      "sha256": "bc3cbdc5b768ad860ed539dfd3d1e249a89198761eea79e2be3d65aa05db847f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -259,12 +256,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Snow-blanketed stone and spruce ruined town centered on abandoned market stalls and icy streets."
+      "note": "Snowy town with market stalls and ruined stone houses."
     },
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "72bb6e055d36b08bac23f070080f2d51519a7f271a189827013a935f3cbf0fe8",
+      "sha256": "9d93d7156a6596b4beaf38475067c99001d7e7a2e9082bcfaf5a4a0f13395638",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -275,7 +272,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Twilight ruined plaza lit by street lanterns where zombies, a zombie villager, and a skeleton wander around the central well."
+      "note": "Zombies, a zombie villager and a skeleton around a plaza well at dusk."
     },
     {
       "path": "media/icon-400.png",
