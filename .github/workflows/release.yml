@@ -30,6 +30,7 @@ jobs:
           distribution: temurin
           java-version: |
             17
+            21
             25
       - name: Verify release inputs
         id: release
@@ -55,7 +56,7 @@ jobs:
         run: |
           set -e
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.20.1:test :fabric:1.20.1:build :fabric:1.20.1:runGameTest
-          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g -Porg.gradle.java.installations.paths="$JAVA_HOME_17_X64" :1.20.1:test :forge:1.20.1:build :forge:1.20.1:runGameTest
+          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.20.1:test :forge:1.20.1:build :forge:1.20.1:runGameTest
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.1:test :fabric:1.21.1:build :fabric:1.21.1:runGameTest
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.1:test :neoforge:1.21.1:build :neoforge:1.21.1:runGameTest
           ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.11:test :fabric:1.21.11:build :fabric:1.21.11:runGameTest

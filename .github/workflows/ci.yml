@@ -48,7 +48,7 @@ jobs:
             gradle.properties
             versions/*/gradle.properties
             gradle/wrapper/gradle-wrapper.properties
-      - run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g -Porg.gradle.java.installations.paths="$JAVA_HOME_17_X64" :${{ matrix.minecraft }}:test ${{ matrix.project }}:build ${{ matrix.project }}:runGameTest
+      - run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :${{ matrix.minecraft }}:test ${{ matrix.project }}:build ${{ matrix.project }}:runGameTest
       - name: Collect the tested mod
         run: |
           set -euo pipefail
