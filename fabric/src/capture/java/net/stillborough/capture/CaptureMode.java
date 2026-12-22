@@ -249,11 +249,11 @@ public final class CaptureMode implements ClientModInitializer {
         }
       }
       case RENDERING -> {
-        if (!surroundingsLoaded(client)) {
+        boolean arrived = client.player.position().distanceTo(scene.stand()) < 8;
+        if (!arrived || !surroundingsLoaded(client)) {
           ticks = 0;
         }
-        boolean rendered = client.levelRenderer.hasRenderedAllSections();
-        if (ticks >= MIN_RENDER_TICKS && rendered || ticks >= MAX_RENDER_TICKS) {
+        if (ticks >= MIN_RENDER_TICKS && viewRendered(client) || ticks >= MAX_RENDER_TICKS) {
           act(client, SHOTS.get(shot).action(), scene);
           actedAt = -1;
           advance(Stage.ACTING);
@@ -271,9 +271,7 @@ public final class CaptureMode implements ClientModInitializer {
         if (actedAt >= 0 && ticks == actedAt + action.delay - SWING_TICKS && action.usesTool()) {
           client.player.swing(InteractionHand.MAIN_HAND);
         }
-        if (actedAt >= 0
-            && ticks >= actedAt + action.delay
-            && client.levelRenderer.hasRenderedAllSections()) {
+        if (actedAt >= 0 && ticks >= actedAt + action.delay && viewRendered(client)) {
           String name = SHOTS.get(shot).name() + ".png";
           Screenshot.grab(
               client.gameDirectory,
@@ -357,6 +355,15 @@ public final class CaptureMode implements ClientModInitializer {
       case VIEW, UNDEAD -> {}
       default -> throw new IllegalStateException("unknown action " + action);
     }
+  }
+
+  /**
+   * The subject's section is drawn and none are queued. An empty queue alone is also true just
+   * after a long teleport, before the renderer has queued anything, which photographs a blank sky.
+   */
+  private static boolean viewRendered(Minecraft client) {
+    return client.levelRenderer.isSectionCompiled(scene.subject())
+        && client.levelRenderer.hasRenderedAllSections();
   }
 
   /** Every chunk in reach is a received full chunk; ClientLevel.hasChunk always returns true. */
