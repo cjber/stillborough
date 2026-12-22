@@ -89,6 +89,8 @@ loom.getForge().mixinConfigs('stillborough.mixins.json')
 
 tasks.withType(JavaExec).configureEach {
     if (name == 'runGameTest') {
+        // Forge 1.20.1 only runs on Java 17, while Gradle itself needs Java 25 for Stonecutter.
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
         doFirst {
             def runDir = layout.buildDirectory.dir('run/gametest').get().asFile
             def eula = new File(runDir, 'eula.txt')

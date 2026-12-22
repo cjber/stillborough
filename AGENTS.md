@@ -4,7 +4,7 @@ A multiloader mod for Minecraft Java Edition 1.20.1, 1.21.1, 1.21.11 and 26.4.1 
 
 ## Commands
 
-- JDK 21 for 1.20.1 to 1.21.11 and JDK 25 for 26.4.1; Gradle wrapper only, one Gradle build at a time with `nice`.
+- JDK 25 or newer runs Gradle (Stonecutter needs it); the Forge 1.20.1 game tests also need JDK 17. Gradle wrapper only, one Gradle build at a time with `nice`.
 - Fast compile, one cell: `./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :fabric:1.21.1:classes :fabric:1.21.1:gametestClasses`.
 - Gate, one cell at a time: `./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :<version>:test :<project>:build :<project>:runGameTest`. Projects are `:fabric:<version>` for every version, `:forge:1.20.1`, and `:neoforge:<version>` for 1.21.1, 1.21.11 and 26.4.1. The CI matrix runs all eight cells: 1.20.1 Fabric and Forge, 1.21.1 Fabric and NeoForge, 1.21.11 Fabric and NeoForge, and 26.4.1 Fabric and NeoForge.
 - Structures: edit `tools/build_structures.py` and run `uv run tools/build_structures.py`; it writes every structure template and the worldgen JSON. Never hand-edit the generated files.
