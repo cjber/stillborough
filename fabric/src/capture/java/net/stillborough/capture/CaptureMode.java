@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -171,11 +172,13 @@ public final class CaptureMode implements ClientModInitializer {
   private int ticks;
   private int actedAt;
   private int shot;
+  private boolean frameDrawn;
   private CompletableFuture<Scene> framing;
 
   @Override
   public void onInitializeClient() {
     ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+    WorldRenderEvents.END.register(context -> frameDrawn = true);
   }
 
   /** The scene the camera is held on, or null before the first one. */
@@ -271,7 +274,22 @@ public final class CaptureMode implements ClientModInitializer {
         if (actedAt >= 0 && ticks == actedAt + action.delay - SWING_TICKS && action.usesTool()) {
           client.player.swing(InteractionHand.MAIN_HAND);
         }
-        if (actedAt >= 0 && ticks >= actedAt + action.delay && viewRendered(client)) {
+        boolean due = actedAt >= 0 && ticks >= actedAt + action.delay;
+        if (action == Action.FALL && actedAt >= 0) {
+          // The survivor is held where the fall has got to, so a slow redraw cannot drop them out
+          // of the frame.
+          if (ticks == actedAt + action.delay) {
+            client.player.setNoGravity(true);
+            client.player.setDeltaMovement(Vec3.ZERO);
+          }
+          // Only a frame drawn after the next tick, which settles the old position that frames are
+          // interpolated from, shows the held pose.
+          if (ticks <= actedAt + action.delay + 1) {
+            frameDrawn = false;
+          }
+          due &= frameDrawn;
+        }
+        if (due && viewRendered(client)) {
           String name = SHOTS.get(shot).name() + ".png";
           Screenshot.grab(
               client.gameDirectory,
@@ -279,6 +297,7 @@ public final class CaptureMode implements ClientModInitializer {
               client.getMainRenderTarget(),
               message -> LOGGER.info("{}: {}", name, message.getString()));
           client.setScreen(null);
+          client.player.setNoGravity(false);
           shot++;
           advance(Stage.NEXT_SHOT);
         }

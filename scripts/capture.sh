@@ -31,6 +31,7 @@ joinedFirstServer:true
 tutorialStep:none
 pauseOnLostFocus:false
 renderDistance:16
+prioritizeChunkUpdates:2
 simulationDistance:8
 graphicsMode:1
 renderClouds:"false"
