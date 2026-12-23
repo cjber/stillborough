@@ -19,6 +19,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.JigsawBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -99,7 +100,6 @@ public final class StillboroughTests {
         square.minY() == ground,
         "city_" + palette + " square floor is at " + square.minY() + ", ground at " + ground);
     // A floor over water with nothing solid below falls in when a worldgen disk turns it loose.
-    // A fallen lamp can widen the square's box past its 17 by 17 floor.
     test.assertTrue(
         start.getPieces().stream()
             .filter(piece -> piece.toString().contains("square_foundation"))
@@ -134,6 +134,35 @@ public final class StillboroughTests {
   }
 
   public void squaresNeverOpenOntoDeadEnds(GameTestHelper test) {
+    // A street only attaches to an exit that faces out of its square's box.
+    for (String palette : PALETTES) {
+      for (String kind : List.of("green", "market", "well")) {
+        String template = "city/" + palette + "/square_" + kind;
+        var size =
+            TestCompat.structureTemplates(test.getLevel())
+                .get(Stillborough.id(template))
+                .orElseThrow()
+                .getSize();
+        for (var jigsaw : TestCompat.infos(test.getLevel(), template, Blocks.JIGSAW)) {
+          var facing = JigsawBlock.getFrontFacing(jigsaw.state());
+          var out = jigsaw.pos().relative(facing);
+          test.assertTrue(
+              facing.getAxis().isVertical()
+                  || out.getX() < 0
+                  || out.getX() >= size.getX()
+                  || out.getZ() < 0
+                  || out.getZ() >= size.getZ(),
+              template
+                  + " is "
+                  + size.getX()
+                  + " by "
+                  + size.getZ()
+                  + ", enclosing its "
+                  + facing
+                  + " exit");
+        }
+      }
+    }
     for (String palette : PALETTES) {
       for (int[] chunk :
           new int[][] {{397509, -599999}, {74, -106}, {4144, -5936}, {5624, -8056}}) {
