@@ -27,7 +27,9 @@ class RecipeUnlockTest {
     for (Path file : files(data.resolve(plural ? "advancements" : "advancement"))) {
       // Only a reward unlocks a recipe: criteria and icons name ids too.
       JsonObject rewards =
-          JsonParser.parseString(Files.readString(file)).getAsJsonObject().getAsJsonObject("rewards");
+          JsonParser.parseString(Files.readString(file))
+              .getAsJsonObject()
+              .getAsJsonObject("rewards");
       if (rewards != null && rewards.has("recipes")) {
         rewards.getAsJsonArray("recipes").forEach(id -> unlocked.add(id.getAsString()));
       }

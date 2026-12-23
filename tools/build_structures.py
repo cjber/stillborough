@@ -1246,7 +1246,10 @@ def square(pal, rng, p, kind):
         # close off the whole town before a single lot is reached.
         street_exit(t, pal, p, x, z, facing, pool="main_streets")
     for x, z in ((2, 2), (14, 2), (2, 14), (14, 14)):
-        lamp(t, pal, rng, x, z, fallen_dir=(1, 0) if rng.random() < 0.25 else None)
+        # A fallen lamp lies towards the middle: one past the edge widens the
+        # template, and a street never attaches to an exit inside its box.
+        toward = (1 if x < 8 else -1, 0)
+        lamp(t, pal, rng, x, z, fallen_dir=toward if rng.random() < 0.25 else None)
     if kind == "well":
         # A dry fountain with a bell that has come down off its frame.
         for x in range(6, 11):
