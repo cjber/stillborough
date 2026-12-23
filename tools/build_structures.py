@@ -1597,6 +1597,7 @@ def homestead(pal, rng, p):
     well(t, pal, rng, 4, 16, dry=pal["flat_roof"])
     paddock(t, pal, rng, 14, 16, 11, 8, pal["animals"][:2])
     cart(t, pal, rng, 9, 20, along_x=True, table="farm_house", tipped=True)
+    t.container(10, 1, 16, "farm_tool_cache")
     path(t, pal, 6, 10, 6, 26)
     path(t, pal, 7, 14, 13, 14)
     return t
