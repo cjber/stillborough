@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-23
+
 ### Added
 
 - Fabric and Forge builds for Minecraft 1.20.1, and Fabric and NeoForge builds for 1.21.1, 1.21.11 and 26.4.1, all from the same source.
