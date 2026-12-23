@@ -10,6 +10,7 @@
 
 - The Crowbar, tool smelting and Rotten Planks recipes now appear in the recipe book once you hold what they are made from.
 - Homesteads have a tool cache, so every farm has a Hatchet. Farms already generated keep their old layout.
+- Town squares sit at ground level instead of one block down, so squares in swamps are no longer flooded. Only newly generated chunks change.
 
 ## [1.3.0] - 2026-12-18
 

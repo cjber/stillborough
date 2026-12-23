@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.stillborough.Stillborough;
@@ -82,6 +83,23 @@ public final class StillboroughTests {
   private static void expectFullTown(GameTestHelper test, String palette, int chunkX, int chunkZ) {
     var start =
         TestCompat.startAt(test.getLevel(), Stillborough.id("city_" + palette), chunkX, chunkZ);
+    var square = start.getPieces().get(0).getBoundingBox();
+    var level = test.getLevel();
+    var source = level.getChunkSource();
+    // The base height is the first free block, so the ground a player walks on is one below it.
+    int ground =
+        source
+                .getGenerator()
+                .getBaseHeight(
+                    (square.minX() + square.maxX()) / 2,
+                    (square.minZ() + square.maxZ()) / 2,
+                    Heightmap.Types.WORLD_SURFACE_WG,
+                    level,
+                    source.getGeneratorState().randomState())
+            - 1;
+    test.assertTrue(
+        square.minY() == ground,
+        "city_" + palette + " square floor is at " + square.minY() + ", ground at " + ground);
     long buildings =
         start.getPieces().stream()
             .map(Object::toString)

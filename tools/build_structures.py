@@ -1760,7 +1760,9 @@ def structure(name, p, pal, start_pool, size, max_distance, dry=False):
             "terrain_adaptation": "beard_thin",
             "start_pool": start_pool,
             "size": size,
-            "start_height": {"absolute": -1},
+            # The start piece sits one block below this height plus the surface, so 0 lays a
+            # town square's floor on the top block, level with its streets. A dry farm keeps -1.
+            "start_height": {"absolute": -1 if dry else 0},
             "project_start_to_heightmap": "WORLD_SURFACE_WG",
             "max_distance_from_center": max_distance,
             "use_expansion_hack": False,
