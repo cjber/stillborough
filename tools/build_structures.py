@@ -302,7 +302,7 @@ class Template:
                 "placement_priority": 0,
                 "selection_priority": 0,
             },
-            orientation=f"{facing}_up",
+            orientation=f"{facing}_north" if facing in ("up", "down") else f"{facing}_up",
         )
 
     def entity(self, x, y, z, entity_id, **data):
@@ -1200,6 +1200,30 @@ def street_end(pal, rng, p):
 # Town squares (the start pieces). 17x17 with up to four street exits.
 
 
+def square_foundation(pal):
+    """The stone layer a square stands on, hung from a jigsaw in the middle of its floor.
+
+    A square on a shore floors the top water block, where vanilla's sand and gravel disks turn
+    the floor into blocks that fall and leave pits. It is a piece of its own because a jigsaw
+    start measures the ground from its lowest layer: a ninth layer in the square's template
+    would leave the streets a block below its floor.
+    """
+    t = Template()
+    block = "sandstone" if pal["ground"] == "sand" else "cobblestone"
+    t.fill(0, 0, 0, 16, 0, 16, block)
+    t.jigsaw(
+        8,
+        0,
+        8,
+        "up",
+        f"{NS}:foundation_top",
+        f"{NS}:foundation",
+        "minecraft:empty",
+        block,
+    )
+    return t
+
+
 def square(pal, rng, p, kind):
     t = Template()
     t.air(0, 1, 0, 16, 8, 16)
@@ -1298,6 +1322,16 @@ def square(pal, rng, p, kind):
             shape="straight",
         )
         cart(t, pal, rng, 6, 3, along_x=True)
+    t.jigsaw(
+        8,
+        0,
+        8,
+        "down",
+        f"{NS}:foundation",
+        f"{NS}:foundation_top",
+        f"{NS}:city/{p}/foundations",
+        t.get(8, 0, 8),
+    )
     return t
 
 
@@ -1760,7 +1794,9 @@ def structure(name, p, pal, start_pool, size, max_distance, dry=False):
             "terrain_adaptation": "beard_thin",
             "start_pool": start_pool,
             "size": size,
-            "start_height": {"absolute": -1},
+            # The start piece sits one block below this height plus the surface, so 0 lays a
+            # town square's floor on the top block, level with its streets. A dry farm keeps -1.
+            "start_height": {"absolute": -1 if dry else 0},
             "project_start_to_heightmap": "WORLD_SURFACE_WG",
             "max_distance_from_center": max_distance,
             "use_expansion_hack": False,
@@ -1781,6 +1817,8 @@ def worldgen():
                 (f"city/{p}/square_green", 2),
             ],
         )
+        square_foundation(pal).save(f"city/{p}/square_foundation")
+        pool(f"city/{p}/foundations", [(f"city/{p}/square_foundation", 1)])
         streets = []
         for kind, weight in (
             ("plain", 6),

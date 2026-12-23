@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "5e133448e9e6047f93446e7d4f7a30944d3497bc8634b4d04ab65166b7c7659d",
+  "input_digest": "79a175d159b2da8d167ea2ea4ed948f189de73778adf060710759786f9e76c3c",
   "digest_scheme": 4,
-  "source_commit": "c0e8ec5e1cd2690a0a2a1ad85ed615a03344a9bd",
+  "source_commit": "33aeb9dd9fb22b168a24307299283626772871c6",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/stillborough/actions/runs/51213382750",
-    "finished_at": "2026-12-23T01:16:01Z"
+    "where": "https://github.com/cjber/stillborough/actions/runs/51268484235",
+    "finished_at": "2026-12-23T07:08:20Z"
   },
   "review": {
     "reviewer": "model:claude-sonnet-5-6",
-    "reviewed_at": "2026-12-23T01:53:34Z",
+    "reviewed_at": "2026-12-23T07:09:20Z",
     "coverage": {
       "verdict": "pass",
-      "note": "The CI gallery matches the shot list in scripts/capture.sh; this branch adds a tool cache to homesteads"
+      "note": "Towns, farms, streets, tools, chest, strongbox, advancement and undead shots cover the README features"
     }
   },
   "images": [
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "e0f0d6ec85345510f30ed893ff51405d0ef2d569e7672442392ab855b7bac79c",
+      "sha256": "e5c20ff54278b99784a30feeb648e3e0e7fcee0477bc8adb01b94344efc45708",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Empty Streets advancement toast over a savanna town square"
+      "note": "Advancement toast over the savanna town square, text readable"
     },
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "ea1f7792314b1278d447e27156bffb412e4e099e134b36b5c87ac26c959a5292",
+      "sha256": "e96bc2ad64d5036c68d045e55625f321086f74f80046866a2a8d5c193b5048d8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Desert homestead with house, fenced crops and scarecrow"
+      "note": "Desert farm with field, fences, house and camel"
     },
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "5895f3c3072db185180e323bec6ef3b88d82aa12cc926370e0565e590ca31eff",
+      "sha256": "6a033c10d65eaa3040444643362917ad75fdfa39dd9e7b32294ecaa12bf1bc8c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Plains homestead with fields and ruined barn"
+      "note": "Plains farmstead with irrigated field and ruined houses"
     },
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "d7d102c45ad9a611adfa5d4d01f931d5d72c4b1ad44b480a64aef674ec7bfc03",
+      "sha256": "0632e5a1312cfa90466ac78d104aeaf9d5291ba2f65686d8bb64d91a4b66d85f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Hatchet felling a tree"
+      "note": "Survivor felling an acacia with the hatchet, savanna town behind"
     },
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "5a0bcc03f760b6db61423563fb33e2e4c30c80249b474e95cd0e3217e04b6325",
+      "sha256": "accb500aefe3b3ea3229f6529514cba5972f3485556257c9b6d95f54b50a3bb7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Machete clearing grass"
+      "note": "Survivor cutting grass with the machete beside a town wall"
     },
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "2187a0c9bb0b39483043492930b52db7eff813fc212e18996ec6d004edea6fd0",
+      "sha256": "f9a76241c0338784d269334907893839d7f70a93cb428bb26af4459dff66d9c8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Floor of Rotten Planks broken open"
+      "note": "Survivor falling through the rotten boards in the town hall"
     },
     {
       "path": "docs/screenshots/street-dusk.png",
       "kind": "capture",
-      "sha256": "f441bfc3ea2c5c87155b16cccf59e3189fd8ec7d021f50bccd17228e57237cf2",
+      "sha256": "4e490fea4c8cb5150f0c1a983bc7f3be8bdac4dd30e404a7041613b0a644355c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Zombies in a jungle town street at dusk"
+      "note": "Survivor with machete facing a zombie in an overgrown jungle town at sunset, lead shot chosen from several angles"
     },
     {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "5ad177e1ed868ac1ba6863d1890a97f0a3f0a3e218d8486efa158e109a9167e2",
+      "sha256": "1ffea4a1030e94755a7672868ff8f5cc629587bba739157f6b3d8e369522c547",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,12 +144,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Overgrown plains town square"
+      "note": "Overgrown plains town square, level with its streets"
     },
     {
       "path": "docs/screenshots/strongbox-locked.png",
       "kind": "capture",
-      "sha256": "e3231c7a17177c53ae19ebd040555f75a9114ef5a2c5f958b58fc405bb901568",
+      "sha256": "0544fc22c99d7c3d9e98337d2c74f875d74116701028d6170fba6095c52f0f42",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,12 +160,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Locked Strongbox between bookshelves"
+      "note": "Strongbox between shelves in a shop"
     },
     {
       "path": "docs/screenshots/strongbox-pry.png",
       "kind": "capture",
-      "sha256": "558887718523801011a1b31daed6e6bb31db7d3e745053204f2a2d6a0a7863df",
+      "sha256": "050dcde9e1870ecd15be8562da108d81ab9637889e938a195b337013439825c7",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -176,12 +176,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Strongbox pried open with loot"
+      "note": "Pried strongbox and bell in the town hall"
     },
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "04c8aef03c687d1865a52da1cc3076b8c35b982e40ad2eecebedc3ef5e7d5b6d",
+      "sha256": "52fc462ee7cecc0eee6794e923e7401fbca9d64014d4266927e1a9be0b3654be",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -192,12 +192,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Desert town from above"
+      "note": "Desert town around its market square"
     },
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "06262230e9e87d537838467828134ea4436b3d70aa78be3c4648c2ac0706d7c1",
+      "sha256": "e6fb7b076b364b62857a28eb481a568bbf2e255332678486fae9f4e2d3314325",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -208,12 +208,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Town hall chest contents"
+      "note": "Town hall chest contents including the farm map"
     },
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "c4b4b59408f4fddb037c24ee6beb0aa40ca8ca6c247fc96e1410728e28ff0e45",
+      "sha256": "79a82599ef4f5b878475688e650d65695b50ecf21128aa8af011402c379fc364",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -224,12 +224,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Jungle town from above"
+      "note": "Jungle town with its overgrown square"
     },
     {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "7cc5cf6ca22f103feeae9abaaf6ba75624e995e49a66eb35052bb831c1c0574b",
+      "sha256": "ff0ebc4a6a1d11513507ce772bb792aa0a6c8151ba939a0dae8bdd5b07431cdd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -240,12 +240,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Savanna town from above"
+      "note": "Savanna town with square and street level"
     },
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "538e292a147bfe258933e54340e17f33ef48166c1ade3822339b5db7720cacdd",
+      "sha256": "b082d5580f9eee005210111bb663bae3498a17cd20fdd368ace063f9b5e85695",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -256,12 +256,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Snowy town from above"
+      "note": "Snowy town and market square"
     },
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "1ba06fd1762df0cee04624fd7021c5c06c7ae8925bd9503324ce5c2f5379597e",
+      "sha256": "cb1a0aaa8635fa6bdfafc3e690590a46438b1130053685f34b5a2bb7a8525d57",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -272,7 +272,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Zombies around a town well at dusk"
+      "note": "Night mobs around the well in a town square at dusk"
     },
     {
       "path": "media/icon-400.png",
@@ -281,7 +281,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Crossed machete and hatchet pixel icon, readable small"
+      "note": "Icon unchanged, crisp at 64 px"
     }
   ]
 }

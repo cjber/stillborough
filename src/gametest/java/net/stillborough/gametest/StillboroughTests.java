@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.stillborough.Stillborough;
@@ -82,6 +83,33 @@ public final class StillboroughTests {
   private static void expectFullTown(GameTestHelper test, String palette, int chunkX, int chunkZ) {
     var start =
         TestCompat.startAt(test.getLevel(), Stillborough.id("city_" + palette), chunkX, chunkZ);
+    var square = start.getPieces().get(0).getBoundingBox();
+    var level = test.getLevel();
+    var source = level.getChunkSource();
+    int ground =
+        source
+            .getGenerator()
+            .getFirstOccupiedHeight(
+                (square.minX() + square.maxX()) / 2,
+                (square.minZ() + square.maxZ()) / 2,
+                Heightmap.Types.WORLD_SURFACE_WG,
+                level,
+                source.getGeneratorState().randomState());
+    test.assertTrue(
+        square.minY() == ground,
+        "city_" + palette + " square floor is at " + square.minY() + ", ground at " + ground);
+    // A floor over water with nothing solid below falls in when a worldgen disk turns it loose.
+    // A fallen lamp can widen the square's box past its 17 by 17 floor.
+    test.assertTrue(
+        start.getPieces().stream()
+            .filter(piece -> piece.toString().contains("square_foundation"))
+            .map(piece -> piece.getBoundingBox())
+            .anyMatch(under ->
+                under.minY() == square.minY() - 1
+                    && under.getXSpan() == 17
+                    && under.getZSpan() == 17
+                    && square.isInside(under.getCenter().above())),
+        "city_" + palette + " at " + chunkX + "," + chunkZ + " has no foundation under its square");
     long buildings =
         start.getPieces().stream()
             .map(Object::toString)
@@ -91,7 +119,7 @@ public final class StillboroughTests {
                     && !piece.contains("crossroads"))
             .count();
     test.assertTrue(
-        start.getPieces().size() >= 6 && buildings >= 2,
+        start.getPieces().size() >= 7 && buildings >= 2,
         "city_"
             + palette
             + " at "

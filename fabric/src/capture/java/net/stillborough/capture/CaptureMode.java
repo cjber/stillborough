@@ -69,14 +69,16 @@ public final class CaptureMode implements ClientModInitializer {
   private static final int LOADED_CHUNKS = 12;
   private static final int MIN_RENDER_TICKS = 200;
   private static final int MAX_RENDER_TICKS = 2400;
-  private static final int MAX_ACTION_TICKS = 200;
+  private static final int MAX_ARRIVAL_TICKS = 6000;
+  // Opening a chest that holds a farm map searches the world for a farm, which stalls the server.
+  private static final int MAX_ACTION_TICKS = 2400;
   private static final int SWING_TICKS = 2;
   private static final int MORNING = 2000;
   private static final int SUNSET = 12560;
   private static final int DUSK = 12700;
   private static final Vec3 UNDERGROWTH = new Vec3(-2505.5, 73, 3423.5);
   private static final Vec3 ACACIA = new Vec3(2741.5, 63, -4220.5);
-  private static final Vec3 STREET = new Vec3(5253.9, 110, -3690.2);
+  private static final Vec3 STREET = new Vec3(5222.9, 111, -3690.7);
 
   /**
    * How far the survivor's body turns from the head to show the Machete; living entities keep it
@@ -85,7 +87,7 @@ public final class CaptureMode implements ClientModInitializer {
   private static final int BODY_TURN = 47;
 
   private static final Site PLAINS = new Site("city_plains", -1093, -983);
-  private static final Site TOWN_HALL = new Site("city_plains", -616, -3662);
+  private static final Site TOWN_HALL = new Site("city_plains", -1576, -1767);
   private static final Site DESERT = new Site("city_desert", 1656, 2760);
   private static final Site SNOWY = new Site("city_snowy", -1028, 282);
   private static final Site SAVANNA = new Site("city_savanna", 2753, -4296);
@@ -101,8 +103,8 @@ public final class CaptureMode implements ClientModInitializer {
           near(
                   "street-dusk",
                   JUNGLE_STREET,
-                  new Vec3(5262, 111.6, -3689.1),
-                  new Vec3(5229.5, 113.6, -3689.5))
+                  new Vec3(5231, 112.8, -3689.5),
+                  new Vec3(5198.5, 114.8, -3689.9))
               .at(SUNSET)
               .doing(Action.SURVIVOR),
           orbit("street-plains", PLAINS, "square_well", 300, 13, 6),
@@ -146,7 +148,7 @@ public final class CaptureMode implements ClientModInitializer {
           inside(
               "strongbox-locked",
               TOWN_HALL,
-              "shop",
+              "/shop",
               new Vec3(5.5, 2.1, 6.4),
               new Vec3(5.5, 1.2, 8.5)));
 
@@ -171,6 +173,7 @@ public final class CaptureMode implements ClientModInitializer {
   private Stage stage = Stage.TITLE;
   private int ticks;
   private int actedAt;
+  private int waited;
   private int shot;
   private boolean frameDrawn;
   private CompletableFuture<Scene> framing;
@@ -255,6 +258,10 @@ public final class CaptureMode implements ClientModInitializer {
         boolean arrived = client.player.position().distanceTo(scene.stand()) < 8;
         if (!arrived || !surroundingsLoaded(client)) {
           ticks = 0;
+          // A stand that moved into a drop or a wall would otherwise hold the run for ever.
+          if (++waited >= MAX_ARRIVAL_TICKS) {
+            throw new IllegalStateException(SHOTS.get(shot).name() + ": never reached the stand");
+          }
         }
         if (ticks >= MIN_RENDER_TICKS && viewRendered(client) || ticks >= MAX_RENDER_TICKS) {
           act(client, SHOTS.get(shot).action(), scene);
@@ -317,6 +324,7 @@ public final class CaptureMode implements ClientModInitializer {
   private void advance(Stage next) {
     stage = next;
     ticks = 0;
+    waited = 0;
   }
 
   private static void pressCreate(CreateWorldScreen screen) {
@@ -485,14 +493,14 @@ public final class CaptureMode implements ClientModInitializer {
    * Dresses the player for the overgrown street, with zombies crossing the sinkhole towards them.
    */
   private static void survivor(MinecraftServer server, ServerLevel world, ServerPlayer player) {
-    for (BlockPos pos : BlockPos.betweenClosed(5233, 109, -3691, 5263, 113, -3687)) {
+    for (BlockPos pos : BlockPos.betweenClosed(5203, 109, -3692, 5232, 114, -3688)) {
       if (world.getBlockState(pos).getBlock() instanceof BushBlock) {
         world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
       }
     }
     // A vine hanging from the canopy over the road is seen edge on here, as a broken line across
     // the sky.
-    for (BlockPos pos : BlockPos.betweenClosed(5234, 112, -3691, 5250, 124, -3690)) {
+    for (BlockPos pos : BlockPos.betweenClosed(5203, 113, -3692, 5219, 125, -3691)) {
       if (world.getBlockState(pos).is(Blocks.VINE)) {
         world.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
       }
@@ -505,9 +513,9 @@ public final class CaptureMode implements ClientModInitializer {
         "item replace entity @a armor.feet with minecraft:leather_boots[dyed_color=2761504]");
     for (Vec3 spot :
         List.of(
-            new Vec3(5248.6, 110, -3688.3),
-            new Vec3(5242.5, 110, -3689.6),
-            new Vec3(5241, 110, -3688.4))) {
+            new Vec3(5217.6, 111, -3688.9),
+            new Vec3(5214.5, 111, -3690.6),
+            new Vec3(5213, 111, -3688.4))) {
       pose(world, EntityType.ZOMBIE, spot, yaw(STREET.subtract(spot)));
     }
   }
