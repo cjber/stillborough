@@ -70,7 +70,8 @@ public final class CaptureMode implements ClientModInitializer {
   private static final int MIN_RENDER_TICKS = 200;
   private static final int MAX_RENDER_TICKS = 2400;
   private static final int MAX_ARRIVAL_TICKS = 6000;
-  private static final int MAX_ACTION_TICKS = 200;
+  // Opening a chest that holds a farm map searches the world for a farm, which stalls the server.
+  private static final int MAX_ACTION_TICKS = 2400;
   private static final int SWING_TICKS = 2;
   private static final int MORNING = 2000;
   private static final int SUNSET = 12560;
@@ -86,7 +87,7 @@ public final class CaptureMode implements ClientModInitializer {
   private static final int BODY_TURN = 47;
 
   private static final Site PLAINS = new Site("city_plains", -1093, -983);
-  private static final Site TOWN_HALL = new Site("city_plains", -616, -3662);
+  private static final Site TOWN_HALL = new Site("city_plains", -1576, -1767);
   private static final Site DESERT = new Site("city_desert", 1656, 2760);
   private static final Site SNOWY = new Site("city_snowy", -1028, 282);
   private static final Site SAVANNA = new Site("city_savanna", 2753, -4296);
@@ -147,7 +148,7 @@ public final class CaptureMode implements ClientModInitializer {
           inside(
               "strongbox-locked",
               TOWN_HALL,
-              "shop",
+              "/shop",
               new Vec3(5.5, 2.1, 6.4),
               new Vec3(5.5, 1.2, 8.5)));
 
