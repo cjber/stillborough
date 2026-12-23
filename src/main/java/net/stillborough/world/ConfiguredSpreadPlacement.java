@@ -140,6 +140,11 @@ public final class ConfiguredSpreadPlacement extends RandomSpreadStructurePlacem
             this.name = name;
         }
 
+        /** The structure set of this kind, and the tag its exploration maps search. */
+        public ResourceLocation id() {
+            return Stillborough.id(this == CITY ? "cities" : "farms");
+        }
+
         public StructureSpread spread(StillboroughConfig config) {
             return this == CITY ? config.cities() : config.farms();
         }

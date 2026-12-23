@@ -3,7 +3,9 @@ package net.stillborough.gametest;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -25,12 +27,18 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
+//? if >=26.4.1 {
+/*import net.minecraft.world.level.ChunkPos;
+*///?}
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.FixedBiomeSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -181,6 +189,15 @@ public final class TestCompat {
         *///?} else {
         return registries.registryOrThrow(Registries.STRUCTURE).get(id);
         //?}
+    }
+
+    public static ChunkGeneratorStructureState structureState(ServerLevel level,
+            Holder<Biome> biome, StructureSet set) {
+        return ChunkGeneratorStructureState.createForFlat(level.getChunkSource().randomState(), 1L,
+//? if >=26.4.1 {
+                /*new ChunkPos(0, 0),
+                *///?}
+                new FixedBiomeSource(biome), Stream.of(Holder.direct(set)));
     }
 
     public static StructureSet structureSet(ServerLevel level, ResourceLocation id) {

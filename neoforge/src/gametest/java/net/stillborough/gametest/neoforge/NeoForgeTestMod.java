@@ -77,6 +77,8 @@ public final class NeoForgeTestMod {
         register(event, environment, "clinic_cellars_spawn_the_local_undead", 200, test::clinicCellarsSpawnTheLocalUndead);
         register(event, environment, "spawn_spacing_comes_from_the_config", 200, test::spawnSpacingComesFromTheConfig);
         register(event, environment, "switched_off_structures_never_start", 200, test::switchedOffStructuresNeverStart);
+        register(event, environment, "switched_off_structures_are_not_searched", 200, test::switchedOffStructuresAreNotSearched);
+        register(event, environment, "switched_off_structures_get_no_maps", 200, test::switchedOffStructuresGetNoMaps);
         register(event, environment, "machete_clears_undergrowth", 200, test::macheteClearsUndergrowth);
         register(event, environment, "tools_behave_like_iron_tools", 200, test::toolsBehaveLikeIronTools);
         register(event, environment, "hatchet_fells_a_tree", 200, test::hatchetFellsATree);
