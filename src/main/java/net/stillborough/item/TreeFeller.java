@@ -54,14 +54,19 @@ public final class TreeFeller {
     if (!originState.is(BlockTags.LOGS)) {
       return 0;
     }
-    List<BlockPos> logs =
-        connectedLogs(
-            world, origin, originState.getBlock(), StillboroughConfig.get().hatchetMaxLogs());
-    // Only a tree has leaves that grew there: log cabins, barns and fences of logs carry
-    // none, or only player-placed (persistent) ones, so they are never felled.
-    if (logs.isEmpty() || logs.stream().noneMatch(log -> touchesNaturalLeaves(world, log))) {
+    Block block = originState.getBlock();
+    int maxLogs = StillboroughConfig.get().hatchetMaxLogs();
+    // Judged on the whole shape, not just the logs one swing takes: a tall tree's crown and a big
+    // wall's bare top both lie beyond the limit.
+    List<BlockPos> shape = connectedLogs(world, origin, block, StillboroughConfig.MAX_HATCHET_LOGS);
+    // Only a tree has foliage that grew at every end of its trunk and branches. One leaf against
+    // a log wall or building leaves its other ends bare, so those are never felled.
+    if (shape.stream().noneMatch(log -> touchesNaturalLeaves(world, log))
+        || shape.stream()
+            .anyMatch(log -> !touchesNaturalLeaves(world, log) && !leadsUp(world, log, block))) {
       return 0;
     }
+    List<BlockPos> logs = shape.subList(0, Math.min(maxLogs, shape.size()));
     int felled = 0;
     for (BlockPos log : logs) {
       // Stop one use short of breaking, so the hatchet never shatters mid-tree.
@@ -104,6 +109,34 @@ public final class TreeFeller {
       }
     }
     return found;
+  }
+
+  /**
+   * True when the trunk or branch carries on upward from this log, either from the log itself or
+   * after running level, as a branch does before it turns up.
+   */
+  private static boolean leadsUp(ServerLevel world, BlockPos log, Block block) {
+    Set<BlockPos> seen = new HashSet<>();
+    ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+    seen.add(log);
+    queue.add(log);
+    while (!queue.isEmpty() && seen.size() <= StillboroughConfig.MAX_HATCHET_LOGS) {
+      BlockPos current = queue.poll();
+      for (BlockPos above :
+          BlockPos.betweenClosed(current.offset(-1, 1, -1), current.offset(1, 1, 1))) {
+        if (world.getBlockState(above).is(block)) {
+          return true;
+        }
+      }
+      for (BlockPos next :
+          BlockPos.betweenClosed(current.offset(-1, 0, -1), current.offset(1, 0, 1))) {
+        BlockPos candidate = next.immutable();
+        if (world.getBlockState(candidate).is(block) && seen.add(candidate)) {
+          queue.add(candidate);
+        }
+      }
+    }
+    return false;
   }
 
   private static boolean touchesNaturalLeaves(ServerLevel world, BlockPos log) {

@@ -114,6 +114,13 @@ public final class NeoForgeGameTests {
     //? if <1.21.11 {
     @GameTest(template = "empty", timeoutTicks = 200)
     //?}
+    public void hatchetFellsVanillaTrees(GameTestHelper helper) {
+        test.hatchetFellsVanillaTrees(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
     public void hatchetStopsBeforeBreaking(GameTestHelper helper) {
         test.hatchetStopsBeforeBreaking(helper);
     }

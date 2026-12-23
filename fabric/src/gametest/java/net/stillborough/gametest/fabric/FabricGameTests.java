@@ -160,6 +160,15 @@ public final class FabricGameTests implements FabricGameTest {
     //?} else {
     /*@net.fabricmc.fabric.api.gametest.v1.GameTest(maxTicks = 200, environment = "stillborough_test:default")
     *///?}
+    public void hatchetFellsVanillaTrees(GameTestHelper helper) {
+        test.hatchetFellsVanillaTrees(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = EMPTY_STRUCTURE, timeoutTicks = 200)
+    //?} else {
+    /*@net.fabricmc.fabric.api.gametest.v1.GameTest(maxTicks = 200, environment = "stillborough_test:default")
+    *///?}
     public void hatchetStopsBeforeBreaking(GameTestHelper helper) {
         test.hatchetStopsBeforeBreaking(helper);
     }
