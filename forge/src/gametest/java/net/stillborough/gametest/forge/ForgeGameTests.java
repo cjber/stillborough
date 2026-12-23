@@ -61,6 +61,16 @@ public final class ForgeGameTests {
   }
 
   @GameTest(template = "empty", timeoutTicks = 200)
+  public void switchedOffStructuresAreNotSearched(GameTestHelper helper) {
+    test.switchedOffStructuresAreNotSearched(helper);
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 200)
+  public void switchedOffStructuresGetNoMaps(GameTestHelper helper) {
+    test.switchedOffStructuresGetNoMaps(helper);
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 200)
   public void macheteClearsUndergrowth(GameTestHelper helper) {
     test.macheteClearsUndergrowth(helper);
   }

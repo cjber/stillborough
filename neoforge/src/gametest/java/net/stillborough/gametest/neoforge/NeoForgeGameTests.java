@@ -65,6 +65,20 @@ public final class NeoForgeGameTests {
     //? if <1.21.11 {
     @GameTest(template = "empty", timeoutTicks = 200)
     //?}
+    public void switchedOffStructuresAreNotSearched(GameTestHelper helper) {
+        test.switchedOffStructuresAreNotSearched(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
+    public void switchedOffStructuresGetNoMaps(GameTestHelper helper) {
+        test.switchedOffStructuresGetNoMaps(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
     public void macheteClearsUndergrowth(GameTestHelper helper) {
         test.macheteClearsUndergrowth(helper);
     }
