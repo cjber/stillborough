@@ -86,17 +86,15 @@ public final class StillboroughTests {
     var square = start.getPieces().get(0).getBoundingBox();
     var level = test.getLevel();
     var source = level.getChunkSource();
-    // The base height is the first free block, so the ground a player walks on is one below it.
     int ground =
         source
-                .getGenerator()
-                .getBaseHeight(
-                    (square.minX() + square.maxX()) / 2,
-                    (square.minZ() + square.maxZ()) / 2,
-                    Heightmap.Types.WORLD_SURFACE_WG,
-                    level,
-                    source.getGeneratorState().randomState())
-            - 1;
+            .getGenerator()
+            .getFirstOccupiedHeight(
+                (square.minX() + square.maxX()) / 2,
+                (square.minZ() + square.maxZ()) / 2,
+                Heightmap.Types.WORLD_SURFACE_WG,
+                level,
+                source.getGeneratorState().randomState());
     test.assertTrue(
         square.minY() == ground,
         "city_" + palette + " square floor is at " + square.minY() + ", ground at " + ground);
