@@ -100,6 +100,19 @@ public final class StillboroughTests {
     test.assertTrue(
         square.minY() == ground,
         "city_" + palette + " square floor is at " + square.minY() + ", ground at " + ground);
+    // A floor over water with nothing solid below falls in when a worldgen disk turns it loose.
+    // A fallen lamp can widen the square's box past its 17 by 17 floor.
+    test.assertTrue(
+        start.getPieces().stream()
+            .filter(piece -> piece.toString().contains("square_foundation"))
+            .map(piece -> piece.getBoundingBox())
+            .anyMatch(
+                under ->
+                    under.minY() == square.minY() - 1
+                        && under.getXSpan() == 17
+                        && under.getZSpan() == 17
+                        && square.isInside(under.getCenter().above())),
+        "city_" + palette + " at " + chunkX + "," + chunkZ + " has no foundation under its square");
     long buildings =
         start.getPieces().stream()
             .map(Object::toString)
