@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Hides switched off placements from structure searches. /locate and exploration maps walk the
- * grid without asking the placement whether a chunk may start one, so a switched off kind would
- * keep the server thread busy for the whole search radius and never be found.
+ * Hides switched off placements from structure searches. /locate and exploration maps walk the grid
+ * without asking the placement whether a chunk may start one, so a switched off kind would keep the
+ * server thread busy for the whole search radius and never be found.
  */
 @Mixin(ChunkGeneratorStructureState.class)
 abstract class ChunkGeneratorStructureStateMixin {
@@ -23,10 +23,9 @@ abstract class ChunkGeneratorStructureStateMixin {
       Holder<Structure> structure, CallbackInfoReturnable<List<StructurePlacement>> info) {
     info.setReturnValue(
         info.getReturnValue().stream()
-            .filter(
-                placement ->
-                    !(placement instanceof ConfiguredSpreadPlacement configured)
-                        || configured.enabled())
+            .filter(placement ->
+                !(placement instanceof ConfiguredSpreadPlacement configured)
+                    || configured.enabled())
             .toList());
   }
 }
