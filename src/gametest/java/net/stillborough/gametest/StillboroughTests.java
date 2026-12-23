@@ -104,12 +104,11 @@ public final class StillboroughTests {
         start.getPieces().stream()
             .filter(piece -> piece.toString().contains("square_foundation"))
             .map(piece -> piece.getBoundingBox())
-            .anyMatch(
-                under ->
-                    under.minY() == square.minY() - 1
-                        && under.getXSpan() == 17
-                        && under.getZSpan() == 17
-                        && square.isInside(under.getCenter().above())),
+            .anyMatch(under ->
+                under.minY() == square.minY() - 1
+                    && under.getXSpan() == 17
+                    && under.getZSpan() == 17
+                    && square.isInside(under.getCenter().above())),
         "city_" + palette + " at " + chunkX + "," + chunkZ + " has no foundation under its square");
     long buildings =
         start.getPieces().stream()
