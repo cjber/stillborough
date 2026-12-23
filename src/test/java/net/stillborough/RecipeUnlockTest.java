@@ -3,12 +3,16 @@ package net.stillborough;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
@@ -19,14 +23,19 @@ class RecipeUnlockTest {
     Path data = directory("/data/stillborough/recipe").getParent();
     boolean plural = Files.isDirectory(data.resolve("recipes"));
     List<Path> recipes = files(data.resolve(plural ? "recipes" : "recipe"));
-    StringBuilder unlocks = new StringBuilder();
+    Set<String> unlocked = new HashSet<>();
     for (Path file : files(data.resolve(plural ? "advancements" : "advancement"))) {
-      unlocks.append(Files.readString(file));
+      // Only a reward unlocks a recipe: criteria and icons name ids too.
+      JsonObject rewards =
+          JsonParser.parseString(Files.readString(file)).getAsJsonObject().getAsJsonObject("rewards");
+      if (rewards != null && rewards.has("recipes")) {
+        rewards.getAsJsonArray("recipes").forEach(id -> unlocked.add(id.getAsString()));
+      }
     }
     assertFalse(recipes.isEmpty());
     for (Path recipe : recipes) {
       String id = "stillborough:" + recipe.getFileName().toString().replace(".json", "");
-      assertTrue(unlocks.indexOf('"' + id + '"') >= 0, id + " has no unlock advancement");
+      assertTrue(unlocked.contains(id), id + " has no unlock advancement");
     }
   }
 
