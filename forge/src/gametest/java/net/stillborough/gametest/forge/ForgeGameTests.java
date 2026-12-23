@@ -96,6 +96,11 @@ public final class ForgeGameTests {
   }
 
   @GameTest(template = "empty", timeoutTicks = 200)
+  public void hatchetFellsVanillaTrees(GameTestHelper helper) {
+    test.hatchetFellsVanillaTrees(helper);
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 200)
   public void hatchetStopsBeforeBreaking(GameTestHelper helper) {
     test.hatchetStopsBeforeBreaking(helper);
   }

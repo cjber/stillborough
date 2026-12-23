@@ -84,6 +84,7 @@ public final class NeoForgeTestMod {
         register(event, environment, "sneaking_cuts_one_log", 200, test::sneakingCutsOneLog);
         register(event, environment, "hatchet_fells_no_more_than_the_configured_logs", 200, test::hatchetFellsNoMoreThanTheConfiguredLogs);
         register(event, environment, "hatchet_spares_buildings", 200, test::hatchetSparesBuildings);
+        register(event, environment, "hatchet_fells_vanilla_trees", 200, test::hatchetFellsVanillaTrees);
         register(event, environment, "hatchet_stops_before_breaking", 200, test::hatchetStopsBeforeBreaking);
         register(event, environment, "cancelled_hatchet_break_does_not_fell", 200, test::cancelledHatchetBreakDoesNotFell);
         register(event, environment, "cancelled_hatchet_break_with_replacement_does_not_fell", 200, test::cancelledHatchetBreakWithReplacementDoesNotFell);

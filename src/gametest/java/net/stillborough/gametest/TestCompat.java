@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -135,6 +136,25 @@ public final class TestCompat {
 
     public static List<ItemStack> rollChest(ServerLevel level, String table, long seed) {
         return rollTable(level, Stillborough.id("chests/" + table), seed);
+    }
+
+    public static boolean placeFeature(ServerLevel level, ResourceLocation id, long seed,
+            BlockPos pos) {
+        RandomSource random = RandomSource.create(seed);
+//? if >=26.4.1 {
+        /*var feature = level.registryAccess().lookupOrThrow(Registries.FEATURE).getValue(id);
+        return feature != null
+                && feature.place(level, level.getChunkSource().getGenerator(), random, pos);
+        *///?} elif >=1.21.11 {
+        /*var feature = level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE)
+                .getValue(id);
+        return feature != null
+                && feature.place(level, level.getChunkSource().getGenerator(), random, pos);
+        *///?} else {
+        var feature = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE).get(id);
+        return feature != null
+                && feature.place(level, level.getChunkSource().getGenerator(), random, pos);
+        //?}
     }
 
     public static StructureTemplateManager structureTemplates(ServerLevel level) {

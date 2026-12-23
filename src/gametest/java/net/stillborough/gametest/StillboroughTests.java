@@ -3,6 +3,7 @@ package net.stillborough.gametest;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -10,6 +11,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -401,6 +403,16 @@ public final class StillboroughTests {
     for (int y = 6; y <= 9; y++) {
       test.setBlock(2, y, 2, Blocks.OAK_LOG);
     }
+    BlockState leaves =
+        Blocks.OAK_LEAVES
+            .defaultBlockState()
+            .setValue(LeavesBlock.PERSISTENT, false)
+            .setValue(LeavesBlock.DISTANCE, 1);
+    for (int x = 1; x <= 3; x++) {
+      for (int z = 1; z <= 3; z++) {
+        test.setBlock(x, 10, z, leaves);
+      }
+    }
     int limit = StillboroughConfig.get().hatchetMaxLogs();
     test.assertTrue(limit == 64, "the default log limit is " + limit);
     var original = StillboroughConfig.get();
@@ -432,7 +444,120 @@ public final class StillboroughTests {
     int felled = TreeFeller.fell(test.getLevel(), test.absolutePos(base), log, null, hatchet);
     test.assertTrue(felled == 0, "a pillar with placed leaves lost " + felled + " logs");
     TestCompat.expectBlock(test, Blocks.OAK_LOG, 2, 2, 2);
+
+    // A 7 by 4 wall with one natural leaf on an end.
+    for (int x = 0; x < 7; x++) {
+      for (int y = 1; y <= 4; y++) {
+        test.setBlock(x, y, 6, Blocks.OAK_LOG);
+      }
+    }
+    test.setBlock(
+        0,
+        5,
+        6,
+        Blocks.OAK_LEAVES
+            .defaultBlockState()
+            .setValue(LeavesBlock.PERSISTENT, false)
+            .setValue(LeavesBlock.DISTANCE, 1));
+    BlockPos cut = new BlockPos(3, 1, 6);
+    BlockState cutLog = test.getBlockState(cut);
+    test.setBlock(cut, Blocks.AIR);
+    felled = TreeFeller.fell(test.getLevel(), test.absolutePos(cut), cutLog, null, hatchet);
+    test.assertTrue(felled == 0, "a wall with one natural leaf lost " + felled + " logs");
     test.succeed();
+  }
+
+  public void hatchetFellsVanillaTrees(GameTestHelper test) {
+    try {
+      growVanillaTrees(test);
+    } catch (IOException e) {
+      throw new java.io.UncheckedIOException(e);
+    }
+    test.succeed();
+  }
+
+  private static void growVanillaTrees(GameTestHelper test) throws IOException {
+    ServerLevel level = test.getLevel();
+    List<String> features =
+        new ArrayList<>(
+            List.of(
+                "oak",
+                "fancy_oak",
+                "birch",
+                "spruce",
+                "pine",
+                "mega_spruce",
+                "mega_pine",
+                "jungle_tree",
+                "mega_jungle_tree",
+                "acacia",
+                "dark_oak",
+                "cherry",
+                "mangrove",
+                "tall_mangrove",
+                "azalea_tree",
+                "swamp_oak"));
+    //? if >=1.21.11 {
+    /*features.add("pale_oak");
+    *///?}
+    BlockPos corner = test.absolutePos(BlockPos.ZERO);
+    var original = StillboroughConfig.get();
+    Path file = Files.createTempFile("stillborough", ".json");
+    List<String> spared = new ArrayList<>();
+    try {
+      // Raise the cap so giant trees are checked at every end.
+      Files.writeString(file, "{\"hatchetMaxLogs\": 512}");
+      StillboroughConfig.load(file);
+      int index = 0;
+      for (String feature : features) {
+        int grown = 0;
+        for (long seed = 0; seed < 20; seed++) {
+          BlockPos base =
+              new BlockPos(corner.getX() + index % 8 * 16, 270, corner.getZ() + index / 8 * 16);
+          index++;
+          // The test world outlives a run, so clear the plot before growing on it.
+          for (BlockPos pos :
+              BlockPos.betweenClosed(base.offset(-7, -3, -7), base.offset(7, 45, 7))) {
+            level.setBlock(
+                pos,
+                (pos.getY() < base.getY() ? Blocks.DIRT : Blocks.AIR).defaultBlockState(),
+                2);
+          }
+          String label = feature + " seed " + seed;
+          if (!TestCompat.placeFeature(level, Compat.id("minecraft", feature), seed, base)) {
+            continue;
+          }
+          grown++;
+          BlockPos trunk = null;
+          for (BlockPos pos :
+              BlockPos.betweenClosed(base.offset(-7, -3, -7), base.offset(7, 45, 7))) {
+            if (level.getBlockState(pos).is(BlockTags.LOGS)
+                && (trunk == null
+                    || pos.getY() < trunk.getY()
+                    || (pos.getY() == trunk.getY() && pos.distSqr(base) < trunk.distSqr(base)))) {
+              trunk = pos.immutable();
+            }
+          }
+          test.assertTrue(trunk != null, label + " grew no logs");
+          BlockState log = level.getBlockState(trunk);
+          level.setBlock(trunk, Blocks.AIR.defaultBlockState(), 3);
+          if (TreeFeller.fell(
+                  level, trunk, log, null, new ItemStack(StillboroughContent.HATCHET.get()))
+              == 0) {
+            spared.add(label);
+          }
+          level
+              .getEntitiesOfClass(ItemEntity.class, new AABB(base).inflate(20), entity -> true)
+              .forEach(ItemEntity::discard);
+        }
+        test.assertTrue(grown > 0, feature + " never grew");
+      }
+    } finally {
+      Files.writeString(file, original.toJson());
+      StillboroughConfig.load(file);
+      Files.delete(file);
+    }
+    test.assertTrue(spared.isEmpty(), "trees left standing: " + spared);
   }
 
   public void hatchetStopsBeforeBreaking(GameTestHelper test) {
