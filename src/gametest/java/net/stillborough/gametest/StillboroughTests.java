@@ -122,7 +122,7 @@ public final class StillboroughTests {
                     && !piece.contains("crossroads"))
             .count();
     test.assertTrue(
-        start.getPieces().size() >= 6 && buildings >= 2,
+        start.getPieces().size() >= 7 && buildings >= 2,
         "city_"
             + palette
             + " at "
