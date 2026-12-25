@@ -229,9 +229,9 @@ jobs:
           ]
           for minecraft_version, loader, java_version in cells:
               resolved = {
-                  "minecraft": exact_ids(minecraft, minecraft_version),
+                  "Minecraft": exact_ids(minecraft, minecraft_version),
                   "loader": loader_ids(loaders, loader),
-                  "java": exact_ids(java, java_version),
+                  "Java": exact_ids(java, java_version),
               }
               missing = [f"{kind} {value}" for kind, value in (
                   ("Minecraft", minecraft_version),
