@@ -61,6 +61,16 @@ public final class ForgeGameTests {
   }
 
   @GameTest(template = "empty", timeoutTicks = 200)
+  public void switchedOffStructuresAreNotSearched(GameTestHelper helper) {
+    test.switchedOffStructuresAreNotSearched(helper);
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 200)
+  public void switchedOffStructuresGetNoMaps(GameTestHelper helper) {
+    test.switchedOffStructuresGetNoMaps(helper);
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 200)
   public void macheteClearsUndergrowth(GameTestHelper helper) {
     test.macheteClearsUndergrowth(helper);
   }
@@ -93,6 +103,11 @@ public final class ForgeGameTests {
   @GameTest(template = "empty", timeoutTicks = 200)
   public void hatchetSparesBuildings(GameTestHelper helper) {
     test.hatchetSparesBuildings(helper);
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 200)
+  public void hatchetFellsVanillaTrees(GameTestHelper helper) {
+    test.hatchetFellsVanillaTrees(helper);
   }
 
   @GameTest(template = "empty", timeoutTicks = 200)

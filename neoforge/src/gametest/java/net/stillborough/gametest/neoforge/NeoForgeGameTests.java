@@ -65,6 +65,20 @@ public final class NeoForgeGameTests {
     //? if <1.21.11 {
     @GameTest(template = "empty", timeoutTicks = 200)
     //?}
+    public void switchedOffStructuresAreNotSearched(GameTestHelper helper) {
+        test.switchedOffStructuresAreNotSearched(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
+    public void switchedOffStructuresGetNoMaps(GameTestHelper helper) {
+        test.switchedOffStructuresGetNoMaps(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
     public void macheteClearsUndergrowth(GameTestHelper helper) {
         test.macheteClearsUndergrowth(helper);
     }
@@ -109,6 +123,13 @@ public final class NeoForgeGameTests {
     //?}
     public void hatchetSparesBuildings(GameTestHelper helper) {
         test.hatchetSparesBuildings(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
+    public void hatchetFellsVanillaTrees(GameTestHelper helper) {
+        test.hatchetFellsVanillaTrees(helper);
     }
 
     //? if <1.21.11 {

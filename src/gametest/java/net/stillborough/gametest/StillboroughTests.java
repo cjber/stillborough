@@ -3,6 +3,7 @@ package net.stillborough.gametest;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -10,6 +11,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -22,6 +24,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JigsawBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -237,10 +240,7 @@ public final class StillboroughTests {
     var config = StillboroughConfig.get();
     for (var setting : ConfiguredSpreadPlacement.Setting.values()) {
       var set =
-          TestCompat.structureSet(
-              level,
-              Stillborough.id(
-                  setting == ConfiguredSpreadPlacement.Setting.CITY ? "cities" : "farms"));
+          TestCompat.structureSet(level, setting.id());
       test.assertTrue(
           set != null && set.structures().size() == PALETTES.size(),
           setting.name() + " structure set must list every palette");
@@ -271,6 +271,63 @@ public final class StillboroughTests {
       test.assertTrue(starts >= 32, setting.name() + " placement found only " + starts + " starts");
     }
     test.succeed();
+  }
+
+  public void switchedOffStructuresAreNotSearched(GameTestHelper test) {
+    for (var setting : ConfiguredSpreadPlacement.Setting.values()) {
+      var set = TestCompat.structureSet(test.getLevel(), setting.id());
+      var structure = set.structures().get(0).structure();
+      for (boolean enabled : new boolean[] {true, false}) {
+        var placement =
+            ConfiguredSpreadPlacement.of(setting, new StructureSpread(enabled, 8, 2), 1234);
+        var state =
+            TestCompat.structureState(
+                test.getLevel(),
+                structure.value().biomes().get(0),
+                new StructureSet(set.structures(), placement));
+        test.assertTrue(
+            state.getPlacementsForStructure(structure).isEmpty() != enabled,
+            setting.name() + " searchable must be " + enabled);
+      }
+    }
+    test.succeed();
+  }
+
+  public void switchedOffStructuresGetNoMaps(GameTestHelper test) {
+    var original = StillboroughConfig.get();
+    Map<String, String> mapChests = Map.of("farms", "city_town_hall", "cities", "farm_house");
+    try {
+      for (var chest : mapChests.entrySet()) {
+        for (boolean enabled : new boolean[] {true, false}) {
+          loadConfig("{\"" + chest.getKey() + "\": {\"enabled\": " + enabled + "}}");
+          int maps = 0;
+          for (long seed = 0; seed < 20; seed++) {
+            maps +=
+                (int)
+                    TestCompat.rollChest(test.getLevel(), chest.getValue(), seed).stream()
+                        .filter(stack -> stack.is(Items.MAP) || stack.is(Items.FILLED_MAP))
+                        .count();
+          }
+          test.assertTrue(
+              maps > 0 == enabled,
+              chest.getValue() + " gave " + maps + " maps with " + chest.getKey() + " " + enabled);
+        }
+      }
+    } finally {
+      loadConfig(original.toJson());
+    }
+    test.succeed();
+  }
+
+  private static void loadConfig(String json) {
+    try {
+      Path file = Files.createTempFile("stillborough", ".json");
+      Files.writeString(file, json);
+      StillboroughConfig.load(file);
+      Files.delete(file);
+    } catch (IOException e) {
+      throw new java.io.UncheckedIOException(e);
+    }
   }
 
   public void macheteClearsUndergrowth(GameTestHelper test) {
@@ -389,25 +446,25 @@ public final class StillboroughTests {
   }
 
   public void hatchetFellsNoMoreThanTheConfiguredLogs(GameTestHelper test) {
-    try {
-      runLogLimitTest(test);
-    } catch (IOException e) {
-      throw new java.io.UncheckedIOException(e);
-    }
-  }
-
-  private static void runLogLimitTest(GameTestHelper test) throws IOException {
     plantTree(test, true);
     for (int y = 6; y <= 9; y++) {
       test.setBlock(2, y, 2, Blocks.OAK_LOG);
     }
+    BlockState leaves =
+        Blocks.OAK_LEAVES
+            .defaultBlockState()
+            .setValue(LeavesBlock.PERSISTENT, false)
+            .setValue(LeavesBlock.DISTANCE, 1);
+    for (int x = 1; x <= 3; x++) {
+      for (int z = 1; z <= 3; z++) {
+        test.setBlock(x, 10, z, leaves);
+      }
+    }
     int limit = StillboroughConfig.get().hatchetMaxLogs();
     test.assertTrue(limit == 64, "the default log limit is " + limit);
     var original = StillboroughConfig.get();
-    Path file = Files.createTempFile("stillborough", ".json");
     try {
-      Files.writeString(file, "{\"hatchetMaxLogs\": 6}");
-      StillboroughConfig.load(file);
+      loadConfig("{\"hatchetMaxLogs\": 6}");
       ItemStack hatchet = new ItemStack(StillboroughContent.HATCHET.get());
       BlockPos base = new BlockPos(2, 1, 2);
       BlockState log = test.getBlockState(base);
@@ -416,9 +473,7 @@ public final class StillboroughTests {
       test.assertTrue(felled == 6, "felled " + felled + " logs with a limit of 6");
       TestCompat.expectBlock(test, Blocks.OAK_LOG, 2, 8, 2);
     } finally {
-      Files.writeString(file, original.toJson());
-      StillboroughConfig.load(file);
-      Files.delete(file);
+      loadConfig(original.toJson());
     }
     test.succeed();
   }
@@ -432,6 +487,118 @@ public final class StillboroughTests {
     int felled = TreeFeller.fell(test.getLevel(), test.absolutePos(base), log, null, hatchet);
     test.assertTrue(felled == 0, "a pillar with placed leaves lost " + felled + " logs");
     TestCompat.expectBlock(test, Blocks.OAK_LOG, 2, 2, 2);
+
+    // A 7 by 4 wall with one natural leaf on an end.
+    for (int x = 0; x < 7; x++) {
+      for (int y = 1; y <= 4; y++) {
+        test.setBlock(x, y, 6, Blocks.OAK_LOG);
+      }
+    }
+    test.setBlock(
+        0,
+        5,
+        6,
+        Blocks.OAK_LEAVES
+            .defaultBlockState()
+            .setValue(LeavesBlock.PERSISTENT, false)
+            .setValue(LeavesBlock.DISTANCE, 1));
+    BlockPos cut = new BlockPos(3, 1, 6);
+    BlockState cutLog = test.getBlockState(cut);
+    test.setBlock(cut, Blocks.AIR);
+    felled = TreeFeller.fell(test.getLevel(), test.absolutePos(cut), cutLog, null, hatchet);
+    test.assertTrue(felled == 0, "a wall with one natural leaf lost " + felled + " logs");
+
+    // A wall bigger than one swing, with the leaf beside the cut: its ends are out of reach.
+    test.setBlock(
+        3,
+        1,
+        5,
+        Blocks.OAK_LEAVES
+            .defaultBlockState()
+            .setValue(LeavesBlock.PERSISTENT, false)
+            .setValue(LeavesBlock.DISTANCE, 1));
+    var original = StillboroughConfig.get();
+    try {
+      loadConfig("{\"hatchetMaxLogs\": 4}");
+      felled = TreeFeller.fell(test.getLevel(), test.absolutePos(cut), cutLog, null, hatchet);
+    } finally {
+      loadConfig(original.toJson());
+    }
+    test.assertTrue(felled == 0, "a wall bigger than the log limit lost " + felled + " logs");
+    test.succeed();
+  }
+
+  public void hatchetFellsVanillaTrees(GameTestHelper test) {
+    ServerLevel level = test.getLevel();
+    List<String> features =
+        new ArrayList<>(
+            List.of(
+                "oak",
+                "fancy_oak",
+                "birch",
+                "spruce",
+                "pine",
+                "mega_spruce",
+                "mega_pine",
+                "jungle_tree",
+                "mega_jungle_tree",
+                "acacia",
+                "dark_oak",
+                "cherry",
+                "mangrove",
+                "tall_mangrove",
+                "azalea_tree",
+                "swamp_oak"));
+    //? if >=1.21.11 {
+    /*features.add("pale_oak");
+    *///?}
+    BlockPos corner = test.absolutePos(BlockPos.ZERO);
+    List<String> spared = new ArrayList<>();
+    int index = 0;
+    for (String feature : features) {
+      int grown = 0;
+      for (long seed = 0; seed < 20; seed++) {
+        BlockPos base =
+            new BlockPos(corner.getX() + index % 8 * 16, 270, corner.getZ() + index / 8 * 16);
+        index++;
+        // The test world outlives a run, so clear the plot before growing on it.
+        for (BlockPos pos :
+            BlockPos.betweenClosed(base.offset(-7, -3, -7), base.offset(7, 45, 7))) {
+          level.setBlock(
+              pos,
+              (pos.getY() < base.getY() ? Blocks.DIRT : Blocks.AIR).defaultBlockState(),
+              2);
+        }
+        String label = feature + " seed " + seed;
+        if (!TestCompat.placeFeature(level, Compat.id("minecraft", feature), seed, base)) {
+          continue;
+        }
+        grown++;
+        BlockPos trunk = null;
+        for (BlockPos pos :
+            BlockPos.betweenClosed(base.offset(-7, -3, -7), base.offset(7, 45, 7))) {
+          if (level.getBlockState(pos).is(BlockTags.LOGS)
+              && (trunk == null
+                  || pos.getY() < trunk.getY()
+                  || (pos.getY() == trunk.getY() && pos.distSqr(base) < trunk.distSqr(base)))) {
+            trunk = pos.immutable();
+          }
+        }
+        test.assertTrue(trunk != null, label + " grew no logs");
+        BlockState log = level.getBlockState(trunk);
+        level.setBlock(trunk, Blocks.AIR.defaultBlockState(), 3);
+        if (TreeFeller.fell(
+                level, trunk, log, null, new ItemStack(StillboroughContent.HATCHET.get()))
+            == 0) {
+          spared.add(label);
+        }
+        level
+            .getEntitiesOfClass(ItemEntity.class, new AABB(base).inflate(20), entity -> true)
+            .forEach(ItemEntity::discard);
+      }
+      test.assertTrue(grown > 0, feature + " never grew");
+    }
+    test.assertTrue(spared.isEmpty(), "trees left standing: " + spared);
     test.succeed();
   }
 
