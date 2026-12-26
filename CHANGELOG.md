@@ -7,7 +7,8 @@
 - Opening a town hall or farmhouse chest could freeze a server while it looked for the map's destination.
 - Maps from town halls and farmhouses no longer search as far away. A chest with nothing in range
   holds no map, instead of a blank one.
-- On Minecraft 26.4.1, those maps now show their destination instead of turning into an empty map when used.
+- On Minecraft 26.4.1, those maps now show their destination. Using one used to give a map of the area
+  around you.
 
 ## [1.4.0] - 2026-12-25
 
