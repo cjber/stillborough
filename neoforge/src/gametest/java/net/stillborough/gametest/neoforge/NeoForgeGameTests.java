@@ -79,6 +79,13 @@ public final class NeoForgeGameTests {
     //? if <1.21.11 {
     @GameTest(template = "empty", timeoutTicks = 200)
     //?}
+    public void farmsCheckTheBiomeBeforeTheGround(GameTestHelper helper) {
+        test.farmsCheckTheBiomeBeforeTheGround(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
     public void macheteClearsUndergrowth(GameTestHelper helper) {
         test.macheteClearsUndergrowth(helper);
     }

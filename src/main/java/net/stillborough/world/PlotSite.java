@@ -33,13 +33,16 @@ public final class PlotSite {
         int sx = Math.min(x, maxX);
         int sz = Math.min(z, maxZ);
         int ground = floor.applyAsInt(sx, sz);
+        low = Math.min(low, ground);
+        high = Math.max(high, ground);
+        if (high - low > MAX_HEIGHT_SPREAD) {
+          return false;
+        }
         if (surface.applyAsInt(sx, sz) > ground) {
           return false;
         }
-        low = Math.min(low, ground);
-        high = Math.max(high, ground);
       }
     }
-    return high - low <= MAX_HEIGHT_SPREAD;
+    return true;
   }
 }

@@ -3,6 +3,7 @@ package net.stillborough.gametest;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -32,6 +33,7 @@ import net.minecraft.world.item.context.UseOnContext;
 *///?}
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.FixedBiomeSource;
 import net.minecraft.world.level.block.Block;
@@ -222,6 +224,18 @@ public final class TestCompat {
 
     public static StructureStart startAt(ServerLevel level, ResourceLocation id, int chunkX,
             int chunkZ) {
+        return generateAt(level, id, chunkX, chunkZ, level, biome -> true, true);
+    }
+
+    public static StructureStart generateAt(ServerLevel level, ResourceLocation id, int chunkX,
+            int chunkZ, LevelHeightAccessor heightAccessor,
+            Predicate<Holder<Biome>> validBiome) {
+        return generateAt(level, id, chunkX, chunkZ, heightAccessor, validBiome, false);
+    }
+
+    private static StructureStart generateAt(ServerLevel level, ResourceLocation id, int chunkX,
+            int chunkZ, LevelHeightAccessor heightAccessor,
+            Predicate<Holder<Biome>> validBiome, boolean unwrapDry) {
         RegistryAccess registries = level.registryAccess();
         ChunkGenerator generator = level.getChunkSource().getGenerator();
         var biomes = generator.getBiomeSource();
@@ -236,19 +250,19 @@ public final class TestCompat {
                 net.minecraft.world.level.levelgen.densityfunction.SamplerContext.builder()
                         .enableCaches().build());
         return holder.value().generate(holder, level.dimension(), registries, generator, biomes,
-                sampler, noise, templates, seed, chunk, level, biome -> true);
+                sampler, noise, templates, seed, chunk, heightAccessor, validBiome);
         *///?} elif >=1.21.11 {
         /*var holder = registries.lookupOrThrow(Registries.STRUCTURE)
                 .getOrThrow(ResourceKey.create(Registries.STRUCTURE, id));
         return holder.value().generate(holder, level.dimension(), registries, generator, biomes,
-                noise, templates, seed, chunk, 0, level, biome -> true);
+                noise, templates, seed, chunk, 0, heightAccessor, validBiome);
         *///?} else {
         Structure structure = registries.registryOrThrow(Registries.STRUCTURE).get(id);
-        if (structure instanceof net.stillborough.world.DryJigsawStructure dry) {
+        if (unwrapDry && structure instanceof net.stillborough.world.DryJigsawStructure dry) {
             structure = dry.jigsaw();
         }
         return structure.generate(registries, generator, biomes, noise, templates, seed, chunk, 0,
-                level, biome -> true);
+                heightAccessor, validBiome);
         //?}
     }
 

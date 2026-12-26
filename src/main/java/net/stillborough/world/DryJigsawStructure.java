@@ -9,6 +9,7 @@ import com.mojang.serialization.MapCodec;
 *///?}
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -56,6 +57,11 @@ public final class DryJigsawStructure extends Structure {
     @Override
     protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
         return jigsaw.findGenerationPoint(context).flatMap(stub -> {
+            // Most farm variants fail the biome check, so reject them before building pieces or
+            // sampling the ground.
+            if (!biomeValid(context, stub.position())) {
+                return Optional.empty();
+            }
             StructurePiecesBuilder pieces = stub.getPiecesBuilder();
             var box = pieces.getBoundingBox();
             var generator = context.chunkGenerator();
@@ -70,6 +76,18 @@ public final class DryJigsawStructure extends Structure {
                     ? Optional.of(new GenerationStub(stub.position(), Either.right(pieces)))
                     : Optional.empty();
         });
+    }
+
+    private static boolean biomeValid(GenerationContext context, BlockPos pos) {
+        int x = QuartPos.fromBlock(pos.getX());
+        int y = QuartPos.fromBlock(pos.getY());
+        int z = QuartPos.fromBlock(pos.getZ());
+//? if >=26.4.1 {
+        /*return context.validBiome().test(context.noiseBiomeResolver().getNoiseBiome(x, y, z));
+        *///?} else {
+        return context.validBiome().test(context.chunkGenerator().getBiomeSource().getNoiseBiome(
+                x, y, z, context.randomState().sampler()));
+        //?}
     }
 
     @Override

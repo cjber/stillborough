@@ -71,6 +71,11 @@ public final class ForgeGameTests {
   }
 
   @GameTest(template = "empty", timeoutTicks = 200)
+  public void farmsCheckTheBiomeBeforeTheGround(GameTestHelper helper) {
+    test.farmsCheckTheBiomeBeforeTheGround(helper);
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 200)
   public void macheteClearsUndergrowth(GameTestHelper helper) {
     test.macheteClearsUndergrowth(helper);
   }
