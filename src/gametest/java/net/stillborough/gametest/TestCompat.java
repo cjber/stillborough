@@ -3,10 +3,14 @@ package net.stillborough.gametest;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
+//? if >=26.4.1 {
+/*import net.minecraft.core.component.DataComponents;
+*///?}
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -17,6 +21,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -26,12 +31,15 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 //? if >=26.4.1 {
 /*import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.saveddata.maps.MapId;
 *///?}
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.FixedBiomeSource;
 import net.minecraft.world.level.block.Block;
@@ -47,7 +55,9 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
@@ -146,6 +156,37 @@ public final class TestCompat {
         return rollTable(level, Stillborough.id("chests/" + table), seed);
     }
 
+    public static boolean isBlankMap(ItemStack stack) {
+//? if >=26.4.1 {
+        /*return stack.is(Items.FILLED_MAP) && !stack.has(DataComponents.MAP_ID) || stack.is(Items.MAP);
+        *///?} else {
+        return stack.is(Items.MAP);
+        //?}
+    }
+
+    /** Runs our map function over a map that already leads somewhere, as after a successful search. */
+    public static ItemStack applyMapFunction(ServerLevel level) {
+        var cities = TagKey.create(Registries.STRUCTURE, Stillborough.id("cities"));
+        LootParams params = new LootParams.Builder(level)
+                .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(BlockPos.ZERO))
+                .create(LootContextParamSets.CHEST);
+//? if >=26.4.1 {
+        /*ItemStack found = new ItemStack(Items.FILLED_MAP);
+        found.set(DataComponents.MAP_ID, new MapId(0));
+        var function = ExplorationMapFunction.makeExplorationMap(
+                level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(cities));
+        *///?} else {
+        ItemStack found = new ItemStack(Items.FILLED_MAP);
+        var function = ExplorationMapFunction.makeExplorationMap().setDestination(cities);
+        //?}
+//? if >=1.21 {
+        LootContext context = new LootContext.Builder(params).create(Optional.empty());
+//?} else {
+        /*LootContext context = new LootContext.Builder(params).create(null);
+        *///?}
+        return function.build().apply(found, context);
+    }
+
     public static boolean placeFeature(ServerLevel level, ResourceLocation id, long seed,
             BlockPos pos) {
         RandomSource random = RandomSource.create(seed);
@@ -222,6 +263,18 @@ public final class TestCompat {
 
     public static StructureStart startAt(ServerLevel level, ResourceLocation id, int chunkX,
             int chunkZ) {
+        return generateAt(level, id, chunkX, chunkZ, level, biome -> true, true);
+    }
+
+    public static StructureStart generateAt(ServerLevel level, ResourceLocation id, int chunkX,
+            int chunkZ, LevelHeightAccessor heightAccessor,
+            Predicate<Holder<Biome>> validBiome) {
+        return generateAt(level, id, chunkX, chunkZ, heightAccessor, validBiome, false);
+    }
+
+    private static StructureStart generateAt(ServerLevel level, ResourceLocation id, int chunkX,
+            int chunkZ, LevelHeightAccessor heightAccessor,
+            Predicate<Holder<Biome>> validBiome, boolean unwrapDry) {
         RegistryAccess registries = level.registryAccess();
         ChunkGenerator generator = level.getChunkSource().getGenerator();
         var biomes = generator.getBiomeSource();
@@ -236,19 +289,19 @@ public final class TestCompat {
                 net.minecraft.world.level.levelgen.densityfunction.SamplerContext.builder()
                         .enableCaches().build());
         return holder.value().generate(holder, level.dimension(), registries, generator, biomes,
-                sampler, noise, templates, seed, chunk, level, biome -> true);
+                sampler, noise, templates, seed, chunk, heightAccessor, validBiome);
         *///?} elif >=1.21.11 {
         /*var holder = registries.lookupOrThrow(Registries.STRUCTURE)
                 .getOrThrow(ResourceKey.create(Registries.STRUCTURE, id));
         return holder.value().generate(holder, level.dimension(), registries, generator, biomes,
-                noise, templates, seed, chunk, 0, level, biome -> true);
+                noise, templates, seed, chunk, 0, heightAccessor, validBiome);
         *///?} else {
         Structure structure = registries.registryOrThrow(Registries.STRUCTURE).get(id);
-        if (structure instanceof net.stillborough.world.DryJigsawStructure dry) {
+        if (unwrapDry && structure instanceof net.stillborough.world.DryJigsawStructure dry) {
             structure = dry.jigsaw();
         }
         return structure.generate(registries, generator, biomes, noise, templates, seed, chunk, 0,
-                level, biome -> true);
+                heightAccessor, validBiome);
         //?}
     }
 

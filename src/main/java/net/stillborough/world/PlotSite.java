@@ -26,20 +26,41 @@ public final class PlotSite {
    */
   public static boolean suitable(
       int minX, int minZ, int maxX, int maxZ, IntBinaryOperator surface, IntBinaryOperator floor) {
+    // Each sample costs a column of noise, so the corners rule out most unsuitable plots first.
+    return dryAndLevel(new int[] {minX, maxX}, new int[] {minZ, maxZ}, surface, floor)
+        && dryAndLevel(grid(minX, maxX), grid(minZ, maxZ), surface, floor);
+  }
+
+  private static boolean dryAndLevel(
+      int[] xs, int[] zs, IntBinaryOperator surface, IntBinaryOperator floor) {
+    int[][] ground = new int[xs.length][zs.length];
     int low = Integer.MAX_VALUE;
     int high = Integer.MIN_VALUE;
-    for (int x = minX; x <= maxX + SAMPLE_STEP - 1; x += SAMPLE_STEP) {
-      for (int z = minZ; z <= maxZ + SAMPLE_STEP - 1; z += SAMPLE_STEP) {
-        int sx = Math.min(x, maxX);
-        int sz = Math.min(z, maxZ);
-        int ground = floor.applyAsInt(sx, sz);
-        if (surface.applyAsInt(sx, sz) > ground) {
+    for (int i = 0; i < xs.length; i++) {
+      for (int j = 0; j < zs.length; j++) {
+        ground[i][j] = floor.applyAsInt(xs[i], zs[j]);
+        low = Math.min(low, ground[i][j]);
+        high = Math.max(high, ground[i][j]);
+        if (high - low > MAX_HEIGHT_SPREAD) {
           return false;
         }
-        low = Math.min(low, ground);
-        high = Math.max(high, ground);
       }
     }
-    return high - low <= MAX_HEIGHT_SPREAD;
+    for (int i = 0; i < xs.length; i++) {
+      for (int j = 0; j < zs.length; j++) {
+        if (surface.applyAsInt(xs[i], zs[j]) > ground[i][j]) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  private static int[] grid(int min, int max) {
+    int[] values = new int[(max - min + SAMPLE_STEP - 1) / SAMPLE_STEP + 1];
+    for (int i = 0; i < values.length; i++) {
+      values[i] = Math.min(min + i * SAMPLE_STEP, max);
+    }
+    return values;
   }
 }

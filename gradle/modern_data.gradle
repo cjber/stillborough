@@ -114,6 +114,10 @@ convertLootFunctions = { node ->
                 convertLootFunctions(copy)
                 copy
             }
+            // The function now writes the destination onto this item instead of swapping it.
+            if (modifiers.any { it.type == 'minecraft:exploration_map' }) {
+                node['name'] = 'minecraft:filled_map'
+            }
             node['modifier'] = modifiers.size() == 1 ? modifiers[0] : modifiers
         }
         node.values().each { convertLootFunctions(it) }

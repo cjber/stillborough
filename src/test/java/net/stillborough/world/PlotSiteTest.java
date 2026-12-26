@@ -36,6 +36,30 @@ class PlotSiteTest {
   }
 
   @Test
+  void steepGroundStopsSamplingEarly() {
+    int[] surfaceCalls = new int[1];
+    int[] floorCalls = new int[1];
+    boolean suitable =
+        PlotSite.suitable(
+            0,
+            0,
+            40,
+            34,
+            (x, z) -> {
+              surfaceCalls[0]++;
+              return 70;
+            },
+            (x, z) -> {
+              floorCalls[0]++;
+              return x == 40 && z == 34 ? 75 : 70;
+            });
+    assertFalse(suitable);
+    assertTrue(
+        floorCalls[0] <= 4 && surfaceCalls[0] == 0,
+        "steep plot sampled " + floorCalls[0] + " floors and " + surfaceCalls[0] + " surfaces");
+  }
+
+  @Test
   void waterOverACornerIsRefused() {
     assertFalse(check(70, 71, 0));
   }

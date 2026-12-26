@@ -72,8 +72,15 @@ public final class NeoForgeGameTests {
     //? if <1.21.11 {
     @GameTest(template = "empty", timeoutTicks = 200)
     //?}
-    public void switchedOffStructuresGetNoMaps(GameTestHelper helper) {
-        test.switchedOffStructuresGetNoMaps(helper);
+    public void mapChestsNeverGiveBlankMaps(GameTestHelper helper) {
+        test.mapChestsNeverGiveBlankMaps(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
+    public void farmsCheckTheBiomeBeforeTheGround(GameTestHelper helper) {
+        test.farmsCheckTheBiomeBeforeTheGround(helper);
     }
 
     //? if <1.21.11 {

@@ -21,7 +21,7 @@ Create a world with structures on and head into a plains, forest, savanna, taiga
 
 ## Towns
 
-Towns grow from a square with a dry well, an empty market or a green, and their streets follow the ground over hills and down to rivers. Along them stand houses, shops, apartments, workshops, clinics, a town hall, ruins and gardens, each with its own loot: food and books in houses, trade goods in shops, iron and rails in workshops, potions in clinics and gold, an enchanted book and a map to the nearest farm in the town hall.
+Towns grow from a square with a dry well, an empty market or a green, and their streets follow the ground over hills and down to rivers. Along them stand houses, shops, apartments, workshops, clinics, a town hall, ruins and gardens, each with its own loot: food and books in houses, trade goods in shops, iron and rails in workshops, potions in clinics and gold, an enchanted book and sometimes a map to the nearest farm in the town hall.
 
 Each biome builds its towns from its own materials:
 
@@ -56,7 +56,7 @@ Some floors are Rotten Planks. They creak and give way a moment after a player o
 
 ## Farms
 
-Abandoned homesteads, farmsteads and crofts sit away from the towns, with overgrown fields, orchards, scarecrows, barns and the odd animal that stayed. A tool cache holds the Hatchet, the cellar holds seeds and the farmhouse has a map to the nearest town.
+Abandoned homesteads, farmsteads and crofts sit away from the towns, with overgrown fields, orchards, scarecrows, barns and the odd animal that stayed. A tool cache holds the Hatchet, the cellar holds seeds and the farmhouse may have a map to the nearest town.
 
 ![A plains farm with a timber barn, a damaged farmhouse, crop beds, a scarecrow and stray animals](docs/screenshots/farm-plains.png)
 

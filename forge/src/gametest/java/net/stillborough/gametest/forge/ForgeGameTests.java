@@ -66,8 +66,13 @@ public final class ForgeGameTests {
   }
 
   @GameTest(template = "empty", timeoutTicks = 200)
-  public void switchedOffStructuresGetNoMaps(GameTestHelper helper) {
-    test.switchedOffStructuresGetNoMaps(helper);
+  public void mapChestsNeverGiveBlankMaps(GameTestHelper helper) {
+    test.mapChestsNeverGiveBlankMaps(helper);
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 200)
+  public void farmsCheckTheBiomeBeforeTheGround(GameTestHelper helper) {
+    test.farmsCheckTheBiomeBeforeTheGround(helper);
   }
 
   @GameTest(template = "empty", timeoutTicks = 200)

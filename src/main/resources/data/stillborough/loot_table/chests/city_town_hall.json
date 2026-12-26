@@ -113,7 +113,7 @@
               "destination": "stillborough:farms",
               "decoration": "minecraft:target_x",
               "zoom": 2,
-              "search_radius": 50,
+              "search_radius": 12,
               "skip_existing_chunks": true
             },
             {

@@ -1,6 +1,7 @@
 package net.stillborough.gametest;
 
 import java.io.IOException;
+import java.lang.reflect.Proxy;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -19,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JigsawBlock;
@@ -293,29 +295,45 @@ public final class StillboroughTests {
     test.succeed();
   }
 
-  public void switchedOffStructuresGetNoMaps(GameTestHelper test) {
-    var original = StillboroughConfig.get();
-    Map<String, String> mapChests = Map.of("farms", "city_town_hall", "cities", "farm_house");
-    try {
-      for (var chest : mapChests.entrySet()) {
-        for (boolean enabled : new boolean[] {true, false}) {
-          loadConfig("{\"" + chest.getKey() + "\": {\"enabled\": " + enabled + "}}");
-          int maps = 0;
-          for (long seed = 0; seed < 20; seed++) {
-            maps +=
-                (int)
-                    TestCompat.rollChest(test.getLevel(), chest.getValue(), seed).stream()
-                        .filter(stack -> stack.is(Items.MAP) || stack.is(Items.FILLED_MAP))
-                        .count();
-          }
-          test.assertTrue(
-              maps > 0 == enabled,
-              chest.getValue() + " gave " + maps + " maps with " + chest.getKey() + " " + enabled);
+  public void mapChestsNeverGiveBlankMaps(GameTestHelper test) {
+    for (String chest : new String[] {"city_town_hall", "farm_house"}) {
+      for (long seed = 0; seed < 20; seed++) {
+        for (ItemStack stack : TestCompat.rollChest(test.getLevel(), chest, seed)) {
+          test.assertFalse(TestCompat.isBlankMap(stack), chest + " gave a blank map");
         }
       }
-    } finally {
-      loadConfig(original.toJson());
     }
+    test.assertFalse(
+        TestCompat.applyMapFunction(test.getLevel()).isEmpty(), "a map with a destination was dropped");
+    test.succeed();
+  }
+
+  public void farmsCheckTheBiomeBeforeTheGround(GameTestHelper test) {
+    ServerLevel level = test.getLevel();
+    BlockPos origin = test.absolutePos(BlockPos.ZERO);
+    int chunkX = origin.getX() >> 4;
+    int chunkZ = origin.getZ() >> 4;
+    int[] calls = new int[2];
+    for (int i = 0; i < 2; i++) {
+      boolean valid = i == 1;
+      int[] count = new int[1];
+      LevelHeightAccessor heights =
+          (LevelHeightAccessor)
+              Proxy.newProxyInstance(
+                  LevelHeightAccessor.class.getClassLoader(),
+                  new Class<?>[] {LevelHeightAccessor.class},
+                  (proxy, method, args) -> {
+                    count[0]++;
+                    return method.invoke(level, args);
+                  });
+      TestCompat.generateAt(
+          level, Stillborough.id("farm_plains"), chunkX, chunkZ, heights, biome -> valid);
+      calls[i] = count[0];
+    }
+    test.assertTrue(calls[1] > 0, "an accepted farm sampled no ground");
+    test.assertTrue(
+        calls[0] < calls[1],
+        "a rejected farm sampled " + calls[0] + " heights against " + calls[1] + " when accepted");
     test.succeed();
   }
 
