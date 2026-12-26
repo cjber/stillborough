@@ -115,7 +115,7 @@ CROWBAR = [
 ]
 
 # The Strongbox and its open twin share one 32x16 sheet: front, back, left and right sides across the top,
-# the lid and the inside below. Block models read it at one pixel per texel (texture_size 32x16).
+# the lid and the inside below. Block models divide UVs by 16 and ignore texture_size, so U 0..16 spans the sheet.
 STRONGBOX_COLOURS = {
     "o": (38, 36, 36),  # outline and shadow
     "w": (104, 76, 50),  # wood

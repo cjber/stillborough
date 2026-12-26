@@ -1,8 +1,4 @@
 {
-  "texture_size": [
-    32,
-    16
-  ],
   "textures": {
     "all": "stillborough:block/strongbox_pried",
     "particle": "stillborough:block/strongbox_pried"
@@ -24,52 +20,52 @@
           "uv": [
             0,
             3,
-            10,
+            5,
             8
           ],
           "texture": "#all"
         },
         "south": {
           "uv": [
-            10,
+            5,
             3,
-            20,
+            10,
             8
           ],
           "texture": "#all"
         },
         "west": {
           "uv": [
-            20,
+            10,
             3,
-            26,
+            13,
             8
           ],
           "texture": "#all"
         },
         "east": {
           "uv": [
-            26,
+            13,
             3,
-            32,
+            16,
             8
           ],
           "texture": "#all"
         },
         "up": {
           "uv": [
-            10,
+            5,
             8,
-            20,
+            10,
             14
           ],
           "texture": "#all"
         },
         "down": {
           "uv": [
-            10,
+            5,
             8,
-            20,
+            10,
             14
           ],
           "texture": "#all"
@@ -101,34 +97,34 @@
           "uv": [
             0,
             0,
-            10,
+            5,
             3
           ],
           "texture": "#all"
         },
         "south": {
           "uv": [
-            10,
+            5,
             0,
-            20,
+            10,
             3
           ],
           "texture": "#all"
         },
         "west": {
           "uv": [
-            20,
+            10,
             0,
-            26,
+            13,
             3
           ],
           "texture": "#all"
         },
         "east": {
           "uv": [
-            26,
+            13,
             0,
-            32,
+            16,
             3
           ],
           "texture": "#all"
@@ -137,16 +133,16 @@
           "uv": [
             0,
             8,
-            10,
+            5,
             14
           ],
           "texture": "#all"
         },
         "down": {
           "uv": [
-            10,
+            5,
             8,
-            20,
+            10,
             14
           ],
           "texture": "#all"
