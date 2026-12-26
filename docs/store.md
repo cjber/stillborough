@@ -6,7 +6,7 @@ Stillborough adds deserted towns and abandoned farms to new Overworld chunks. Se
 
 ## Towns
 
-Towns grow from a square with a dry well, an empty market or a green, and their streets follow the ground over hills and down to rivers. Along them stand houses, shops, apartments, workshops, clinics, a town hall, ruins and gardens, each with its own loot: food and books in houses, trade goods in shops, iron and rails in workshops, potions in clinics and gold, an enchanted book and a map to the nearest farm in the town hall.
+Towns grow from a square with a dry well, an empty market or a green, and their streets follow the ground over hills and down to rivers. Along them stand houses, shops, apartments, workshops, clinics, a town hall, ruins and gardens, each with its own loot: food and books in houses, trade goods in shops, iron and rails in workshops, potions in clinics and gold, an enchanted book and sometimes a map to the nearest farm in the town hall.
 
 Each biome builds its towns from its own materials:
 
