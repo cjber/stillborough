@@ -64,9 +64,9 @@ Some town halls, shops, clinic cellars and farm silos hold a Strongbox: an iron-
 
 The Crowbar is found in workshops and crafted from three iron ingots. Like the other tools it repairs with iron ingots and smelts down to iron nuggets.
 
-![A pried-open Strongbox beside a locked one at the town hall bell](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/strongbox-pry.png)
+![A player holding a Crowbar beside a pried-open Strongbox and a locked one at the town hall bell](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/strongbox-pry.png)
 
-A pried-open Strongbox beside a locked one at the town hall bell.
+A player holding a Crowbar beside a pried-open Strongbox and a locked one at the town hall bell.
 
 ![A locked Strongbox against the wall of a shop](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/strongbox-locked.png)
 
