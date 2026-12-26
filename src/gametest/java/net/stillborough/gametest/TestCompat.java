@@ -8,9 +8,9 @@ import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
-//? if >=26.4.1 {
-/*import net.minecraft.core.component.DataComponents;
-*///?}
+//? if >=1.21 {
+import net.minecraft.core.component.DataComponents;
+//?}
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -154,6 +154,15 @@ public final class TestCompat {
 
     public static List<ItemStack> rollChest(ServerLevel level, String table, long seed) {
         return rollTable(level, Stillborough.id("chests/" + table), seed);
+    }
+
+    public static boolean hasStoredEnchantments(ItemStack stack) {
+//? if >=1.21 {
+        var enchantments = stack.get(DataComponents.STORED_ENCHANTMENTS);
+        return enchantments != null && !enchantments.isEmpty();
+//?} else {
+        /*return !net.minecraft.world.item.EnchantedBookItem.getEnchantments(stack).isEmpty();
+        *///?}
     }
 
     public static boolean isBlankMap(ItemStack stack) {

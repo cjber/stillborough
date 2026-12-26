@@ -210,6 +210,18 @@ public final class StillboroughTests {
             table + " rolled nothing with seed " + seed);
       }
     }
+    List<ItemStack> townHallLoot =
+        TestCompat.rollChest(level, "city_town_hall", 3318185797659316839L);
+    List<ItemStack> enchantedBooks =
+        townHallLoot.stream().filter(stack -> stack.is(Items.ENCHANTED_BOOK)).toList();
+    test.assertTrue(
+        !enchantedBooks.isEmpty(),
+        "city_town_hall rolled no enchanted book with the reported seed");
+    for (ItemStack book : enchantedBooks) {
+      test.assertTrue(
+          TestCompat.hasStoredEnchantments(book),
+          "the town hall enchanted book is blank: " + book);
+    }
     test.succeed();
   }
 
