@@ -143,7 +143,7 @@ public final class CaptureMode implements ClientModInitializer {
                   TOWN_HALL,
                   "town_hall",
                   new Vec3(6.5, 3.55, 10.15),
-                  new Vec3(6.9, 1.6, 12.45))
+                  new Vec3(6.9, 1.8, 12.45))
               .doing(Action.PRY),
           inside(
               "strongbox-locked",
