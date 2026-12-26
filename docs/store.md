@@ -23,7 +23,7 @@ Each biome builds its towns from its own materials:
 
 A sandstone and terracotta town around an empty market, climbing a desert hill.
 
-![The town hall chest, holding a map, golden carrots, emeralds and a book](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-hall-chest.png)
+![A town hall chest with a map to the nearest farm among its loot](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/town-hall-chest.png)
 
 ## Signs of what happened
 
@@ -33,7 +33,7 @@ Carts lie tipped in the road, lamp posts have fallen, barricades block streets a
 
 A town square at street level: a dry well, a fallen lamp post and a tipped hay cart.
 
-![Zombies, a zombie villager and a skeleton in a town square at dusk](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/undead-dusk.png)
+![Zombies and a zombie villager around a dry well at dusk. The mobs were placed for this shot.](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/undead-dusk.png)
 
 Some floors are Rotten Planks. They creak and give way a moment after a player or mob steps on them, and a fall of more than about a block and a half breaks them at once. Sneak to cross safely. Rotten Planks break into sticks.
 
@@ -92,7 +92,7 @@ Jungle towns:
 
 A desert homestead:
 
-![A desert homestead with a cactus patch and dry beds](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-desert.png)
+![A desert homestead with a well, a scarecrow and dry beds](https://raw.githubusercontent.com/cjber/stillborough/main/docs/screenshots/farm-desert.png)
 
 ## Compatibility
 
