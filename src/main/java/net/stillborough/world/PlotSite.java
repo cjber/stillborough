@@ -27,17 +27,18 @@ public final class PlotSite {
   public static boolean suitable(
       int minX, int minZ, int maxX, int maxZ, IntBinaryOperator surface, IntBinaryOperator floor) {
     // Each sample costs a column of noise, so the corners rule out most sloping plots first.
-    if (!level(new int[] {minX, maxX}, new int[] {minZ, maxZ}, floor)) {
+    if (levelGround(new int[] {minX, maxX}, new int[] {minZ, maxZ}, floor) == null) {
       return false;
     }
     int[] xs = grid(minX, maxX);
     int[] zs = grid(minZ, maxZ);
-    if (!level(xs, zs, floor)) {
+    int[][] ground = levelGround(xs, zs, floor);
+    if (ground == null) {
       return false;
     }
-    for (int x : xs) {
-      for (int z : zs) {
-        if (surface.applyAsInt(x, z) > floor.applyAsInt(x, z)) {
+    for (int i = 0; i < xs.length; i++) {
+      for (int j = 0; j < zs.length; j++) {
+        if (surface.applyAsInt(xs[i], zs[j]) > ground[i][j]) {
           return false;
         }
       }
@@ -45,20 +46,22 @@ public final class PlotSite {
     return true;
   }
 
-  private static boolean level(int[] xs, int[] zs, IntBinaryOperator floor) {
+  /** The floor heights at every crossing, or null as soon as they spread too far. */
+  private static int[][] levelGround(int[] xs, int[] zs, IntBinaryOperator floor) {
+    int[][] ground = new int[xs.length][zs.length];
     int low = Integer.MAX_VALUE;
     int high = Integer.MIN_VALUE;
-    for (int x : xs) {
-      for (int z : zs) {
-        int ground = floor.applyAsInt(x, z);
-        low = Math.min(low, ground);
-        high = Math.max(high, ground);
+    for (int i = 0; i < xs.length; i++) {
+      for (int j = 0; j < zs.length; j++) {
+        ground[i][j] = floor.applyAsInt(xs[i], zs[j]);
+        low = Math.min(low, ground[i][j]);
+        high = Math.max(high, ground[i][j]);
         if (high - low > MAX_HEIGHT_SPREAD) {
-          return false;
+          return null;
         }
       }
     }
-    return true;
+    return ground;
   }
 
   private static int[] grid(int min, int max) {

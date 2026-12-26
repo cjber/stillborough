@@ -5,8 +5,8 @@
 ### Fixed
 
 - Opening a town hall or farmhouse chest could freeze a server while it looked for the map's destination.
-- Maps from town halls and farmhouses now only lead somewhere within a few thousand blocks. A chest
-  with nothing that near holds no map, instead of a blank one.
+- Maps from town halls and farmhouses no longer search as far away. A chest with nothing in range
+  holds no map, instead of a blank one.
 
 ## [1.4.0] - 2026-12-25
 
