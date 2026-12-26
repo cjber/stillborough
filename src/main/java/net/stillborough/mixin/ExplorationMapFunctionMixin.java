@@ -35,16 +35,15 @@ abstract class ExplorationMapFunctionMixin {
   @Inject(method = "run", at = @At("RETURN"), cancellable = true)
   private void stillborough$dropMissingMap(
       ItemStack stack, LootContext context, CallbackInfoReturnable<ItemStack> info) {
-    if (!info.getReturnValue().is(Items.MAP)) {
-      return;
-    }
     //? if >=26.4.1 {
-    /*// A map with a destination is still Items.MAP here, told apart by its id.
-    if (info.getReturnValue().has(net.minecraft.core.component.DataComponents.MAP_ID)) {
+    /*if (info.getReturnValue().has(net.minecraft.core.component.DataComponents.MAP_ID)) {
       return;
     }
     var tag = destination.unwrapKey().orElse(null);
     *///?} else {
+    if (!info.getReturnValue().is(Items.MAP)) {
+      return;
+    }
     var tag = destination;
     //?}
     for (var setting : ConfiguredSpreadPlacement.Setting.values()) {

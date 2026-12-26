@@ -158,7 +158,7 @@ public final class TestCompat {
 
     public static boolean isBlankMap(ItemStack stack) {
 //? if >=26.4.1 {
-        /*return stack.is(Items.MAP) && !stack.has(DataComponents.MAP_ID);
+        /*return stack.is(Items.FILLED_MAP) && !stack.has(DataComponents.MAP_ID) || stack.is(Items.MAP);
         *///?} else {
         return stack.is(Items.MAP);
         //?}
@@ -171,8 +171,7 @@ public final class TestCompat {
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(BlockPos.ZERO))
                 .create(LootContextParamSets.CHEST);
 //? if >=26.4.1 {
-        /*// Vanilla leaves a found map as Items.MAP and only adds its id.
-        ItemStack found = new ItemStack(Items.MAP);
+        /*ItemStack found = new ItemStack(Items.FILLED_MAP);
         found.set(DataComponents.MAP_ID, new MapId(0));
         var function = ExplorationMapFunction.makeExplorationMap(
                 level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getOrThrow(cities));
