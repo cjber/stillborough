@@ -51,11 +51,11 @@ class PlotSiteTest {
             },
             (x, z) -> {
               floorCalls[0]++;
-              return x == 0 && z == 0 ? 75 : 70;
+              return x == 40 && z == 34 ? 75 : 70;
             });
     assertFalse(suitable);
     assertTrue(
-        floorCalls[0] == 2 && surfaceCalls[0] == 1,
+        floorCalls[0] <= 4 && surfaceCalls[0] == 0,
         "steep plot sampled " + floorCalls[0] + " floors and " + surfaceCalls[0] + " surfaces");
   }
 

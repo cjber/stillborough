@@ -26,23 +26,46 @@ public final class PlotSite {
    */
   public static boolean suitable(
       int minX, int minZ, int maxX, int maxZ, IntBinaryOperator surface, IntBinaryOperator floor) {
-    int low = Integer.MAX_VALUE;
-    int high = Integer.MIN_VALUE;
-    for (int x = minX; x <= maxX + SAMPLE_STEP - 1; x += SAMPLE_STEP) {
-      for (int z = minZ; z <= maxZ + SAMPLE_STEP - 1; z += SAMPLE_STEP) {
-        int sx = Math.min(x, maxX);
-        int sz = Math.min(z, maxZ);
-        int ground = floor.applyAsInt(sx, sz);
-        low = Math.min(low, ground);
-        high = Math.max(high, ground);
-        if (high - low > MAX_HEIGHT_SPREAD) {
-          return false;
-        }
-        if (surface.applyAsInt(sx, sz) > ground) {
+    // Each sample costs a column of noise, so the corners rule out most sloping plots first.
+    if (!level(new int[] {minX, maxX}, new int[] {minZ, maxZ}, floor)) {
+      return false;
+    }
+    int[] xs = grid(minX, maxX);
+    int[] zs = grid(minZ, maxZ);
+    if (!level(xs, zs, floor)) {
+      return false;
+    }
+    for (int x : xs) {
+      for (int z : zs) {
+        if (surface.applyAsInt(x, z) > floor.applyAsInt(x, z)) {
           return false;
         }
       }
     }
     return true;
+  }
+
+  private static boolean level(int[] xs, int[] zs, IntBinaryOperator floor) {
+    int low = Integer.MAX_VALUE;
+    int high = Integer.MIN_VALUE;
+    for (int x : xs) {
+      for (int z : zs) {
+        int ground = floor.applyAsInt(x, z);
+        low = Math.min(low, ground);
+        high = Math.max(high, ground);
+        if (high - low > MAX_HEIGHT_SPREAD) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  private static int[] grid(int min, int max) {
+    int[] values = new int[(max - min + SAMPLE_STEP - 1) / SAMPLE_STEP + 1];
+    for (int i = 0; i < values.length; i++) {
+      values[i] = Math.min(min + i * SAMPLE_STEP, max);
+    }
+    return values;
   }
 }

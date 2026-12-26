@@ -106,8 +106,8 @@ public final class FabricGameTests implements FabricGameTest {
     //?} else {
     /*@net.fabricmc.fabric.api.gametest.v1.GameTest(maxTicks = 200, environment = "stillborough_test:default")
     *///?}
-    public void switchedOffStructuresGetNoMaps(GameTestHelper helper) {
-        test.switchedOffStructuresGetNoMaps(helper);
+    public void mapChestsNeverGiveBlankMaps(GameTestHelper helper) {
+        test.mapChestsNeverGiveBlankMaps(helper);
     }
 
     //? if <1.21.11 {
