@@ -1,27 +1,27 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "527fb5b4f7e1daea9e3b94b1f2462d669bd526eebb4f80ee7fd9f418aa021902",
+  "input_digest": "78ed079f758a047d6ac76ca5dc6cc910bd78961997cb307b87296427dae02029",
   "digest_scheme": 4,
-  "source_commit": "a1a00f078a754b50d67c43182d1a3c8494c9ec0d",
+  "source_commit": "5fb63f1286259b920629045f2b39df639e3083bf",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "local",
-    "finished_at": "2026-12-26T15:09:14Z"
+    "where": "https://github.com/cjber/stillborough/actions/runs/51967687941",
+    "finished_at": "2026-12-26T15:37:15Z"
   },
   "review": {
-    "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-26T15:09:28Z",
+    "reviewer": "model:claude-opus-5-6",
+    "reviewed_at": "2026-12-26T15:39:21Z",
     "coverage": {
       "verdict": "pass",
-      "note": "Town and farm variants, street encounters, chest loot, both Strongbox states, collapsing floor, tools and the advancement. The jungle encounter reads more clearly than the wider square at thumbnail size."
+      "note": "Towns, farms, the map chest, Strongboxes, tools, planks and advancement are all shown"
     }
   },
   "images": [
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "3fef4014d23232d2f6f8e65fa6c705155622cd25677ecb9bb5232d5132cf620a",
+      "sha256": "0a81f3fb9d9c0f632dbcff5fc32cfe264de32da5b095435f132b8f1980c653cb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Empty Streets toast is legible above the broken square"
+      "note": "Empty Streets toast is legible over the square"
     },
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "9692d37b6e4cebd454073136fd1e07636ba6e3004166d6c98669a40521a3e8f6",
+      "sha256": "510cf6fbd64e15e5b4d126a82d01017e912c695abd41a11d7ff7d726e8447021",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Dry beds, scarecrow and well frame the homestead"
+      "note": "Well, scarecrow and dry beds are all in frame"
     },
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "f71a3305a747fb87a88f90d2ad8697aeff6bb39956ab7ca1e4fe82207536cbf3",
+      "sha256": "418b5dc3ed1bed58df0af9c72691fad3443df67fc95592f48e447f23a048b6a8",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Crop rows and damaged farm buildings stand out against pasture"
+      "note": "Barn, damaged farmhouse, beds and scarecrow read clearly"
     },
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "d727937f5ea73073ab462b94ab3815e1f1db2a8f92a0da7038b70d3bfaeaf68f",
+      "sha256": "b773c1f70047ea3993e5ab56f1b27e9983aaf188012a44016cb0e63a490286d2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Acacia logs drop beside the hatchet swing"
+      "note": "The acacia is mid-fell from its bottom log"
     },
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "ab9529f9228a5be306ba364a5553013b7b1fb1adeda03eeefbaefe69f92e493c",
+      "sha256": "06c8383f403fe1d10ee2b295d53685e26573f1192c10410fb069623b709c395f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Cut grass and seeds show the cleared patch"
+      "note": "The cleared patch shows against the standing grass"
     },
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "40fd9d40ed70bc5b7fa10fab76c401d4005590097a7881dc2c28823e7b2a8bbc",
+      "sha256": "e22e98af3c467a12ffe3e4982705057414ae312eb06e7be4fb012e5219a37a43",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Upper floor opens under the player"
+      "note": "The planks break under the player on the upper floor"
     },
     {
       "path": "docs/screenshots/street-dusk.png",
       "kind": "capture",
-      "sha256": "ddfc4f646a9250233a0fcf59b6daca7c066f74adf7edac3c5236b373943348df",
+      "sha256": "40b88d862d562ff39eccad10b50fdcd23579a268f3c26c066eba45cb3cba910c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -128,12 +128,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Sunset silhouettes the machete and approaching zombie on the jungle street"
+      "note": "Machete in hand on an overgrown jungle street with zombies ahead"
     },
     {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "2a1e553887f9bfe6d7d64e8ff58eb160f08c55fd5cdce9ce9ab5e5646ee479ce",
+      "sha256": "96d1a071f8bc4abbcfadc2a9f4d2f35c6d4b1c0eb03559db1a26ba6649feda8d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -144,12 +144,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Lamp rubble and hay cart flank the dry well"
+      "note": "Dry well, fallen lamp post and tipped hay cart are visible"
     },
     {
       "path": "docs/screenshots/strongbox-locked.png",
       "kind": "capture",
-      "sha256": "bd02c548589cd1f4aa65c1bd31933ebbbe67bd805f122da09696d0fb38b48581",
+      "sha256": "921a53f58656c86eb9aea704dc79cc53e99aaf34a92b2b8537e3ea5bc124e2b1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,12 +160,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The front has a brass latch and a distinct side panel between the shelves."
+      "note": "The locked box stands clear against the shop wall"
     },
     {
       "path": "docs/screenshots/strongbox-pry.png",
       "kind": "capture",
-      "sha256": "5a8b049e7e792f41c6a61b57e181e8f98d4d8e3cf5042a7ea2bc977cb8104b34",
+      "sha256": "1cb4e270a4a887bc80bf1ae05d86afbe36dc4e206a8246b228ccd6521d10eba5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -176,12 +176,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The survivor holds the Crowbar by the box with the brass latch. The other box is pried open with loot on the floor."
+      "note": "The pried lid rises from its rear hinge and shows the inside; the locked box and Crowbar are clear"
     },
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "e2aefbc102193d992a03b1d7c4be964004ebc78aca65a9b01e2011d1d4b6945d",
+      "sha256": "90039d487c1a7d8384def2ebcad820b6730ff1171698c010985a0ee5e9a83cda",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -192,12 +192,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Market canopies anchor the hillside ruins"
+      "note": "Sandstone and terracotta town climbs the hill round its market"
     },
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "f226b6dab324c714e4590b4d3fafdcef428435903a25fbe7a947eb4b9fdfa8d1",
+      "sha256": "a23bb30092d7220388d7f65d9727f2f10c211a953ed3f02f8e5ea4396b55f3f3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -208,12 +208,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "A map, books and emeralds are visible in the chest grid."
+      "note": "The found farm map is in the chest among readable loot"
     },
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "f6ff2f01033b535af9fe34e350085990f596dc90c6bacd652c961002fe42f0a3",
+      "sha256": "9f50636c4ab48cbb33018698c295ab8b9b5333159b0c156e214d38bbe2945678",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -224,12 +224,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Vines cross broken roofs and mossy walls"
+      "note": "Jungle wood, mossy stone and vines fill the frame"
     },
     {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "d5e6449cda0a4d215c39d6d7aaabc8b00ab790a5f72912ec8e7a0afda06a60a5",
+      "sha256": "5f1440efeafc9378e7a5d87b351e42b88a95de9ff55e02d9e5513e1a071b4655",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -240,12 +240,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "River visible beside damaged terracotta roofs"
+      "note": "Broken acacia roofs beside the river"
     },
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "2669c1298b80d0470fa81ce914c147b8e55ae9a50207c47f709b00b02080ed19",
+      "sha256": "505d6b6a8eaacc00a7611eed8b0de3abffdf3b11801aefdcace4475888adf2b2",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -256,12 +256,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Empty stalls in snow between steep spruce roofs"
+      "note": "Spruce houses and stone apartments under snow with the market in the street"
     },
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "fc7ab9d7263e4ab3bec9134aa10862787190bafe7ebea591d47dbac7a253989c",
+      "sha256": "e28204c878e0720622eacc631f3d6359a8a3de7cc828b260fd0a54f66e397934",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -272,7 +272,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Zombie villager to left of the dry well and zombies in foreground"
+      "note": "Zombies and a zombie villager round the dry well are easy to see"
     },
     {
       "path": "media/icon-400.png",
@@ -281,7 +281,7 @@
       "checks": {
         "LOOK-10": "pass"
       },
-      "note": "Crossed pixel tools on olive remain recognizable at small size"
+      "note": "The icon reads clearly at its small size"
     }
   ]
 }
