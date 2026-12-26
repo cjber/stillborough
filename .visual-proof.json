@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "1454f0a95f1c56e13be6fdf0ca347766312a3cb9e955141a994f3df353c74dc2",
+  "input_digest": "527fb5b4f7e1daea9e3b94b1f2462d669bd526eebb4f80ee7fd9f418aa021902",
   "digest_scheme": 4,
-  "source_commit": "a9560a09007ded081819da6291a4d6ded20c7696",
+  "source_commit": "a1a00f078a754b50d67c43182d1a3c8494c9ec0d",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/stillborough/actions/runs/51919135414",
-    "finished_at": "2026-12-26T08:19:47Z"
+    "where": "local",
+    "finished_at": "2026-12-26T15:09:14Z"
   },
   "review": {
     "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-26T13:41:11Z",
+    "reviewed_at": "2026-12-26T15:09:28Z",
     "coverage": {
       "verdict": "pass",
       "note": "Town and farm variants, street encounters, chest loot, both Strongbox states, collapsing floor, tools and the advancement. The jungle encounter reads more clearly than the wider square at thumbnail size."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "bca884bc5a484308ec470f526fa9f8a5c3f67b3695b17f342b8da9b94ad66672",
+      "sha256": "3fef4014d23232d2f6f8e65fa6c705155622cd25677ecb9bb5232d5132cf620a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -37,7 +37,7 @@
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "93ba61d16f338864db6021aa22a3f87d4bf536501123bc404648c17b73f80352",
+      "sha256": "9692d37b6e4cebd454073136fd1e07636ba6e3004166d6c98669a40521a3e8f6",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -53,7 +53,7 @@
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "f280f5a1f39069584cf98fcfda148e8e99150e28e9220810ab532ee725553131",
+      "sha256": "f71a3305a747fb87a88f90d2ad8697aeff6bb39956ab7ca1e4fe82207536cbf3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -69,7 +69,7 @@
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "6ec0aed5997251c1162c10ccbbfacd84ed21c1a18fc6959975c59760ad9a5af3",
+      "sha256": "d727937f5ea73073ab462b94ab3815e1f1db2a8f92a0da7038b70d3bfaeaf68f",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -85,7 +85,7 @@
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "ecb85c4d9a4b93a640641a35f95f917d346bfc149745ecab37aa2ec7a1bdab51",
+      "sha256": "ab9529f9228a5be306ba364a5553013b7b1fb1adeda03eeefbaefe69f92e493c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -101,7 +101,7 @@
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "5dd7291d3e70cd0e967539b14d9c564b157765d354b0d199c674a6be8b31e7df",
+      "sha256": "40fd9d40ed70bc5b7fa10fab76c401d4005590097a7881dc2c28823e7b2a8bbc",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -117,7 +117,7 @@
     {
       "path": "docs/screenshots/street-dusk.png",
       "kind": "capture",
-      "sha256": "ce221e06750a397150f8c96cb09bc24a260ae95aa3a5d838f5086617d1f25898",
+      "sha256": "ddfc4f646a9250233a0fcf59b6daca7c066f74adf7edac3c5236b373943348df",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -133,7 +133,7 @@
     {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "f1fbbed73e46df4e7bb7d8b28cb6f4fecba3a4592e1a6eec2fb985ef93c1f3ba",
+      "sha256": "2a1e553887f9bfe6d7d64e8ff58eb160f08c55fd5cdce9ce9ab5e5646ee479ce",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -149,7 +149,7 @@
     {
       "path": "docs/screenshots/strongbox-locked.png",
       "kind": "capture",
-      "sha256": "af76fff38f9d583a3c0b23695eb8f2daa0f86437def19b88a08a6fb89247fd17",
+      "sha256": "bd02c548589cd1f4aa65c1bd31933ebbbe67bd805f122da09696d0fb38b48581",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,12 +160,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Dark box latch is distinct between the shelves"
+      "note": "The front has a brass latch and a distinct side panel between the shelves."
     },
     {
       "path": "docs/screenshots/strongbox-pry.png",
       "kind": "capture",
-      "sha256": "2687f79ba53ca18aa992c67e713a92dabe85918b3f8cea19a82e178c6e09c1f3",
+      "sha256": "5a8b049e7e792f41c6a61b57e181e8f98d4d8e3cf5042a7ea2bc977cb8104b34",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -176,12 +176,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Bell separates opened and locked boxes"
+      "note": "The survivor holds the Crowbar by the box with the brass latch. The other box is pried open with loot on the floor."
     },
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "63f297a0963c58d49735ef5f340bcf159f915418197e0a2cae987d4587b20e22",
+      "sha256": "e2aefbc102193d992a03b1d7c4be964004ebc78aca65a9b01e2011d1d4b6945d",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -197,7 +197,7 @@
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "11a4a63fa7156598efa7525ed233361d8e5ce5f2595a3ba5bb7a0e2fbf1ae823",
+      "sha256": "f226b6dab324c714e4590b4d3fafdcef428435903a25fbe7a947eb4b9fdfa8d1",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -208,12 +208,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Chest grid shows map and emeralds"
+      "note": "A map, books and emeralds are visible in the chest grid."
     },
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "71c7c229c7032db4c8d46efa1219769eca6210b5c2eb9194e9baa09d82937256",
+      "sha256": "f6ff2f01033b535af9fe34e350085990f596dc90c6bacd652c961002fe42f0a3",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -229,7 +229,7 @@
     {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "cf685c09969f3c0f33b726587662e5f6e0beefdf9f0770daab084c9db8cd9bae",
+      "sha256": "d5e6449cda0a4d215c39d6d7aaabc8b00ab790a5f72912ec8e7a0afda06a60a5",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -245,7 +245,7 @@
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "98908788cbf35890a3f7dd837f320f6ecc2ba260a8c1dd2ba494fc1ae2ffa7a4",
+      "sha256": "2669c1298b80d0470fa81ce914c147b8e55ae9a50207c47f709b00b02080ed19",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -261,7 +261,7 @@
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "e9faaea93aa82aca25d2d7380644e3f5b48385cee28e13d09cf555759a555d1d",
+      "sha256": "fc7ab9d7263e4ab3bec9134aa10862787190bafe7ebea591d47dbac7a253989c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
