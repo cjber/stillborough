@@ -142,8 +142,8 @@ public final class CaptureMode implements ClientModInitializer {
                   "strongbox-pry",
                   TOWN_HALL,
                   "town_hall",
-                  new Vec3(6.4, 2.7, 8.8),
-                  new Vec3(7.0, 1.4, 12.0))
+                  new Vec3(6.5, 3.55, 10.15),
+                  new Vec3(6.9, 1.6, 12.45))
               .doing(Action.PRY),
           inside(
               "strongbox-locked",
@@ -439,7 +439,7 @@ public final class CaptureMode implements ClientModInitializer {
                   local(piece, shot.eye()),
                   local(piece, shot.look()),
                   local(piece, new Vec3(5.5, 1.5, 12.5)),
-                  local(piece, new Vec3(8.6, 1.0, 10.8)));
+                  local(piece, new Vec3(8.4, 1.0, 11.75)));
           case ADVANCEMENT ->
               Scene.of(
                   local(piece, shot.eye()),
