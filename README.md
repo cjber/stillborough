@@ -38,7 +38,7 @@ Each biome builds its towns from its own materials:
 
 A sandstone and terracotta town around an empty market, climbing a desert hill.
 
-![The town hall chest, holding a map, golden carrots, emeralds and a book](docs/screenshots/town-hall-chest.png)
+![A town hall chest with a map to the nearest farm among its loot](docs/screenshots/town-hall-chest.png)
 
 ## Signs of what happened
 
@@ -48,7 +48,7 @@ Carts lie tipped in the road, lamp posts have fallen, barricades block streets a
 
 A town square at street level: a dry well, a fallen lamp post and a tipped hay cart.
 
-![Zombies, a zombie villager and a skeleton in a town square at dusk](docs/screenshots/undead-dusk.png)
+![Zombies and a zombie villager around a dry well at dusk. The mobs were placed for this shot.](docs/screenshots/undead-dusk.png)
 
 Some floors are Rotten Planks. They creak and give way a moment after a player or mob steps on them, and a fall onto them breaks them at once. Sneak to cross safely. Rotten Planks break into sticks.
 
@@ -79,9 +79,9 @@ Some town halls, shops, clinic cellars and farm silos hold a Strongbox: an iron-
 
 The Crowbar is found in workshops and crafted from three iron ingots. Like the other tools it repairs with iron ingots and smelts down to iron nuggets.
 
-![A pried-open Strongbox beside a locked one at the town hall bell](docs/screenshots/strongbox-pry.png)
+![A player holding a Crowbar beside a pried-open Strongbox and a locked one at the town hall bell](docs/screenshots/strongbox-pry.png)
 
-A pried-open Strongbox beside a locked one at the town hall bell.
+A player holding a Crowbar beside a pried-open Strongbox and a locked one at the town hall bell.
 
 ![A locked Strongbox against the wall of a shop](docs/screenshots/strongbox-locked.png)
 
@@ -107,7 +107,7 @@ Jungle towns:
 
 A desert homestead:
 
-![A desert homestead with a cactus patch and dry beds](docs/screenshots/farm-desert.png)
+![A desert homestead with a well, a scarecrow and dry beds](docs/screenshots/farm-desert.png)
 
 ## Configuration
 

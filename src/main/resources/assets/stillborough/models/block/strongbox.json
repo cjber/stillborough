@@ -1,8 +1,4 @@
 {
-  "texture_size": [
-    32,
-    16
-  ],
   "textures": {
     "all": "stillborough:block/strongbox",
     "particle": "stillborough:block/strongbox"
@@ -24,34 +20,34 @@
           "uv": [
             0,
             0,
-            10,
+            5,
             8
           ],
           "texture": "#all"
         },
         "south": {
           "uv": [
-            10,
+            5,
             0,
-            20,
+            10,
             8
           ],
           "texture": "#all"
         },
         "west": {
           "uv": [
-            20,
+            10,
             0,
-            26,
+            13,
             8
           ],
           "texture": "#all"
         },
         "east": {
           "uv": [
-            26,
+            13,
             0,
-            32,
+            16,
             8
           ],
           "texture": "#all"
@@ -60,16 +56,16 @@
           "uv": [
             0,
             8,
-            10,
+            5,
             14
           ],
           "texture": "#all"
         },
         "down": {
           "uv": [
-            10,
+            5,
             8,
-            20,
+            10,
             14
           ],
           "texture": "#all"
