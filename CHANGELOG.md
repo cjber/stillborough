@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-29
+
 ### Fixed
 
 - Opening a town hall or farmhouse chest could freeze a server while it looked for the map's destination.
