@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-30
+
 ### Added
 
 - Play Stillborough on Minecraft 26.3 with Fabric or NeoForge, or on 26.4 with Fabric.
