@@ -123,7 +123,7 @@ public final class Compat {
 
     public static void sendMessage(Player player, net.minecraft.network.chat.Component message,
             boolean overlay) {
-//? if >=26.4.1 {
+//? if >=26.3 {
         /*if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
             serverPlayer.sendSystemMessage(message, overlay);
         } else {

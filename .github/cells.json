@@ -1,0 +1,13 @@
+[
+  { "minecraft": "1.20.1", "loader": "fabric" },
+  { "minecraft": "1.20.1", "loader": "forge" },
+  { "minecraft": "1.21.1", "loader": "fabric" },
+  { "minecraft": "1.21.1", "loader": "neoforge" },
+  { "minecraft": "1.21.11", "loader": "fabric" },
+  { "minecraft": "1.21.11", "loader": "neoforge" },
+  { "minecraft": "26.3", "loader": "fabric" },
+  { "minecraft": "26.3", "loader": "neoforge" },
+  { "minecraft": "26.4", "loader": "fabric", "jar": "26.4.1" },
+  { "minecraft": "26.4.1", "loader": "fabric" },
+  { "minecraft": "26.4.1", "loader": "neoforge" }
+]

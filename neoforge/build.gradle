@@ -6,11 +6,12 @@ plugins {
 }
 
 def minecraftVersion = stonecutter.current.version
-apply plugin: minecraftVersion == '26.4.1' ? 'dev.architectury.loom-no-remap' : 'dev.architectury.loom'
-apply plugin: 'architectury-plugin'
-apply plugin: 'com.gradleup.shadow'
 def versionProps = new Properties()
 rootProject.file("versions/${minecraftVersion}/gradle.properties").withInputStream { versionProps.load(it) }
+def remap = versionProps.mappings != 'none'
+apply plugin: remap ? 'dev.architectury.loom' : 'dev.architectury.loom-no-remap'
+apply plugin: 'architectury-plugin'
+apply plugin: 'com.gradleup.shadow'
 
 group = 'net.stillborough.neoforge'
 version = "${rootProject.mod_version}+${minecraftVersion}"
@@ -36,28 +37,26 @@ repositories {
 
 dependencies {
     minecraft "com.mojang:minecraft:${versionProps.minecraft_version}"
-    if (versionProps.getProperty('mappings', 'mojmap') != 'none') {
+    if (remap) {
         mappings loom.officialMojangMappings()
-    }
-    if (minecraftVersion == '26.4.1') {
-        add('neoForge', "net.neoforged:neoforge:${versionProps.neoforge_loader_version}")
-        common(project(path: ":${minecraftVersion}")) { transitive = false }
-        shadowCommon(project(path: ":${minecraftVersion}")) { transitive = false }
-    } else {
         neoForge "net.neoforged:neoforge:${versionProps.neoforge_loader_version}"
         common(project(path: ":${minecraftVersion}", configuration: 'namedElements')) { transitive = false }
         shadowCommon(project(path: ":${minecraftVersion}", configuration: 'transformProductionNeoForge')) { transitive = false }
+    } else {
+        add('neoForge', "net.neoforged:neoforge:${versionProps.neoforge_loader_version}")
+        common(project(path: ":${minecraftVersion}")) { transitive = false }
+        shadowCommon(project(path: ":${minecraftVersion}")) { transitive = false }
     }
 }
 
 if (versionProps.getProperty('legacy_data') == 'true') {
     apply from: rootProject.file('gradle/legacy_data.gradle')
 }
-if (minecraftVersion == '1.21.11' || minecraftVersion == '26.4.1') {
+if (minecraftVersion == '1.21.11' || minecraftVersion.startsWith('26.')) {
     apply from: rootProject.file('gradle/modern_data.gradle')
 }
 
-def commonProject = rootProject.project(":${minecraftVersion}")
+def commonProject = evaluationDependsOn(":${minecraftVersion}")
 def commonGametest = stonecutter.current.isActive
     ? rootProject.file('src/gametest')
     : commonProject.layout.buildDirectory.dir('generated/stonecutter/gametest').get().asFile

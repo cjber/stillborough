@@ -1,6 +1,6 @@
 package net.stillborough.block;
 
-//? if >=1.21 && <26.4 {
+//? if >=1.21 && <26.3 {
 import com.mojang.serialization.MapCodec;
 //?}
 import net.minecraft.core.BlockPos;
@@ -25,7 +25,7 @@ import net.stillborough.Advancements;
  */
 @SuppressWarnings("deprecation") // Overriding these BlockBehaviour methods is the intended use.
 public final class RottenPlanksBlock extends Block {
-    //? if >=1.21 && <26.4 {
+    //? if >=1.21 && <26.3 {
     public static final MapCodec<RottenPlanksBlock> CODEC = simpleCodec(RottenPlanksBlock::new);
 
     @Override
@@ -99,7 +99,7 @@ public final class RottenPlanksBlock extends Block {
     }
 
     private static net.minecraft.sounds.SoundEvent creakSound() {
-//? if >=26.4.1 {
+//? if >=26.4 {
         /*return SoundEvents.WOODEN_PRESSURE_PLATE_CLICK_ON;
         *///?} else {
         return SoundEvents.WOOD_HIT;

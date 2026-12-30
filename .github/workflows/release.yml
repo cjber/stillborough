@@ -49,15 +49,12 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Build and test every cell
         run: |
-          set -e
-          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.20.1:test :fabric:1.20.1:build :fabric:1.20.1:runGameTest
-          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.20.1:test :forge:1.20.1:build :forge:1.20.1:runGameTest
-          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.1:test :fabric:1.21.1:build :fabric:1.21.1:runGameTest
-          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.1:test :neoforge:1.21.1:build :neoforge:1.21.1:runGameTest
-          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.11:test :fabric:1.21.11:build :fabric:1.21.11:runGameTest
-          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :1.21.11:test :neoforge:1.21.11:build :neoforge:1.21.11:runGameTest
-          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :26.4.1:test :fabric:26.4.1:build :fabric:26.4.1:runGameTest
-          ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :26.4.1:test :neoforge:26.4.1:build :neoforge:26.4.1:runGameTest
+          set -euo pipefail
+          jq -r '.[] | [.minecraft, .loader] | @tsv' .github/cells.json |
+            while read -r mc loader; do
+              ./gradlew --no-daemon --configure-on-demand --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g \
+                ":$mc:test" ":$loader:$mc:build" ":$loader:$mc:runGameTest" </dev/null
+            done
       - name: Collect the release jars
         run: |
           set -euo pipefail
@@ -68,36 +65,10 @@ jobs:
             esac
             cp "$jar" dist/
           done
-          test "$(find dist -name '*.jar' | wc -l)" -eq 8
       - name: Verify the packaged versions
         env:
           VERSION: ${{ steps.release.outputs.version }}
-        run: |
-          set -euo pipefail
-          for cell in fabric:1.20.1 forge:1.20.1 fabric:1.21.1 neoforge:1.21.1 \
-              fabric:1.21.11 neoforge:1.21.11 fabric:26.4.1 neoforge:26.4.1; do
-            loader=${cell%%:*}
-            mc=${cell#*:}
-            jar="dist/stillborough-$loader-$VERSION+$mc.jar"
-            test -f "$jar"
-            expected="$VERSION+$mc"
-            case "$loader" in
-              fabric)
-                test "$(unzip -p "$jar" fabric.mod.json | jq -r .version)" = "$expected"
-                test "$(unzip -p "$jar" fabric.mod.json | jq -r .depends.minecraft)" = "$mc"
-                ;;
-              forge)
-                metadata=$(unzip -p "$jar" META-INF/mods.toml)
-                grep -Fq "version = \"$expected\"" <<< "$metadata"
-                grep -Fq "versionRange = \"[$mc]\"" <<< "$metadata"
-                ;;
-              neoforge)
-                metadata=$(unzip -p "$jar" META-INF/neoforge.mods.toml)
-                grep -Fq "version = \"$expected\"" <<< "$metadata"
-                grep -Fq "versionRange = \"[$mc]\"" <<< "$metadata"
-                ;;
-            esac
-          done
+        run: python3 scripts/verify_jars.py
       - name: Refuse a version CurseForge already lists
         env:
           CURSEFORGE_CORE_API_KEY: ${{ secrets.CURSEFORGE_CORE_API_KEY }}
@@ -128,13 +99,7 @@ jobs:
           project = os.environ["PROJECT_ID"]
           version = os.environ["VERSION"]
           # CurseForge stores the "+" of an uploaded file name as "-".
-          uploads = {name.replace("+", "-") for name in [
-              f"stillborough-{loader}-{version}+{minecraft}.jar"
-              for loader, minecraft in (
-                  ("fabric", "1.20.1"), ("forge", "1.20.1"), ("fabric", "1.21.1"), ("neoforge", "1.21.1"),
-                  ("fabric", "1.21.11"), ("neoforge", "1.21.11"), ("fabric", "26.4.1"), ("neoforge", "26.4.1"),
-              )
-          ]}
+          uploads = {name.replace("+", "-") for name in os.listdir("dist") if name.endswith(".jar")}
           listed, index = [], 0
           while True:
               page = get(f"mods/{project}/files?index={index}&pageSize=50")
@@ -210,17 +175,12 @@ jobs:
           minecraft = versions_of("minecraft")
           loaders = versions_of("modloader")
           java = versions_of("java")
-          cells = [
-              ("1.20.1", "fabric", "Java 17"),
-              ("1.20.1", "forge", "Java 17"),
-              ("1.21.1", "fabric", "Java 21"),
-              ("1.21.1", "neoforge", "Java 21"),
-              ("1.21.11", "fabric", "Java 21"),
-              ("1.21.11", "neoforge", "Java 21"),
-              ("26.4.1", "fabric", "Java 25"),
-              ("26.4.1", "neoforge", "Java 25"),
-          ]
-          for minecraft_version, loader, java_version in cells:
+          with open(".github/cells.json") as stream:
+              cells = json.load(stream)
+          for cell in cells:
+              minecraft_version, loader = cell["minecraft"], cell["loader"]
+              with open(f"versions/{minecraft_version}/gradle.properties") as stream:
+                  java_version = "Java " + next(line.strip().split("=")[1] for line in stream if line.startswith("java_version="))
               resolved = {
                   "Minecraft": exact_ids(minecraft, minecraft_version),
                   "loader": loader_ids(loaders, loader),
@@ -320,7 +280,30 @@ jobs:
           loaders: neoforge
           game-versions: 1.21.11
           java: 21
-      - name: Publish 26.4.1 fabric on CurseForge
+      - name: Publish 26.3 fabric on CurseForge
+        if: steps.curseforge.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/stillborough-fabric-${{ steps.release.outputs.version }}+26.3.jar
+          changelog-file: release-notes.md
+          loaders: fabric
+          game-versions: 26.3
+          java: 25
+          dependencies: fabric-api(required){curseforge:306612}
+      - name: Publish 26.3 neoforge on CurseForge
+        if: steps.curseforge.outputs.present == 'true'
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          curseforge-id: ${{ env.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: dist/stillborough-neoforge-${{ steps.release.outputs.version }}+26.3.jar
+          changelog-file: release-notes.md
+          loaders: neoforge
+          game-versions: 26.3
+          java: 25
+      - name: Publish 26.4 and 26.4.1 fabric on CurseForge
         if: steps.curseforge.outputs.present == 'true'
         uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
         with:
@@ -329,7 +312,9 @@ jobs:
           files: dist/stillborough-fabric-${{ steps.release.outputs.version }}+26.4.1.jar
           changelog-file: release-notes.md
           loaders: fabric
-          game-versions: 26.4.1
+          game-versions: |
+            26.4
+            26.4.1
           java: 25
           dependencies: fabric-api(required){curseforge:306612}
       - name: Publish 26.4.1 neoforge on CurseForge

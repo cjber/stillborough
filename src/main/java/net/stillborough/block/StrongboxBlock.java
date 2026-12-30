@@ -1,6 +1,6 @@
 package net.stillborough.block;
 
-//? if >=1.21 && <26.4 {
+//? if >=1.21 && <26.3 {
 import com.mojang.serialization.MapCodec;
 //?}
 import net.minecraft.core.BlockPos;
@@ -44,7 +44,7 @@ import net.stillborough.compat.Compat;
  */
 @SuppressWarnings("deprecation") // Overriding these BlockBehaviour methods is the intended use.
 public final class StrongboxBlock extends Block {
-    //? if >=1.21 && <26.4 {
+    //? if >=1.21 && <26.3 {
     public static final MapCodec<StrongboxBlock> CODEC = simpleCodec(StrongboxBlock::new);
 
     @Override
@@ -181,7 +181,7 @@ public final class StrongboxBlock extends Block {
     }
 
     private static net.minecraft.sounds.SoundEvent lockedSound() {
-//? if >=26.4.1 {
+//? if >=26.4 {
         /*return SoundEvents.IRON_TRAPDOOR_CLOSE;
         *///?} else {
         return SoundEvents.CHAIN_HIT;
@@ -189,7 +189,7 @@ public final class StrongboxBlock extends Block {
     }
 
     private static net.minecraft.sounds.SoundEvent breakSound() {
-//? if >=26.4.1 {
+//? if >=26.4 {
         /*return SoundEvents.IRON_TRAPDOOR_OPEN;
         *///?} else {
         return SoundEvents.CHAIN_BREAK;

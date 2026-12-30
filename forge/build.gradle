@@ -62,7 +62,7 @@ if (versionProps.getProperty('legacy_data') == 'true') {
     apply from: rootProject.file('gradle/legacy_data.gradle')
 }
 
-def commonProject = rootProject.project(":${minecraftVersion}")
+def commonProject = evaluationDependsOn(":${minecraftVersion}")
 def commonGametest = stonecutter.current.isActive
     ? rootProject.file('src/gametest')
     : commonProject.layout.buildDirectory.dir('generated/stonecutter/gametest').get().asFile

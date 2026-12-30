@@ -23,7 +23,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
-//? if >=26.4.1 {
+//? if >=26.3 {
 /*import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 *///?} else {
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -34,7 +34,7 @@ import net.stillborough.gametest.TestCompat;
 public final class NeoForgeTestMod {
     public NeoForgeTestMod(IEventBus modBus) {
         modBus.addListener(this::onRegisterGameTests);
-//? if >=26.4.1 {
+//? if >=26.3 {
         /*NeoForge.EVENT_BUS.addListener(BreakBlockEvent.class, event -> {
             if (cancelTestBreak(event.getLevel(), event.getPos(), event.getState(), event.getPlayer())) {
                 event.setCanceled(true);

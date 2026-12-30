@@ -82,8 +82,10 @@ public final class DryJigsawStructure extends Structure {
         int x = QuartPos.fromBlock(pos.getX());
         int y = QuartPos.fromBlock(pos.getY());
         int z = QuartPos.fromBlock(pos.getZ());
-//? if >=26.4.1 {
+//? if >=26.4 {
         /*return context.validBiome().test(context.noiseBiomeResolver().getNoiseBiome(x, y, z));
+        *///?} elif >=26.3 {
+        /*return context.validBiome().test(context.biomeResolver().getNoiseBiome(x, y, z));
         *///?} else {
         return context.validBiome().test(context.chunkGenerator().getBiomeSource().getNoiseBiome(
                 x, y, z, context.randomState().sampler()));

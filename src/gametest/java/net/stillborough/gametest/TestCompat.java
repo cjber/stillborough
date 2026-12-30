@@ -33,8 +33,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
-//? if >=26.4.1 {
+//? if >=26.3 {
 /*import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.saveddata.maps.MapId;
 *///?}
 import net.minecraft.world.level.GameType;
@@ -114,7 +115,7 @@ public final class TestCompat {
     }
 
     public static boolean hasTag(Player player, String tag) {
-//? if >=26.4.1 {
+//? if >=26.3 {
         /*return player.entityTags().contains(tag);
         *///?} else {
         return player.getTags().contains(tag);
@@ -166,7 +167,7 @@ public final class TestCompat {
     }
 
     public static boolean isBlankMap(ItemStack stack) {
-//? if >=26.4.1 {
+//? if >=26.3 {
         /*return stack.is(Items.FILLED_MAP) && !stack.has(DataComponents.MAP_ID) || stack.is(Items.MAP);
         *///?} else {
         return stack.is(Items.MAP);
@@ -179,7 +180,7 @@ public final class TestCompat {
         LootParams params = new LootParams.Builder(level)
                 .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(BlockPos.ZERO))
                 .create(LootContextParamSets.CHEST);
-//? if >=26.4.1 {
+//? if >=26.3 {
         /*ItemStack found = new ItemStack(Items.FILLED_MAP);
         found.set(DataComponents.MAP_ID, new MapId(0));
         var function = ExplorationMapFunction.makeExplorationMap(
@@ -199,7 +200,7 @@ public final class TestCompat {
     public static boolean placeFeature(ServerLevel level, ResourceLocation id, long seed,
             BlockPos pos) {
         RandomSource random = RandomSource.create(seed);
-//? if >=26.4.1 {
+//? if >=26.3 {
         /*var feature = level.registryAccess().lookupOrThrow(Registries.FEATURE).getValue(id);
         return feature != null
                 && feature.place(level, level.getChunkSource().getGenerator(), random, pos);
@@ -216,7 +217,7 @@ public final class TestCompat {
     }
 
     public static StructureTemplateManager structureTemplates(ServerLevel level) {
-//? if >=26.4.1 {
+//? if >=26.3 {
         /*return level.getStructureTemplateManager();
         *///?} else {
         return level.getStructureManager();
@@ -244,7 +245,7 @@ public final class TestCompat {
     public static ChunkGeneratorStructureState structureState(ServerLevel level,
             Holder<Biome> biome, StructureSet set) {
         return ChunkGeneratorStructureState.createForFlat(level.getChunkSource().randomState(), 1L,
-//? if >=26.4.1 {
+//? if >=26.3 {
                 /*new ChunkPos(0, 0),
                 *///?}
                 new FixedBiomeSource(biome), Stream.of(Holder.direct(set)));
@@ -263,7 +264,7 @@ public final class TestCompat {
         if (start == null) {
             return false;
         }
-//? if >=26.4.1 {
+//? if >=26.4 {
         /*return !start.getPieces().isEmpty();
         *///?} else {
         return start.isValid();
@@ -291,27 +292,25 @@ public final class TestCompat {
         StructureTemplateManager templates = structureTemplates(level);
         long seed = level.getSeed();
         var chunk = new net.minecraft.world.level.ChunkPos(chunkX, chunkZ);
-//? if >=26.4.1 {
-        /*var holder = registries.lookupOrThrow(Registries.STRUCTURE)
-                .getOrThrow(ResourceKey.create(Registries.STRUCTURE, id));
-        var sampler = noise.createClimateSampler(
-                net.minecraft.world.level.levelgen.densityfunction.SamplerContext.builder()
-                        .enableCaches().build());
-        return holder.value().generate(holder, level.dimension(), registries, generator, biomes,
-                sampler, noise, templates, seed, chunk, heightAccessor, validBiome);
-        *///?} elif >=1.21.11 {
+//? if >=1.21.11 {
         /*var holder = registries.lookupOrThrow(Registries.STRUCTURE)
                 .getOrThrow(ResourceKey.create(Registries.STRUCTURE, id));
         return holder.value().generate(holder, level.dimension(), registries, generator, biomes,
-                noise, templates, seed, chunk, 0, heightAccessor, validBiome);
         *///?} else {
         Structure structure = registries.registryOrThrow(Registries.STRUCTURE).get(id);
         if (unwrapDry && structure instanceof net.stillborough.world.DryJigsawStructure dry) {
             structure = dry.jigsaw();
         }
-        return structure.generate(registries, generator, biomes, noise, templates, seed, chunk, 0,
-                heightAccessor, validBiome);
+        return structure.generate(registries, generator, biomes,
         //?}
+//? if >=26.3 {
+                /*noise.createClimateSampler(SamplerContext.builder().enableCaches().build()),
+                *///?}
+                noise, templates, seed, chunk,
+//? if <26.4 {
+                0,
+//?}
+                heightAccessor, validBiome);
     }
 
     public static boolean recipePresent(ServerLevel level, ResourceLocation id) {

@@ -13,7 +13,7 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
-//? if <26.4.1 {
+//? if <26.3 {
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 //?}
@@ -41,7 +41,7 @@ public final class ConfiguredSpreadPlacement extends RandomSpreadStructurePlacem
                     .and(Setting.CODEC.fieldOf("setting").forGetter(placement -> placement.setting))
                     .apply(instance, ConfiguredSpreadPlacement::new));
     *///?}
-//? if <26.4.1 {
+//? if <26.3 {
     public static final StructurePlacementType<ConfiguredSpreadPlacement> TYPE = () -> CODEC;
 //?}
 
@@ -49,7 +49,7 @@ public final class ConfiguredSpreadPlacement extends RandomSpreadStructurePlacem
     private final boolean enabled;
 
     private ConfiguredSpreadPlacement(Vec3i locateOffset,
-//? if >=26.4.1 {
+//? if >=26.3 {
             /*net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement.FrequencyReductionMethod frequencyReductionMethod,
             float frequency, int salt,
             Optional<net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement.ExclusionZone> exclusionZone,
@@ -63,7 +63,7 @@ public final class ConfiguredSpreadPlacement extends RandomSpreadStructurePlacem
     }
 
     private ConfiguredSpreadPlacement(Vec3i locateOffset,
-//? if >=26.4.1 {
+//? if >=26.3 {
             /*net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement.FrequencyReductionMethod frequencyReductionMethod,
             float frequency, int salt,
             Optional<net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement.ExclusionZone> exclusionZone,
@@ -81,7 +81,7 @@ public final class ConfiguredSpreadPlacement extends RandomSpreadStructurePlacem
     /** A placement for {@code setting} that reads {@code spread} instead of the config file. */
     public static ConfiguredSpreadPlacement of(Setting setting, StructureSpread spread, int salt) {
         return new ConfiguredSpreadPlacement(Vec3i.ZERO,
-//? if >=26.4.1 {
+//? if >=26.3 {
                 /*net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement.FrequencyReductionMethod.DEFAULT,
                 1.0F, salt, Optional.empty(), setting, spread);
         *///?} else {
@@ -106,14 +106,14 @@ public final class ConfiguredSpreadPlacement extends RandomSpreadStructurePlacem
 
     public static void register() {
         Platform.get().registerStructurePlacement(Stillborough.id("configured_spread"),
-//? if >=26.4.1 {
+//? if >=26.3 {
                 /*CODEC);
                 *///?} else {
                 TYPE);
                 //?}
     }
 
-//? if >=26.4.1 {
+//? if >=26.3 {
     /*@Override
     @SuppressWarnings("unchecked")
     public MapCodec<RandomSpreadStructurePlacement> codec() {

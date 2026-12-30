@@ -1,6 +1,6 @@
 package net.stillborough.mixin;
 
-//? if >=26.4.1 {
+//? if >=26.3 {
 /*import net.minecraft.core.HolderSet;
 *///?}
 import net.minecraft.core.registries.Registries;
@@ -24,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(ExplorationMapFunction.class)
 abstract class ExplorationMapFunctionMixin {
-  //? if >=26.4.1 {
+  //? if >=26.3 {
   /*@Shadow @Final private HolderSet<Structure> destination;
   *///?} else if >=1.21 {
   @Shadow @Final private TagKey<Structure> destination;
@@ -35,7 +35,7 @@ abstract class ExplorationMapFunctionMixin {
   @Inject(method = "run", at = @At("RETURN"), cancellable = true)
   private void stillborough$dropMissingMap(
       ItemStack stack, LootContext context, CallbackInfoReturnable<ItemStack> info) {
-    //? if >=26.4.1 {
+    //? if >=26.3 {
     /*if (info.getReturnValue().has(net.minecraft.core.component.DataComponents.MAP_ID)) {
       return;
     }

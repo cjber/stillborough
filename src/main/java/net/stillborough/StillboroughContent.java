@@ -119,7 +119,7 @@ public final class StillboroughContent {
 
     private static BlockBehaviour.Properties withSound(BlockBehaviour.Properties properties,
             boolean wood) {
-//? if >=26.4.1 {
+//? if >=26.4 {
         /*return properties.sound(wood
                 ? net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD
                 : net.minecraft.world.level.block.sounds.BlockSoundSets.METAL);

@@ -3,7 +3,7 @@ package net.stillborough.fabric;
 import java.nio.file.Path;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-//? if >=26.4.1 {
+//? if >=26.3 {
 /*import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 *///?} else {
@@ -42,7 +42,7 @@ public final class FabricPlatform implements Platform {
         return () -> value;
     }
 
-//? if >=26.4.1 {
+//? if >=26.3 {
     /*@Override
     public void registerStructurePlacement(ResourceLocation id,
             MapCodec<? extends StructurePlacement> codec) {
@@ -63,7 +63,7 @@ public final class FabricPlatform implements Platform {
     @Override
     public void modifyCreativeTab(ResourceKey<CreativeModeTab> tab,
             Consumer<CreativeTabOutput> modifier) {
-//? if >=26.4.1 {
+//? if >=26.3 {
         /*net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents.modifyOutputEvent(tab)
                 .register(output -> modifier.accept(new CreativeTabOutput() {
                     @Override
