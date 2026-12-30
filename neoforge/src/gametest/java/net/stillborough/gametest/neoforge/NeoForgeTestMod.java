@@ -96,6 +96,7 @@ public final class NeoForgeTestMod {
         register(event, environment, "crowbar_pries_a_strongbox_open", 200, test::crowbarPriesAStrongboxOpen);
         register(event, environment, "strongbox_stays_locked_without_a_crowbar", 200, test::strongboxStaysLockedWithoutACrowbar);
         register(event, environment, "strongbox_always_spills_several_stacks", 200, test::strongboxAlwaysSpillsSeveralStacks);
+        register(event, environment, "block_items_use_the_block_name", 200, test::blockItemsUseTheBlockName);
         register(event, environment, "crowbar_is_an_iron_tool", 200, test::crowbarIsAnIronTool);
         register(event, environment, "towns_and_farms_hold_strongboxes", 200, test::townsAndFarmsHoldStrongboxes);
         register(event, environment, "advancements_load", 200, test::advancementsLoad);

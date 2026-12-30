@@ -198,6 +198,13 @@ public final class NeoForgeGameTests {
     //? if <1.21.11 {
     @GameTest(template = "empty", timeoutTicks = 200)
     //?}
+    public void blockItemsUseTheBlockName(GameTestHelper helper) {
+        test.blockItemsUseTheBlockName(helper);
+    }
+
+    //? if <1.21.11 {
+    @GameTest(template = "empty", timeoutTicks = 200)
+    //?}
     public void crowbarIsAnIronTool(GameTestHelper helper) {
         test.crowbarIsAnIronTool(helper);
     }

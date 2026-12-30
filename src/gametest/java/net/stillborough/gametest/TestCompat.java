@@ -398,13 +398,10 @@ public final class TestCompat {
         //?}
     }
 
-    public static void useWithoutItem(BlockState state, Level level, Player player, BlockPos pos) {
+    public static InteractionResult rightClick(ServerPlayer player, BlockPos pos) {
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), DirectionAccess.UP, pos, false);
-//? if >=1.21 {
-        state.useWithoutItem(level, player, hit);
-//?} else {
-        /*state.use(level, player, InteractionHand.MAIN_HAND, hit);
-        *///?}
+        return player.gameMode.useItemOn(player, player.level(),
+                player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
     }
 
     public static InteractionResult useMacheteOn(Player player, ItemStack stack, BlockPos pos) {

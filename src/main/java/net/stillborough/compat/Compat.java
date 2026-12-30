@@ -40,6 +40,15 @@ public final class Compat {
         //?}
     }
 
+    /** An item that places a block takes the block's name, not an item translation key. */
+    public static Item.Properties blockItemProperties(Item.Properties properties,
+            ResourceLocation id) {
+//? if >=1.21.11 {
+        /*properties.useBlockDescriptionPrefix();
+        *///?}
+        return itemProperties(properties, id);
+    }
+
     public static BlockBehaviour.Properties blockProperties(
             BlockBehaviour.Properties properties, ResourceLocation id) {
 //? if >=1.21.11 {

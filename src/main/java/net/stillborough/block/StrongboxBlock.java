@@ -115,7 +115,8 @@ public final class StrongboxBlock extends Block {
     public InteractionResult useItemOn(ItemStack stack, BlockState state, Level world,
             BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(StillboroughContent.CROWBAR.get()) || state.getValue(PRIED)) {
-            return InteractionResult.PASS;
+            // PASS would skip useWithoutItem, which gives the locked hint.
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (world instanceof ServerLevel serverWorld) {
             pry(serverWorld, pos, state, player);

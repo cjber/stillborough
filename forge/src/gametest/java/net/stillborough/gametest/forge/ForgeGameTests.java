@@ -156,6 +156,11 @@ public final class ForgeGameTests {
   }
 
   @GameTest(template = "empty", timeoutTicks = 200)
+  public void blockItemsUseTheBlockName(GameTestHelper helper) {
+    test.blockItemsUseTheBlockName(helper);
+  }
+
+  @GameTest(template = "empty", timeoutTicks = 200)
   public void crowbarIsAnIronTool(GameTestHelper helper) {
     test.crowbarIsAnIronTool(helper);
   }
