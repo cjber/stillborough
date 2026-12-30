@@ -1,4 +1,4 @@
-// Converts the shared 1.21.1 data files to the 1.21.11 ingredient format and, from 26.4.1 on,
+// Converts the shared 1.21.1 data files to the 1.21.11 ingredient format and, from 26.3 on,
 // the renamed advancement, loot modifier and processor state formats.
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
@@ -182,7 +182,7 @@ def convertData = { String sourceSetName, String processTaskName ->
                 if (path.contains('/recipe/')) {
                     convertRecipe(json)
                 }
-                if (minecraftVersion == '26.4.1') {
+                if (minecraftVersion.startsWith('26.')) {
                     if (path.contains('/worldgen/structure/')) {
                         json = convertSpawnEntry(json)
                     }

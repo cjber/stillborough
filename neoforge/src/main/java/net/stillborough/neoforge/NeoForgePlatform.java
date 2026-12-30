@@ -15,7 +15,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.StructureType;
-//? if >=26.4.1 {
+//? if >=26.3 {
 /*import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 *///?} else {
@@ -33,7 +33,7 @@ import net.stillborough.platform.Platform;
 public final class NeoForgePlatform implements Platform {
     private final DeferredRegister<Block> blocks;
     private final DeferredRegister<Item> items;
-//? if >=26.4.1 {
+//? if >=26.3 {
     /*private final DeferredRegister<MapCodec<? extends StructurePlacement>> structurePlacements;
     *///?} else {
     private final DeferredRegister<StructurePlacementType<?>> structurePlacements;
@@ -85,7 +85,7 @@ public final class NeoForgePlatform implements Platform {
         return registered::get;
     }
 
-//? if >=26.4.1 {
+//? if >=26.3 {
     /*@Override
     public void registerStructurePlacement(ResourceLocation id,
             MapCodec<? extends StructurePlacement> codec) {

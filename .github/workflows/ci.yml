@@ -9,11 +9,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}${{ github.event.pull_request.draft && '-draft' || '' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   cells:
+    needs: workflows
     name: test ${{ matrix.minecraft }} ${{ matrix.loader }}
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
@@ -21,15 +22,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { minecraft: '1.20.1', loader: 'fabric', project: ':fabric:1.20.1' }
-          - { minecraft: '1.20.1', loader: 'forge', project: ':forge:1.20.1' }
-          - { minecraft: '1.21.1', loader: 'fabric', project: ':fabric:1.21.1' }
-          - { minecraft: '1.21.1', loader: 'neoforge', project: ':neoforge:1.21.1' }
-          - { minecraft: '1.21.11', loader: 'fabric', project: ':fabric:1.21.11' }
-          - { minecraft: '1.21.11', loader: 'neoforge', project: ':neoforge:1.21.11' }
-          - { minecraft: '26.4.1', loader: 'fabric', project: ':fabric:26.4.1' }
-          - { minecraft: '26.4.1', loader: 'neoforge', project: ':neoforge:26.4.1' }
+        include: ${{ fromJSON(needs.workflows.outputs.cells) }}
+    env:
+      MC: ${{ matrix.minecraft }}
+      LOADER: ${{ matrix.loader }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,25 +41,23 @@ jobs:
           cache: gradle
           cache-dependency-path: |
             *.gradle
+            */build.gradle
+            gradle/*.gradle
             gradle.properties
             versions/*/gradle.properties
             gradle/wrapper/gradle-wrapper.properties
-      - run: ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g :${{ matrix.minecraft }}:test ${{ matrix.project }}:build ${{ matrix.project }}:runGameTest
+      - run: ./gradlew --no-daemon --configure-on-demand --max-workers=2 -Dorg.gradle.jvmargs=-Xmx2g ":$MC:test" ":$LOADER:$MC:build" ":$LOADER:$MC:runGameTest"
       - name: Collect the tested mod
+        if: ${{ !matrix.jar }}
+        id: mod
         run: |
-          set -euo pipefail
-          mkdir -p dist
-          for jar in ${{ matrix.loader }}/versions/${{ matrix.minecraft }}/build/libs/stillborough-*.jar; do
-            case "$jar" in
-              *-dev.jar|*-dev-shadow.jar|*-sources.jar) continue ;;
-            esac
-            cp "$jar" dist/
-          done
-          test "$(find dist -name '*.jar' | wc -l)" -eq 1
+          version=$(sed -n 's/^mod_version=//p' gradle.properties)
+          echo "file=$LOADER/versions/$MC/build/libs/stillborough-$LOADER-$version+$MC.jar" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !matrix.jar }}
         with:
           name: stillborough-${{ matrix.loader }}-${{ matrix.minecraft }}
-          path: dist/*.jar
+          path: ${{ steps.mod.outputs.file }}
           if-no-files-found: error
 
   # The ruleset requires one check named build: it passes when every cell built and every check passed.
@@ -78,6 +72,8 @@ jobs:
         run: test "$CELLS" = success
 
   workflows:
+    outputs:
+      cells: ${{ steps.matrix.outputs.cells }}
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -85,6 +81,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - id: matrix
+        run: |
+          cells=$(jq -ce . .github/cells.json)
+          echo "cells=$cells" >> "$GITHUB_OUTPUT"
       - run: pipx run --spec actionlint-py==1.7.12.25 actionlint
       - run: pipx run zizmor==1.30.1 --offline .github
 

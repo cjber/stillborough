@@ -1,5 +1,5 @@
 // Token renames introduced for Minecraft 1.21.11 and kept in 26.x.
-def modern = stonecutter.current.version == '1.21.11' || stonecutter.current.version == '26.4.1'
+def modern = stonecutter.current.version == '1.21.11' || stonecutter.current.version.startsWith('26.')
 stonecutter.replacements.regex(modern) {
     replace('\\bResourceLocation\\b', 'Identifier', '\\bIdentifier\\b', 'ResourceLocation')
     replace('\\.location\\(\\)', '.identifier()', '\\.identifier\\(\\)', '.location()')
@@ -12,7 +12,9 @@ def packMetadata = [
     '1.20.1': '{"pack":{"description":"Stillborough resources","pack_format":15}}\n',
     '1.21.1': '{"pack":{"description":"Stillborough resources","pack_format":48,"supported_formats":[0,2147483647]}}\n',
     '1.21.11': '{"pack":{"description":"Stillborough resources","min_format":[94,1],"max_format":[94,1]}}\n',
-    '26.4.1': '{"pack":{"description":"Stillborough resources","min_format":129,"max_format":[129,0]}}\n'
+    '26.3': '{"pack":{"description":"Stillborough resources","min_format":[97,1],"max_format":[121,0]}}\n',
+    '26.4': '{"pack":{"description":"Stillborough resources","min_format":[104,0],"max_format":[129,0]}}\n',
+    '26.4.1': '{"pack":{"description":"Stillborough resources","min_format":[104,0],"max_format":[129,0]}}\n'
 ]
 def packText = packMetadata[stonecutter.current.version]
 if (packText != null) {

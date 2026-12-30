@@ -6,11 +6,15 @@ plugins {
 }
 
 def minecraftVersion = stonecutter.current.version
-apply plugin: minecraftVersion == '26.4.1' ? 'dev.architectury.loom-no-remap' : 'dev.architectury.loom'
-apply plugin: 'architectury-plugin'
-apply plugin: 'com.gradleup.shadow'
 def versionProps = new Properties()
 rootProject.file("versions/${minecraftVersion}/gradle.properties").withInputStream { versionProps.load(it) }
+def remap = versionProps.mappings != 'none'
+def sharedVersions = ['26.4', '26.4.1']
+def shared = minecraftVersion in sharedVersions
+def testOnly = minecraftVersion == '26.4'
+apply plugin: remap ? 'dev.architectury.loom' : 'dev.architectury.loom-no-remap'
+apply plugin: 'architectury-plugin'
+apply plugin: 'com.gradleup.shadow'
 
 group = 'net.stillborough.fabric'
 version = "${rootProject.mod_version}+${minecraftVersion}"
@@ -22,42 +26,53 @@ architectury {
     fabric()
 }
 
+// Both patch versions run the packaged mod from the same project.
+def jarProject = testOnly ? evaluationDependsOn(':fabric:26.4.1') : project
+def packagedMod = files(jarProject.tasks.named('shadowJar'))
+if (testOnly) {
+    tasks.named('assemble') { dependsOn packagedMod }
+    ['compileJava', 'processResources', 'jar', 'shadowJar'].each { taskName ->
+        tasks.named(taskName) { enabled = false }
+    }
+}
+
 configurations {
     common
     shadowCommon
     compileClasspath.extendsFrom common
     runtimeClasspath.extendsFrom common
-    developmentFabric.extendsFrom common
+    // Architectury injects developmentFabric separately, even on a jar-only GameTest classpath.
+    if (!shared) {
+        developmentFabric.extendsFrom common
+    }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${versionProps.minecraft_version}"
-    if (versionProps.getProperty('mappings', 'mojmap') != 'none') {
+    if (remap) {
         mappings loom.officialMojangMappings()
-    }
-    if (minecraftVersion == '26.4.1') {
-        implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
-        implementation "net.fabricmc.fabric-api:fabric-api:${versionProps.fabric_api_version}"
-    } else {
         modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
         modImplementation "net.fabricmc.fabric-api:fabric-api:${versionProps.fabric_api_version}"
+        common(project(path: ":${minecraftVersion}", configuration: 'namedElements')) { transitive = false }
+        shadowCommon(project(path: ":${minecraftVersion}", configuration: 'transformProductionFabric')) { transitive = false }
+    } else {
+        implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+        implementation "net.fabricmc.fabric-api:fabric-api:${versionProps.fabric_api_version}"
+        if (testOnly) {
+            implementation packagedMod
+        } else {
+            common(project(path: ":${minecraftVersion}")) { transitive = false }
+            shadowCommon(project(path: ":${minecraftVersion}")) { transitive = false }
+        }
     }
     testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.1.3'
-
-    if (minecraftVersion == '26.4.1') {
-        common(project(path: ":${minecraftVersion}")) { transitive = false }
-        shadowCommon(project(path: ":${minecraftVersion}")) { transitive = false }
-    } else {
-        common(project(path: ":${minecraftVersion}", configuration: 'namedElements')) { transitive = false }
-        shadowCommon(project(path: ":${minecraftVersion}", configuration: 'transformProductionFabric')) { transitive = false }
-    }
 }
 
 if (versionProps.getProperty('legacy_data') == 'true') {
     apply from: rootProject.file('gradle/legacy_data.gradle')
 }
-if (minecraftVersion == '1.21.11' || minecraftVersion == '26.4.1') {
+if (minecraftVersion == '1.21.11' || minecraftVersion.startsWith('26.')) {
     apply from: rootProject.file('gradle/modern_data.gradle')
 }
 
@@ -86,7 +101,7 @@ if (versionProps.getProperty('capture') == 'true') {
     }
 }
 
-def commonProject = rootProject.project(":${minecraftVersion}")
+def commonProject = evaluationDependsOn(":${minecraftVersion}")
 def commonGametest = stonecutter.current.isActive
     ? rootProject.file('src/gametest')
     : commonProject.layout.buildDirectory.dir('generated/stonecutter/gametest').get().asFile
@@ -94,8 +109,13 @@ sourceSets {
     gametest {
         java.srcDir new File(commonGametest, 'java')
         resources.srcDir new File(commonGametest, 'resources')
-        compileClasspath += sourceSets.main.output + configurations.compileClasspath
-        runtimeClasspath += output + sourceSets.main.output + compileClasspath + configurations.runtimeClasspath
+        if (shared) {
+            compileClasspath += packagedMod + (configurations.compileClasspath - configurations.common)
+            runtimeClasspath += output + packagedMod + (configurations.runtimeClasspath - configurations.common)
+        } else {
+            compileClasspath += sourceSets.main.output + configurations.compileClasspath
+            runtimeClasspath += output + sourceSets.main.output + compileClasspath + configurations.runtimeClasspath
+        }
     }
 }
 if (!stonecutter.current.isActive) {
@@ -109,8 +129,10 @@ if (!stonecutter.current.isActive) {
 
 loom {
     mods {
-        stillborough {
-            sourceSet sourceSets.main
+        if (!shared) {
+            stillborough {
+                sourceSet sourceSets.main
+            }
         }
         stillborough_gametest {
             sourceSet sourceSets.gametest
@@ -139,6 +161,7 @@ tasks.withType(JavaExec).configureEach {
             def eula = new File(runDir, 'eula.txt')
             eula.parentFile.mkdirs()
             eula.text = 'eula=true\n'
+            new File(runDir, 'server.properties').createNewFile()
             delete new File(runDir, 'world')
         }
     }
@@ -149,12 +172,12 @@ processResources {
     from commonProject.layout.buildDirectory.dir('resources/main')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     inputs.property 'version', project.version
-    inputs.property 'minecraft_version', versionProps.minecraft_version
+    def minecraftDependency = groovy.json.JsonOutput.toJson(shared ? sharedVersions : minecraftVersion)
+    inputs.property 'minecraft_version', minecraftDependency
     inputs.property 'java_version', versionProps.java_version
     filesMatching('fabric.mod.json') {
-        expand version: project.version,
-            minecraft_version: versionProps.minecraft_version,
-            java_version: versionProps.java_version
+        filter { line -> line.replace('"${minecraft_version}"', minecraftDependency) }
+        expand version: project.version, java_version: versionProps.java_version
     }
 }
 

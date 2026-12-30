@@ -1,17 +1,17 @@
 {
   "schema": "mod-visual-proof/1",
   "standard": "mod-look/1",
-  "input_digest": "2265941c6675d4ad5b421632eb5de02530a5f5ddde4822dfe6eea9184691985c",
+  "input_digest": "8dd429b10fb76db918ea0f0eadefdb32767f46557453b55396c9aac73540dc56",
   "digest_scheme": 4,
-  "source_commit": "20dfa077a8b1da9d5ce09187f116f99743607cea",
+  "source_commit": "587e0ce092ba4de06674ef85f8c11dd9a490f7dd",
   "capture": {
     "script": "scripts/capture.sh",
-    "where": "https://github.com/cjber/stillborough/actions/runs/51999136657",
-    "finished_at": "2026-12-26T20:03:22Z"
+    "where": "https://github.com/cjber/stillborough/actions/runs/52774016514",
+    "finished_at": "2026-12-30T15:21:32Z"
   },
   "review": {
-    "reviewer": "model:gpt-6",
-    "reviewed_at": "2026-12-26T20:04:50Z",
+    "reviewer": "model:claude-sonnet-5-6",
+    "reviewed_at": "2026-12-30T15:35:30Z",
     "coverage": {
       "verdict": "pass",
       "note": "The gallery shows both structure types, biome variants, map loot, the advancement, rotten floors, undead, locked and opened strongboxes and all three tools."
@@ -21,7 +21,7 @@
     {
       "path": "docs/screenshots/advancement.png",
       "kind": "capture",
-      "sha256": "71d9810b0598c3c2577116aa0baf29d729493b90066c302691dea3a76374e296",
+      "sha256": "1d1b40bd8bb166d317c4568aa728c2dfb7c363d77814e3a7518a9c5498e37b1e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -32,12 +32,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Empty Streets is legible above the town square"
+      "note": "Empty Streets is legible above the town square and its dry well"
     },
     {
       "path": "docs/screenshots/farm-desert.png",
       "kind": "capture",
-      "sha256": "eeec3691c1536620662e90e487d3a650665bdaad0f2748f3d6e9d5fb5f00f6a6",
+      "sha256": "f35f84d93e610064b14df173bdd5e2b62f24f06cad85b97a29de6084c25790eb",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -48,12 +48,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The well and scarecrow stand out against dry fields"
+      "note": "The well and scarecrow stand out against the dry fields"
     },
     {
       "path": "docs/screenshots/farm-plains.png",
       "kind": "capture",
-      "sha256": "d9bd771b7e228d556b8750b41dc59ebb7128e799bc24990f422c421ca0d71c2f",
+      "sha256": "f89302007d18d8d16d0f9b94321b6677e873140c4fd7333d646ecdd242ef3c3c",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -64,12 +64,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The crop rows lead to the broken roof and barn"
+      "note": "The crop rows lead to the barn and the broken roof"
     },
     {
       "path": "docs/screenshots/hatchet.png",
       "kind": "capture",
-      "sha256": "95a4fa9114ab96cdf663c7012dc695fdb8c45d8a0dac26658ce98046efe1c6e2",
+      "sha256": "13980e4d8210de3296a6483f55a0714c451e499dfdc2eeaec96df8294e9c2671",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -80,12 +80,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "A held hatchet and a gap under the acacia show the cut"
+      "note": "The held hatchet and the breaking trunk show the whole-tree cut"
     },
     {
       "path": "docs/screenshots/machete.png",
       "kind": "capture",
-      "sha256": "0079eac1f9ed75f6e242b64fcb4f4607ce04f2bd38fe7d9987bb3deeb7e169ad",
+      "sha256": "a786ae4de162e530e457a4c33ac5c2537624252cccf859f21eef36e7b2b5ae05",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -96,12 +96,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Short grass marks the swing area beside standing grass"
+      "note": "Short grass marks the swung area beside standing grass"
     },
     {
       "path": "docs/screenshots/rotten-planks.png",
       "kind": "capture",
-      "sha256": "3c38c47e6c4b6510d31cccccccc68498e8864fa0027a306eebb4bab1db300b4e",
+      "sha256": "615dbc3ad1ea23838866520b3ed3cb1c06bb73cc45d5b6d714deb03346f84730",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -112,12 +112,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The broken floor surrounds the falling player"
+      "note": "The dark rotten floor rings the hole the player drops into"
     },
     {
       "path": "docs/screenshots/street-dusk.png",
       "kind": "capture",
-      "sha256": "56f5e14c02c7bc0011bdaf7f6f9cef6b55fd3dc5740a60d5eed31fd197797039",
+      "sha256": "c615bc0b4e351a33b10862513255dfaacf13106c9783524623330143f8bf822e",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -133,7 +133,7 @@
     {
       "path": "docs/screenshots/street-plains.png",
       "kind": "capture",
-      "sha256": "259d06777984f46652f0b6f98b28598985f04e70be4376c49e281b9a42716ae2",
+      "sha256": "c31d17be1605a536a1c6947f9af27ff55132ed4bd0915f24f741ba3980b70734",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -149,7 +149,7 @@
     {
       "path": "docs/screenshots/strongbox-locked.png",
       "kind": "capture",
-      "sha256": "22b38cdc582be40b140582e151a2294c0e19a074bc070ae78d1a9c856d881a13",
+      "sha256": "bdbbe2577dc1d264f0dd381e1247dbc01beaa19b2726c94a781ce2957e40bf30",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -160,12 +160,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The latch stands out between shelves"
+      "note": "The latched strongbox reads clearly between the barrel and shelves"
     },
     {
       "path": "docs/screenshots/strongbox-pry.png",
       "kind": "capture",
-      "sha256": "fe787b487daa46b2a2d7d1cb31026288ef59d92cd62db90c58817c224c055f54",
+      "sha256": "588af8c5ad54acce90c7de147980592055e31e1f829fce6089ec9d7fbd8e9805",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -176,12 +176,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "The crowbar and raised lid sit on opposite sides of the bell"
+      "note": "The pried-open strongbox contrasts with the locked one, with the crowbar in hand"
     },
     {
       "path": "docs/screenshots/town-desert.png",
       "kind": "capture",
-      "sha256": "9ce02a6352304ea2145d8c29e45c1d1e9048d90b149d7ea3cdf63e6e137acd52",
+      "sha256": "f11f78862a76b642ba61a5ab792f7d13103466b5f1987e525ecf4359e241d78b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -197,7 +197,7 @@
     {
       "path": "docs/screenshots/town-hall-chest.png",
       "kind": "capture",
-      "sha256": "b2d15094eea89be74d4947600f4ae716ac48c085ffa7cab932befebbfc16bd8a",
+      "sha256": "32def9b72a337d59f23e20af80e06f814319c13c298102d218701043cb6e678a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -213,7 +213,7 @@
     {
       "path": "docs/screenshots/town-jungle.png",
       "kind": "capture",
-      "sha256": "09d27dcddbc0d55c172a9da285551998698a183ff883c1a61ea7d3b3195212c0",
+      "sha256": "9cd1eb3ab7af90a45cb42c95fd3f44db03315e186a07db7bd3f644a4268e9b0b",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -224,12 +224,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Vines and moss mark the buildings above the jungle canopy"
+      "note": "Vines hang between the roofs and trees along the street"
     },
     {
       "path": "docs/screenshots/town-savanna.png",
       "kind": "capture",
-      "sha256": "9b15810bf2dc7f0bdac0b877c8adbee60a4caaf77bbd21a5a971dbbd5d1f6eed",
+      "sha256": "3a3d7029028f407dbd226bcae46c52efaf8fcf6cb8078c628ac4cbbf8e58f330",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -240,12 +240,12 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Acacia roofs frame the river and square"
+      "note": "Orange buildings frame the street leading to the dry well"
     },
     {
       "path": "docs/screenshots/town-snowy.png",
       "kind": "capture",
-      "sha256": "dbcff95415a9026d37f15d6e1d81b5301efc60659c3413925e51999bbfb458e5",
+      "sha256": "01747d79deb719f05b45c7f06d9ab465a603568e155a7ac065afe2a5b997ddbd",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -261,7 +261,7 @@
     {
       "path": "docs/screenshots/undead-dusk.png",
       "kind": "capture",
-      "sha256": "5239573fbf717a97b9b1db53b81f21d04b30065b6a74ce96aa31c5cb7698100a",
+      "sha256": "8fe602e64d815d0d288906f95ff2ac5928741fd9f4759537c9c03c5cdf2c7e0a",
       "checks": {
         "LOOK-1": "pass",
         "LOOK-2": "pass",
@@ -272,7 +272,7 @@
         "LOOK-7": "pass",
         "LOOK-8": "pass"
       },
-      "note": "Zombies occupy the foreground of the overgrown square"
+      "note": "Zombies and a skeleton occupy the overgrown square"
     },
     {
       "path": "media/icon-400.png",

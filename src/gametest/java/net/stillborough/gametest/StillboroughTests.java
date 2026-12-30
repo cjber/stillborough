@@ -10,6 +10,7 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
@@ -17,6 +18,8 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -781,10 +784,15 @@ public final class StillboroughTests {
     ServerLevel level = test.getLevel();
     BlockPos absolute = test.absolutePos(pos);
     ServerPlayer player = TestCompat.serverPlayer(test);
-    ItemStack hand = new ItemStack(Items.IRON_INGOT);
-    TestCompat.setItemInHand(player, InteractionHand.MAIN_HAND, hand);
-    TestCompat.useItemOn(
-        level.getBlockState(absolute), hand, level, player, InteractionHand.MAIN_HAND, absolute);
+    TestCompat.setGameMode(player, GameType.SURVIVAL);
+    // Through the game's own right click, which decides what reaches the block. A consumed click
+    // means the box answered with its lock hint.
+    for (ItemStack hand : List.of(ItemStack.EMPTY, new ItemStack(Items.IRON_INGOT))) {
+      TestCompat.setItemInHand(player, InteractionHand.MAIN_HAND, hand);
+      test.assertTrue(
+          TestCompat.rightClick(player, absolute).consumesAction(),
+          "a locked strongbox ignored a right click");
+    }
     test.assertTrue(
         !level.getBlockState(absolute).getValue(StrongboxBlock.PRIED), "the lock must hold");
     test.assertTrue(
@@ -792,10 +800,18 @@ public final class StillboroughTests {
             .getEntitiesOfClass(ItemEntity.class, new AABB(absolute).inflate(2), entity -> true)
             .isEmpty(),
         "a locked strongbox spills nothing");
-    TestCompat.useWithoutItem(level.getBlockState(absolute), level, player, absolute);
-    test.assertTrue(
-        !level.getBlockState(absolute).getValue(StrongboxBlock.PRIED),
-        "using it must not open the lock");
+    test.succeed();
+  }
+
+  public void blockItemsUseTheBlockName(GameTestHelper test) {
+    for (Item item :
+        List.of(
+            StillboroughContent.ROTTEN_PLANKS_ITEM.get(),
+            StillboroughContent.STRONGBOX_ITEM.get())) {
+      var name = (TranslatableContents) new ItemStack(item).getHoverName().getContents();
+      String block = ((BlockItem) item).getBlock().getDescriptionId();
+      test.assertTrue(name.getKey().equals(block), "item named by " + name.getKey());
+    }
     test.succeed();
   }
 

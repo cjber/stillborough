@@ -70,7 +70,7 @@ public final class StillboroughContent {
                         Stillborough.id("rotten_planks"))));
         ROTTEN_PLANKS_ITEM = platform.registerItem(Stillborough.id("rotten_planks"),
                 () -> new BlockItem(ROTTEN_PLANKS.get(),
-                        Compat.itemProperties(new Item.Properties(),
+                        Compat.blockItemProperties(new Item.Properties(),
                                 Stillborough.id("rotten_planks"))));
 
         MACHETE = platform.registerItem(Stillborough.id("machete"),
@@ -91,7 +91,7 @@ public final class StillboroughContent {
                         Stillborough.id("strongbox"))));
         STRONGBOX_ITEM = platform.registerItem(Stillborough.id("strongbox"),
                 () -> new BlockItem(STRONGBOX.get(),
-                        Compat.itemProperties(new Item.Properties(),
+                        Compat.blockItemProperties(new Item.Properties(),
                                 Stillborough.id("strongbox"))));
 
         CROWBAR = platform.registerItem(Stillborough.id("crowbar"),
@@ -119,7 +119,7 @@ public final class StillboroughContent {
 
     private static BlockBehaviour.Properties withSound(BlockBehaviour.Properties properties,
             boolean wood) {
-//? if >=26.4.1 {
+//? if >=26.4 {
         /*return properties.sound(wood
                 ? net.minecraft.world.level.block.sounds.BlockSoundSets.WOOD
                 : net.minecraft.world.level.block.sounds.BlockSoundSets.METAL);

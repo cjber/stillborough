@@ -40,6 +40,15 @@ public final class Compat {
         //?}
     }
 
+    /** An item that places a block takes the block's name, not an item translation key. */
+    public static Item.Properties blockItemProperties(Item.Properties properties,
+            ResourceLocation id) {
+//? if >=1.21.11 {
+        /*properties.useBlockDescriptionPrefix();
+        *///?}
+        return itemProperties(properties, id);
+    }
+
     public static BlockBehaviour.Properties blockProperties(
             BlockBehaviour.Properties properties, ResourceLocation id) {
 //? if >=1.21.11 {
@@ -123,7 +132,7 @@ public final class Compat {
 
     public static void sendMessage(Player player, net.minecraft.network.chat.Component message,
             boolean overlay) {
-//? if >=26.4.1 {
+//? if >=26.3 {
         /*if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
             serverPlayer.sendSystemMessage(message, overlay);
         } else {

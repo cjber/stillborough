@@ -1,6 +1,6 @@
 package net.stillborough.block;
 
-//? if >=1.21 && <26.4 {
+//? if >=1.21 && <26.3 {
 import com.mojang.serialization.MapCodec;
 //?}
 import net.minecraft.core.BlockPos;
@@ -44,7 +44,7 @@ import net.stillborough.compat.Compat;
  */
 @SuppressWarnings("deprecation") // Overriding these BlockBehaviour methods is the intended use.
 public final class StrongboxBlock extends Block {
-    //? if >=1.21 && <26.4 {
+    //? if >=1.21 && <26.3 {
     public static final MapCodec<StrongboxBlock> CODEC = simpleCodec(StrongboxBlock::new);
 
     @Override
@@ -115,7 +115,8 @@ public final class StrongboxBlock extends Block {
     public InteractionResult useItemOn(ItemStack stack, BlockState state, Level world,
             BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!stack.is(StillboroughContent.CROWBAR.get()) || state.getValue(PRIED)) {
-            return InteractionResult.PASS;
+            // PASS would skip useWithoutItem, which gives the locked hint.
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (world instanceof ServerLevel serverWorld) {
             pry(serverWorld, pos, state, player);
@@ -181,7 +182,7 @@ public final class StrongboxBlock extends Block {
     }
 
     private static net.minecraft.sounds.SoundEvent lockedSound() {
-//? if >=26.4.1 {
+//? if >=26.4 {
         /*return SoundEvents.IRON_TRAPDOOR_CLOSE;
         *///?} else {
         return SoundEvents.CHAIN_HIT;
@@ -189,7 +190,7 @@ public final class StrongboxBlock extends Block {
     }
 
     private static net.minecraft.sounds.SoundEvent breakSound() {
-//? if >=26.4.1 {
+//? if >=26.4 {
         /*return SoundEvents.IRON_TRAPDOOR_OPEN;
         *///?} else {
         return SoundEvents.CHAIN_BREAK;

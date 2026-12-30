@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Added
+
+- Play Stillborough on Minecraft 26.3 with Fabric or NeoForge, or on 26.4 with Fabric.
+
+### Fixed
+
+- On Minecraft 1.21.11 and newer, right-clicking a locked Strongbox shows the hint and rattles the lock again.
+- On Minecraft 1.21.11 and newer, the Strongbox and Rotten Planks show their names instead of translation keys.
+
 ## [1.4.1] - 2026-12-29
 
 ### Fixed

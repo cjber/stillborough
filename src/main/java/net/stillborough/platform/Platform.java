@@ -3,7 +3,7 @@ package net.stillborough.platform;
 import java.nio.file.Path;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-//? if >=26.4.1 {
+//? if >=26.3 {
 /*import com.mojang.serialization.MapCodec;
 *///?}
 import net.minecraft.core.BlockPos;
@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.StructureType;
-//? if <26.4.1 {
+//? if <26.3 {
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 //?} else {
 /*import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
@@ -60,7 +60,7 @@ public interface Platform {
 
     <T extends Item> Supplier<T> registerItem(ResourceLocation id, Supplier<T> item);
 
-//? if >=26.4.1 {
+//? if >=26.3 {
 /*    void registerStructurePlacement(ResourceLocation id, MapCodec<? extends StructurePlacement> codec);
 *///?} else {
     void registerStructurePlacement(ResourceLocation id, StructurePlacementType<?> type);
